@@ -1,0 +1,18 @@
+{
+  "gate": "frame rms > 0.05 * mix 95th-percentile frame rms",
+  "gate_value": 0.008849231153726577,
+  "active_fraction": {
+    "vocals": 0.6916508538899431,
+    "drums": 0.05313092979127135,
+    "bass": 0.004743833017077799,
+    "other": 0.028462998102466792,
+    "residual": 0.03889943074003795,
+    "music": 0.27893738140417457
+  },
+  "vocal_and_drums": 0.024667931688804556,
+  "vocal_and_bass": 0.0,
+  "vocal_and_other": 0.016129032258064516,
+  "vocal_and_music": 0.1442125237191651,
+  "vocal_and_residual": 0.022770398481973434,
+  "all_three_vocal_music_residual": 0.018975332068311195
+}

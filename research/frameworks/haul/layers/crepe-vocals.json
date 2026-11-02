@@ -1,0 +1,74 @@
+{
+  "candidate_id": "torchcrepe-tiny",
+  "row_id": "L-crepe-vocals",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local-layers",
+  "seed": 0,
+  "input": "vocals",
+  "refused": false,
+  "reason": "",
+  "pitch_summary": {
+    "frame_count": 10537,
+    "periodicity_p50": 0.0001275846007047221,
+    "periodicity_p90": 0.007249278482049704,
+    "voiced_fraction": 0.02600360633956534,
+    "run_count": 5
+  },
+  "events": [
+    {
+      "t_ms": 30400,
+      "t1_ms": 30710,
+      "kind": "mixed_unclear",
+      "conf": 0.8672434687614441,
+      "detector": "torchcrepe-tiny",
+      "stem": "mixture",
+      "layer": "vocals",
+      "median_hz": 1764.576416015625,
+      "gate": "torchcrepe.threshold.Hysteresis"
+    },
+    {
+      "t_ms": 40960,
+      "t1_ms": 42160,
+      "kind": "mixed_unclear",
+      "conf": 0.8035914897918701,
+      "detector": "torchcrepe-tiny",
+      "stem": "mixture",
+      "layer": "vocals",
+      "median_hz": 439.5017395019531,
+      "gate": "torchcrepe.threshold.Hysteresis"
+    },
+    {
+      "t_ms": 53760,
+      "t1_ms": 54570,
+      "kind": "mixed_unclear",
+      "conf": 0.7761816382408142,
+      "detector": "torchcrepe-tiny",
+      "stem": "mixture",
+      "layer": "vocals",
+      "median_hz": 500.8985900878906,
+      "gate": "torchcrepe.threshold.Hysteresis"
+    },
+    {
+      "t_ms": 54640,
+      "t1_ms": 54710,
+      "kind": "mixed_unclear",
+      "conf": 0.7163422107696533,
+      "detector": "torchcrepe-tiny",
+      "stem": "mixture",
+      "layer": "vocals",
+      "median_hz": 629.7958374023438,
+      "gate": "torchcrepe.threshold.Hysteresis"
+    },
+    {
+      "t_ms": 54730,
+      "t1_ms": 55030,
+      "kind": "mixed_unclear",
+      "conf": 0.7958306074142456,
+      "detector": "torchcrepe-tiny",
+      "stem": "mixture",
+      "layer": "vocals",
+      "median_hz": 655.8485107421875,
+      "gate": "torchcrepe.threshold.Hysteresis"
+    }
+  ]
+}

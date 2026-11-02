@@ -1,0 +1,38 @@
+{
+  "run_id": "ckpt-missing",
+  "profile_id": "local-cpu-smoke",
+  "status": "refused",
+  "checkpoint": {
+    "family": "bandit-v2",
+    "file": "checkpoint-multi.ckpt",
+    "md5": "fea2868787551b0cff36cfcf7c3622a3"
+  },
+  "input": {
+    "path": "/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/fixture/generated/mixes/clean_mix.wav",
+    "media_hash": "sha256:a4fbcdfadb18ad32d31c39a75db1187629e81f58b3e2ca9ecff369eb52758475",
+    "duration_ms": 60000,
+    "sample_rate": 48000,
+    "channels": 1,
+    "source": "synthetic"
+  },
+  "backend": {
+    "device": "cpu",
+    "precision": "float32",
+    "chunk_seconds": 4.0
+  },
+  "implementation": {
+    "id": "bandit-infer",
+    "commit": "8f76499a32112c68f793dab8fe1a00d49b4fbfd5",
+    "env_lock_hash": "sha256:e83e24eeabe5579b5a6d36f12b60c4170e25794cc61efe67e21cdda3eda440df"
+  },
+  "started_at": "2026-10-31T18:32:46.037272+00:00",
+  "finished_at": "2026-10-31T18:32:46.037792+00:00",
+  "refused": true,
+  "failure_stage": "preflight",
+  "reason": "duration_ms 60000 exceeds profile max_duration_ms 12000",
+  "measurements": {
+    "peak_rss_mb": 38.594,
+    "wall_seconds": 0.000295
+  },
+  "exception": "DurationLimitExceeded"
+}

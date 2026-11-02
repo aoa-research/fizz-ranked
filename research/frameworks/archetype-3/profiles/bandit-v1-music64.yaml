@@ -1,0 +1,15 @@
+profile_id: bandit-v1-music64
+authority: optional-p2
+bandit:
+  family: bandit-v1
+  repo_env: BANDIT_V1_ROOT
+  checkpoint_file: null
+  checkpoint_md5: null
+  sample_rate: 44100
+  note: "Fetch one Music64/L1SNR file from Zenodo 10160698 only after P0/P1 complete."
+inference:
+  device: cpu
+  precision: float32
+  chunk_seconds: 4.0
+  batch_size: 1
+  pre_resample_hz: 44100

@@ -1,0 +1,18 @@
+profile_id: cuda-canonical
+authority: official
+checkpoint_tournament:
+  - key: multi
+    profile: bandit-v2-multi.yaml
+  - key: eng
+    profile: bandit-v2-eng.yaml
+  - key: music64
+    profile: bandit-v1-music64.yaml
+    optional: true
+cost_cap_usd: 25
+inputs:
+  synthetic_variants: fixture/manifest.json
+  asu_excerpt:
+    mov_path: null
+    t0_ms: 0
+    duration_ms: 45000
+    note: "Set mov_path locally; never commit movie."

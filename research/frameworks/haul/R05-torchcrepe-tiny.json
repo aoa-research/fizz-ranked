@@ -1,0 +1,51 @@
+{
+  "candidate_id": "torchcrepe-tiny",
+  "row_id": "R05",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local",
+  "seed": 0,
+  "input": "mix",
+  "refused": false,
+  "reason": "",
+  "pitch_summary": {
+    "frame_count": 10604,
+    "hop_ms": 9.977324263038549,
+    "ungated_hz_gt_0_fraction": 1.0,
+    "ungated_note": "hz>0 marks the whole file voiced; that gate does not segment",
+    "periodicity_p10": 2.55701729656721e-06,
+    "periodicity_p50": 7.550424197688699e-05,
+    "periodicity_p90": 0.001298464136198163,
+    "hysteresis": {
+      "lower_bound": 0.19,
+      "upper_bound": 0.31,
+      "width": 0.2,
+      "stds": 1.7
+    },
+    "voiced_frame_count": 44,
+    "voiced_fraction": 0.004149377593360996,
+    "median_hz_voiced": 1772.65576171875,
+    "run_count": 2
+  },
+  "events": [
+    {
+      "t_ms": 30231,
+      "t1_ms": 30281,
+      "kind": "mixed_unclear",
+      "conf": 0.6751564145088196,
+      "detector": "torchcrepe-tiny",
+      "stem": "mixture",
+      "median_hz": 1910.2303466796875,
+      "gate": "torchcrepe.threshold.Hysteresis"
+    },
+    {
+      "t_ms": 30501,
+      "t1_ms": 30870,
+      "kind": "mixed_unclear",
+      "conf": 0.8454853296279907,
+      "detector": "torchcrepe-tiny",
+      "stem": "mixture",
+      "median_hz": 1769.154296875,
+      "gate": "torchcrepe.threshold.Hysteresis"
+    }
+  ]
+}

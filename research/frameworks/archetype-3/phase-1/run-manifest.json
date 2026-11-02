@@ -1,0 +1,59 @@
+{
+  "run_id": "smoke-asu-12s",
+  "profile_id": "local-cpu-smoke",
+  "status": "success",
+  "checkpoint": {
+    "family": "bandit-v2",
+    "file": "checkpoint-multi.ckpt",
+    "md5": "fea2868787551b0cff36cfcf7c3622a3",
+    "sha256": "abcfccf65446752a057f4a302c941479a54b7560ebf8d7bca039d2ea98e64cfc"
+  },
+  "input": {
+    "path": "/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/runs/smoke-asu/input.wav",
+    "media_hash": "sha256:0aeb1f9631da5cf417da79b3ccc7b063e266809f8961ec74cca772816b67a02f",
+    "duration_ms": 12000,
+    "sample_rate": 48000,
+    "channels": 1,
+    "source": "asu_excerpt"
+  },
+  "backend": {
+    "device": "cpu",
+    "precision": "float32",
+    "chunk_seconds": 4.0,
+    "peak_rss_mb": 1277.156,
+    "wall_seconds": 472.876458,
+    "seconds_per_audio_second": 39.406371,
+    "cost_usd_estimate": 0.0
+  },
+  "implementation": {
+    "id": "bandit-infer",
+    "commit": "8f76499a32112c68f793dab8fe1a00d49b4fbfd5",
+    "env_lock_hash": "sha256:e83e24eeabe5579b5a6d36f12b60c4170e25794cc61efe67e21cdda3eda440df"
+  },
+  "started_at": "2026-10-31T18:56:12.504843+00:00",
+  "finished_at": "2026-10-31T19:04:05.380594+00:00",
+  "refused": false,
+  "stems": {
+    "dx": {
+      "path": "runs/smoke-asu-12s/stems/dx.wav",
+      "sha256": "ff5b992125ac17acb0018f56bf088d97306972836a8304951770a9337f7d55a2",
+      "sample_rate": 48000,
+      "channels": 1,
+      "samples": 576000
+    },
+    "mx": {
+      "path": "runs/smoke-asu-12s/stems/mx.wav",
+      "sha256": "72e17686e4070606f7974bf405d28009f6b58842cf4dc853b660127520647ba1",
+      "sample_rate": 48000,
+      "channels": 1,
+      "samples": 576000
+    },
+    "fx": {
+      "path": "runs/smoke-asu-12s/stems/fx.wav",
+      "sha256": "8c5d5fcc2ac2ce5ff6d71b0d6247fef146eb45d583d63c36e8e230c2ae658609",
+      "sample_rate": 48000,
+      "channels": 1,
+      "samples": 576000
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "candidate_id": "pyscenedetect-threshold",
+  "row_id": "R07c",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local",
+  "seed": 0,
+  "input": "picture",
+  "refused": false,
+  "reason": "",
+  "events": []
+}

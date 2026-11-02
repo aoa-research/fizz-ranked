@@ -1,0 +1,36 @@
+profile_id: bandit-v2-multi
+authority: cuda-canonical
+implementation:
+  id: bandit-infer
+  model: v2-multi
+  vendor_commit: 8f76499a32112c68f793dab8fe1a00d49b4fbfd5
+  checkpoint_sha256: abcfccf65446752a057f4a302c941479a54b7560ebf8d7bca039d2ea98e64cfc
+  weights_env: BANDIT_INFER_WEIGHTS
+  python: "3.12"
+  python_note: "bandit-infer classifiers include 3.12. Upstream Hydra lock is 3.10 and is not this runtime."
+expected:
+  sample_rate: 48000
+  channels: 1
+  stem_names: [dx, mx, fx]
+tolerances:
+  sample_count_must_match_input: true
+  allow_silent_downmix: false
+bandit:
+  family: bandit-v2
+  repo_env: BANDIT_V2_ROOT
+  checkpoint_file: checkpoint-multi.ckpt
+  checkpoint_md5: fea2868787551b0cff36cfcf7c3622a3
+  zenodo_record: "12701995"
+  sample_rate: 48000
+  stems:
+    dx: speech
+    mx: music
+    fx: sfx
+inference:
+  device: cuda
+  precision: float32
+  chunk_seconds: 8.0
+  batch_size: 1
+downstream:
+  beat_detector: beat_this.final0
+  speech_detector: faster_whisper.tiny.v0

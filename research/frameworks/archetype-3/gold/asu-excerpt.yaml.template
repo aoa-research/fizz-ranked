@@ -1,0 +1,10 @@
+# Human gold for ASU excerpt — copy to asu-excerpt.yaml and fill marks.
+
+clip_id: asu-excerpt-v0
+media_hash: sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2
+excerpt:
+  t0_ms: 0
+  t1_ms: 45000
+archetype: talk_bgm
+marks: []
+keeps: []

@@ -1,0 +1,47 @@
+# Alpha infrastructure bootstrap
+
+**Status:** `alpha-active`  
+**Date:** 2 November 2026  
+**Owns:** live account/resource inventory for P1 cloud foundation  
+**Reads with:** [ADR-001](ADR-001-PLATFORM-STACK.md), [CLOUDFLARE-LOCKDOWN.md](CLOUDFLARE-LOCKDOWN.md), [DATA-MODEL.md](DATA-MODEL.md)
+
+## Live resources
+
+| System | Resource | Status |
+|---|---|---|
+| Neon | Project `fizz-ranked` (``), PG 16, `aws-us-west-2` | ready |
+| Neon schema | `auth_*`, `profiles`, `operator_access`, `assets` migrated | ready |
+| Cloudflare R2 | `fizz-ranked-alpha-media`, `fizz-ranked-alpha-exports` private; `r2.dev` off; CORS allowlisted | ready |
+| Cloudflare Email | Domain `fizzranked.com` onboarded; from `login@fizzranked.com`; SPF/DKIM/DMARC applied | ready |
+| Cloudflare zone | `fizzranked.com` active on account | ready |
+| Vercel | Project `fizz-ranked` on AOA Research | project exists; env push via MCP returned 404 — set env in dashboard or `vercel link --scope aoa-research` |
+| Better Auth | Package `@fizzranked/auth` + `/api/auth/*` on `apps/api` | code ready |
+| Local secrets | `.env.local` (gitignored) | ready |
+
+## Monorepo shape (P1 slice)
+
+```text
+apps/api              Cloud API + Better Auth routes + /api/health
+packages/db           Drizzle schema + migrations
+packages/auth         Better Auth config (custom auth_* table names)
+packages/email        Cloudflare Email Sending REST adapter
+```
+
+Remaining PRD surfaces and DATA-MODEL tables are sequenced in [MVP-BUILD-SUITE.md](MVP-BUILD-SUITE.md). That document owns build order and file ownership. It does not reopen product scope.
+
+## Verify locally
+
+```bash
+pnpm systems:check
+pnpm db:migrate
+pnpm --filter @fizzranked/api dev
+# open http://localhost:3000/api/health
+```
+
+## Operator leftovers (not agent tracks)
+
+1. Cloudflare account **2FA** on `admin@aoa.capital`, then enforce 2FA. Still open. `enforce_twofactor` is false.
+2. Workers **`usage_block`** at $15. A `#billing:edit` token is valid, and Workers Paid is active. `POST /accounts/{id}/billing/spend-policies` still returns HTTP 404 / code 1003, which Cloudflare also uses when the account is not allowlisted. Set Budget alerts at $10 and $25 until that changes. See [CLOUDFLARE-LOCKDOWN.md](CLOUDFLARE-LOCKDOWN.md).
+3. Push `.env.local` keys into the Vercel project under **AOA Research**.
+4. Point `api.fizzranked.com` (then studio, lab, play, apex) at Vercel when those deploys exist.
+5. Bootstrap `ADMIN` is seeded: `admin@aoa.capital` in `operator_access`. Credentials live in gitignored `.bootstrap-admin.txt`. Rotate after first real login.

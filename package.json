@@ -1,0 +1,16 @@
+{
+  "name": "fizz-ranked",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @fizzranked/api dev",
+    "build": "pnpm -r build",
+    "db:generate": "pnpm --filter @fizzranked/db generate",
+    "db:migrate": "pnpm --filter @fizzranked/db migrate",
+    "db:studio": "pnpm --filter @fizzranked/db studio",
+    "systems:check": "node --env-file=.env.local scripts/systems-check.mjs"
+  },
+  "devDependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}

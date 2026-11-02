@@ -1,0 +1,6 @@
+{
+  "run_id": "test-failure-missing-ckpt",
+  "status": "refused",
+  "peak_rss_mb": 38.672,
+  "wall_seconds": 0.000212
+}

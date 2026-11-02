@@ -1,0 +1,28 @@
+{
+  "schema": "fizz.archetype3.fixture.v0",
+  "seed": 42,
+  "sample_rate": 48000,
+  "duration_ms": 60000,
+  "segments_ms": [
+    { "id": "speech_only", "t0": 0, "t1": 8000, "dx": 1, "mx": 0, "fx": 0 },
+    { "id": "music_only", "t0": 8000, "t1": 16000, "dx": 0, "mx": 1, "fx": 0 },
+    { "id": "fx_only", "t0": 16000, "t1": 22000, "dx": 0, "mx": 0, "fx": 1 },
+    { "id": "speech_quiet_music", "t0": 22000, "t1": 35000, "dx": 1, "mx": 0.25, "fx": 0 },
+    { "id": "speech_music_fx", "t0": 35000, "t1": 45000, "dx": 1, "mx": 0.35, "fx": 0.15 },
+    { "id": "processed", "t0": 45000, "t1": 60000, "dx": 1, "mx": 0.3, "fx": 0.1, "duck": true, "reverb": true, "aac_sim": true }
+  ],
+  "variants": [
+    { "id": "clean", "music_gain_db": 0 },
+    { "id": "music_minus_12_db", "music_gain_db": -12 },
+    { "id": "music_minus_20_db", "music_gain_db": -20 },
+    { "id": "ducking_under_speech", "duck": true },
+    { "id": "room_reverb", "reverb": true },
+    { "id": "aac_social", "aac_sim": true }
+  ],
+  "music_bpm": 120,
+  "outputs": {
+    "stem_dir": "stems",
+    "mix_dir": "mixes",
+    "gold_dir": "gold"
+  }
+}

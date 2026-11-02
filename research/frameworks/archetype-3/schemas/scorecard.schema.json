@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fizz.archetype3.scorecard.v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generated_at", "decision", "checkpoints", "synthetic", "asu"],
+  "properties": {
+    "generated_at": { "type": "string", "format": "date-time" },
+    "decision": {
+      "enum": ["proceed", "proceed_p1_only", "blocked", "refute_bandit", "incomplete"]
+    },
+    "decision_note": { "type": "string" },
+    "cost_usd_total": { "type": ["number", "null"] },
+    "checkpoints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/checkpoint_row" }
+    },
+    "synthetic": { "$ref": "#/$defs/bracket_block" },
+    "asu": { "$ref": "#/$defs/ecological_block" }
+  },
+  "$defs": {
+    "utility_recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["f1_mix", "f1_bandit", "f1_clean"],
+      "properties": {
+        "f1_mix": { "type": "number" },
+        "f1_bandit": { "type": "number" },
+        "f1_clean": { "type": "number" },
+        "recovery": { "type": ["number", "null"] },
+        "recovery_reason": { "type": "string" }
+      }
+    },
+    "bracket_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["variant", "beats", "speech"],
+      "properties": {
+        "variant": { "type": "string" },
+        "beats": { "$ref": "#/$defs/utility_recovery" },
+        "speech": { "$ref": "#/$defs/utility_recovery" },
+        "si_sdr": {
+          "type": "object",
+          "properties": {
+            "dx": { "type": "number" },
+            "mx": { "type": "number" },
+            "fx": { "type": "number" }
+          }
+        }
+      }
+    },
+    "ecological_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "human_keep_rate": { "type": "number" },
+        "beat_stable": { "type": "boolean" },
+        "mixture_beat_f1": { "type": "number" },
+        "bandit_beat_f1": { "type": "number" },
+        "notes": { "type": "string" }
+      }
+    },
+    "checkpoint_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkpoint_key", "profile_id", "runs"],
+      "properties": {
+        "checkpoint_key": { "type": "string" },
+        "profile_id": { "type": "string" },
+        "runs": { "type": "array", "items": { "type": "string" } },
+        "winner": { "type": "boolean" }
+      }
+    }
+  }
+}

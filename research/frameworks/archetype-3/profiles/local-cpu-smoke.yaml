@@ -1,0 +1,13 @@
+profile_id: local-cpu-smoke
+authority: exploratory
+extends: bandit-v2-multi.yaml
+inference:
+  device: cpu
+  precision: float32
+  chunk_seconds: 4.0
+  batch_size: 1
+  channels: 1
+  max_duration_ms: 12000
+inputs:
+  - fixture/generated/slices/s0-12s.wav
+  - runs/smoke-asu/input.wav

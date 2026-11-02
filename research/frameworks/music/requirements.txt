@@ -1,0 +1,20 @@
+# Music research stack (Apple Silicon, Python 3.12). Install with:
+#   uv venv --python 3.12 .venv && uv pip install -r requirements.txt
+#
+# basic-pitch is installed with --no-deps to avoid tensorflow-macos on py3.12;
+# runtime uses bundled CoreML weights (see NOTES.md).
+
+torch==2.15.0
+torchaudio==2.11.1
+torchcrepe==0.0.24
+basic-pitch==0.4.0
+coremltools==9.0
+librosa==1.0.0
+mir-eval==0.8.2
+pretty-midi==0.2.11.post0
+resampy==0.4.2
+setuptools==69.5.1
+soundfile==0.14.0
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.9.1

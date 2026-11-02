@@ -1,0 +1,2046 @@
+{
+  "candidate_id": "faster-whisper-tiny",
+  "row_id": "R04",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local",
+  "seed": 0,
+  "input": "mix",
+  "refused": false,
+  "reason": "",
+  "events": [
+    {
+      "t_ms": 0,
+      "t1_ms": 400,
+      "kind": "speech_onset",
+      "conf": 0.9262042045593262,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I'm"
+    },
+    {
+      "t_ms": 400,
+      "t1_ms": 740,
+      "kind": "speech_onset",
+      "conf": 0.9872345328330994,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "finally"
+    },
+    {
+      "t_ms": 740,
+      "t1_ms": 1220,
+      "kind": "speech_onset",
+      "conf": 0.9956934452056885,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "here"
+    },
+    {
+      "t_ms": 1220,
+      "t1_ms": 1740,
+      "kind": "speech_onset",
+      "conf": 0.8430972099304199,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "outside"
+    },
+    {
+      "t_ms": 1740,
+      "t1_ms": 2000,
+      "kind": "speech_onset",
+      "conf": 0.9639538526535034,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "my"
+    },
+    {
+      "t_ms": 2000,
+      "t1_ms": 2500,
+      "kind": "speech_onset",
+      "conf": 0.9479526281356812,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "girlfriend's"
+    },
+    {
+      "t_ms": 2500,
+      "t1_ms": 2660,
+      "kind": "speech_onset",
+      "conf": 0.7615686058998108,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "dorm"
+    },
+    {
+      "t_ms": 2660,
+      "t1_ms": 2900,
+      "kind": "speech_onset",
+      "conf": 0.31760790944099426,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "at"
+    },
+    {
+      "t_ms": 2900,
+      "t1_ms": 3380,
+      "kind": "speech_onset",
+      "conf": 0.959204226732254,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "ASU."
+    },
+    {
+      "t_ms": 3480,
+      "t1_ms": 3640,
+      "kind": "speech_onset",
+      "conf": 0.9827318787574768,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "She"
+    },
+    {
+      "t_ms": 3640,
+      "t1_ms": 3900,
+      "kind": "speech_onset",
+      "conf": 0.9984087347984314,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "has"
+    },
+    {
+      "t_ms": 3900,
+      "t1_ms": 4160,
+      "kind": "speech_onset",
+      "conf": 0.9402359127998352,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "no"
+    },
+    {
+      "t_ms": 4160,
+      "t1_ms": 4460,
+      "kind": "speech_onset",
+      "conf": 0.998494029045105,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "idea"
+    },
+    {
+      "t_ms": 4460,
+      "t1_ms": 4720,
+      "kind": "speech_onset",
+      "conf": 0.7663224637508392,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I'm"
+    },
+    {
+      "t_ms": 4720,
+      "t1_ms": 5180,
+      "kind": "speech_onset",
+      "conf": 0.9956385493278503,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "here."
+    },
+    {
+      "t_ms": 5320,
+      "t1_ms": 5400,
+      "kind": "speech_onset",
+      "conf": 0.7945694327354431,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Time"
+    },
+    {
+      "t_ms": 5400,
+      "t1_ms": 5560,
+      "kind": "speech_onset",
+      "conf": 0.9971058964729309,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "to"
+    },
+    {
+      "t_ms": 5560,
+      "t1_ms": 5880,
+      "kind": "speech_onset",
+      "conf": 0.9908819198608398,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "surprise"
+    },
+    {
+      "t_ms": 5880,
+      "t1_ms": 6100,
+      "kind": "speech_onset",
+      "conf": 0.9910372495651245,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "her"
+    },
+    {
+      "t_ms": 6100,
+      "t1_ms": 6420,
+      "kind": "speech_onset",
+      "conf": 0.5108915567398071,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "guys"
+    },
+    {
+      "t_ms": 8860,
+      "t1_ms": 9500,
+      "kind": "speech_onset",
+      "conf": 0.08802533149719238,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Hello"
+    },
+    {
+      "t_ms": 11640,
+      "t1_ms": 12280,
+      "kind": "speech_onset",
+      "conf": 0.017650680616497993,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Is"
+    },
+    {
+      "t_ms": 12280,
+      "t1_ms": 12920,
+      "kind": "speech_onset",
+      "conf": 0.9572175145149231,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "my"
+    },
+    {
+      "t_ms": 12920,
+      "t1_ms": 13160,
+      "kind": "speech_onset",
+      "conf": 0.9940086603164673,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "girlfriend"
+    },
+    {
+      "t_ms": 13160,
+      "t1_ms": 14000,
+      "kind": "speech_onset",
+      "conf": 0.9813410043716431,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "here?"
+    },
+    {
+      "t_ms": 17540,
+      "t1_ms": 18180,
+      "kind": "speech_onset",
+      "conf": 0.6955489814281464,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I'm"
+    },
+    {
+      "t_ms": 18180,
+      "t1_ms": 18820,
+      "kind": "speech_onset",
+      "conf": 0.6163706183433533,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "gonna"
+    },
+    {
+      "t_ms": 18820,
+      "t1_ms": 19000,
+      "kind": "speech_onset",
+      "conf": 0.9732613563537598,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "go"
+    },
+    {
+      "t_ms": 19000,
+      "t1_ms": 19140,
+      "kind": "speech_onset",
+      "conf": 0.8990973830223083,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "in"
+    },
+    {
+      "t_ms": 19140,
+      "t1_ms": 19400,
+      "kind": "speech_onset",
+      "conf": 0.6703242510557175,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "it's"
+    },
+    {
+      "t_ms": 19400,
+      "t1_ms": 20000,
+      "kind": "speech_onset",
+      "conf": 0.9982776641845703,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "time"
+    },
+    {
+      "t_ms": 23960,
+      "t1_ms": 24600,
+      "kind": "speech_onset",
+      "conf": 0.30719929933547974,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "God"
+    },
+    {
+      "t_ms": 24600,
+      "t1_ms": 25140,
+      "kind": "speech_onset",
+      "conf": 0.9021160006523132,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "damn"
+    },
+    {
+      "t_ms": 25140,
+      "t1_ms": 25660,
+      "kind": "speech_onset",
+      "conf": 0.8211632370948792,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "bro"
+    },
+    {
+      "t_ms": 33380,
+      "t1_ms": 33860,
+      "kind": "speech_onset",
+      "conf": 0.08924753777682781,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Jaina"
+    },
+    {
+      "t_ms": 33860,
+      "t1_ms": 34360,
+      "kind": "speech_onset",
+      "conf": 0.3174498416483402,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Marko"
+    },
+    {
+      "t_ms": 34360,
+      "t1_ms": 34560,
+      "kind": "speech_onset",
+      "conf": 0.6425817608833313,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "what"
+    },
+    {
+      "t_ms": 34560,
+      "t1_ms": 34700,
+      "kind": "speech_onset",
+      "conf": 0.9962854385375977,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "the"
+    },
+    {
+      "t_ms": 34700,
+      "t1_ms": 35020,
+      "kind": "speech_onset",
+      "conf": 0.6178534030914307,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "fuck"
+    },
+    {
+      "t_ms": 35020,
+      "t1_ms": 35180,
+      "kind": "speech_onset",
+      "conf": 0.7874861359596252,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "are"
+    },
+    {
+      "t_ms": 35180,
+      "t1_ms": 35180,
+      "kind": "speech_onset",
+      "conf": 0.9817351698875427,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 35180,
+      "t1_ms": 35500,
+      "kind": "speech_onset",
+      "conf": 0.9904486536979675,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "doing"
+    },
+    {
+      "t_ms": 35500,
+      "t1_ms": 36060,
+      "kind": "speech_onset",
+      "conf": 0.9960911870002747,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "here?"
+    },
+    {
+      "t_ms": 36500,
+      "t1_ms": 36980,
+      "kind": "speech_onset",
+      "conf": 0.6434990763664246,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Surprise"
+    },
+    {
+      "t_ms": 36980,
+      "t1_ms": 37700,
+      "kind": "speech_onset",
+      "conf": 0.08578774333000183,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Why"
+    },
+    {
+      "t_ms": 37700,
+      "t1_ms": 37920,
+      "kind": "speech_onset",
+      "conf": 0.630582720041275,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "didn't"
+    },
+    {
+      "t_ms": 37920,
+      "t1_ms": 38020,
+      "kind": "speech_onset",
+      "conf": 0.9912987351417542,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 38020,
+      "t1_ms": 38180,
+      "kind": "speech_onset",
+      "conf": 0.9647953510284424,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "tell"
+    },
+    {
+      "t_ms": 38180,
+      "t1_ms": 38320,
+      "kind": "speech_onset",
+      "conf": 0.9973920583724976,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "me"
+    },
+    {
+      "t_ms": 38320,
+      "t1_ms": 38440,
+      "kind": "speech_onset",
+      "conf": 0.6912472248077393,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 38440,
+      "t1_ms": 38500,
+      "kind": "speech_onset",
+      "conf": 0.987126886844635,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "were"
+    },
+    {
+      "t_ms": 38500,
+      "t1_ms": 38920,
+      "kind": "speech_onset",
+      "conf": 0.8668133616447449,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "coming?"
+    },
+    {
+      "t_ms": 39040,
+      "t1_ms": 39220,
+      "kind": "speech_onset",
+      "conf": 0.17325866222381592,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "If"
+    },
+    {
+      "t_ms": 39220,
+      "t1_ms": 39480,
+      "kind": "speech_onset",
+      "conf": 0.9677540063858032,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 39480,
+      "t1_ms": 39680,
+      "kind": "speech_onset",
+      "conf": 0.9990503191947937,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "told"
+    },
+    {
+      "t_ms": 39680,
+      "t1_ms": 39900,
+      "kind": "speech_onset",
+      "conf": 0.9973783493041992,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 39900,
+      "t1_ms": 40040,
+      "kind": "speech_onset",
+      "conf": 0.289108008146286,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "it"
+    },
+    {
+      "t_ms": 40040,
+      "t1_ms": 40060,
+      "kind": "speech_onset",
+      "conf": 0.6866243481636047,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "would"
+    },
+    {
+      "t_ms": 40060,
+      "t1_ms": 40380,
+      "kind": "speech_onset",
+      "conf": 0.9439078569412231,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "be"
+    },
+    {
+      "t_ms": 40380,
+      "t1_ms": 40600,
+      "kind": "speech_onset",
+      "conf": 0.9652670621871948,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "a"
+    },
+    {
+      "t_ms": 40600,
+      "t1_ms": 41320,
+      "kind": "speech_onset",
+      "conf": 0.9488524198532104,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "surprise"
+    },
+    {
+      "t_ms": 42060,
+      "t1_ms": 42540,
+      "kind": "speech_onset",
+      "conf": 0.404109388589859,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Wait,"
+    },
+    {
+      "t_ms": 42700,
+      "t1_ms": 42860,
+      "kind": "speech_onset",
+      "conf": 0.43095335364341736,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "babe"
+    },
+    {
+      "t_ms": 42860,
+      "t1_ms": 43060,
+      "kind": "speech_onset",
+      "conf": 0.33813977241516113,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "are"
+    },
+    {
+      "t_ms": 43060,
+      "t1_ms": 43060,
+      "kind": "speech_onset",
+      "conf": 0.997498095035553,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 43060,
+      "t1_ms": 43300,
+      "kind": "speech_onset",
+      "conf": 0.9256996512413025,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "having"
+    },
+    {
+      "t_ms": 43300,
+      "t1_ms": 44720,
+      "kind": "speech_onset",
+      "conf": 0.935910701751709,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "a"
+    },
+    {
+      "t_ms": 44720,
+      "t1_ms": 44840,
+      "kind": "speech_onset",
+      "conf": 0.024547018110752106,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "A"
+    },
+    {
+      "t_ms": 44840,
+      "t1_ms": 45280,
+      "kind": "speech_onset",
+      "conf": 0.5514047145843506,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "steady"
+    },
+    {
+      "t_ms": 45280,
+      "t1_ms": 45660,
+      "kind": "speech_onset",
+      "conf": 0.9873231053352356,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "session"
+    },
+    {
+      "t_ms": 45660,
+      "t1_ms": 46020,
+      "kind": "speech_onset",
+      "conf": 0.9438642859458923,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "without"
+    },
+    {
+      "t_ms": 46020,
+      "t1_ms": 47760,
+      "kind": "speech_onset",
+      "conf": 0.9393481016159058,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "me"
+    },
+    {
+      "t_ms": 48640,
+      "t1_ms": 49120,
+      "kind": "speech_onset",
+      "conf": 0.33228618651628494,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I'm"
+    },
+    {
+      "t_ms": 49120,
+      "t1_ms": 49340,
+      "kind": "speech_onset",
+      "conf": 0.946990966796875,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "really"
+    },
+    {
+      "t_ms": 49340,
+      "t1_ms": 49740,
+      "kind": "speech_onset",
+      "conf": 0.9972020387649536,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "sorry"
+    },
+    {
+      "t_ms": 49740,
+      "t1_ms": 49900,
+      "kind": "speech_onset",
+      "conf": 0.875033438205719,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "for"
+    },
+    {
+      "t_ms": 49900,
+      "t1_ms": 50240,
+      "kind": "speech_onset",
+      "conf": 0.324472576379776,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "interrupting"
+    },
+    {
+      "t_ms": 50240,
+      "t1_ms": 50880,
+      "kind": "speech_onset",
+      "conf": 0.32852157950401306,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "But"
+    },
+    {
+      "t_ms": 50880,
+      "t1_ms": 50920,
+      "kind": "speech_onset",
+      "conf": 0.9788745045661926,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 50920,
+      "t1_ms": 51120,
+      "kind": "speech_onset",
+      "conf": 0.9757410883903503,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "need"
+    },
+    {
+      "t_ms": 51120,
+      "t1_ms": 51220,
+      "kind": "speech_onset",
+      "conf": 0.9292674660682678,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "to"
+    },
+    {
+      "t_ms": 51220,
+      "t1_ms": 51360,
+      "kind": "speech_onset",
+      "conf": 0.9859873652458191,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "steal"
+    },
+    {
+      "t_ms": 51360,
+      "t1_ms": 51540,
+      "kind": "speech_onset",
+      "conf": 0.9978591799736023,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "her"
+    },
+    {
+      "t_ms": 51540,
+      "t1_ms": 51720,
+      "kind": "speech_onset",
+      "conf": 0.9984787106513977,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "for"
+    },
+    {
+      "t_ms": 51720,
+      "t1_ms": 51980,
+      "kind": "speech_onset",
+      "conf": 0.9038717746734619,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "one"
+    },
+    {
+      "t_ms": 51980,
+      "t1_ms": 52400,
+      "kind": "speech_onset",
+      "conf": 0.993510901927948,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "second"
+    },
+    {
+      "t_ms": 52400,
+      "t1_ms": 52820,
+      "kind": "speech_onset",
+      "conf": 0.22350220382213593,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Babe,"
+    },
+    {
+      "t_ms": 52820,
+      "t1_ms": 53040,
+      "kind": "speech_onset",
+      "conf": 0.9875916242599487,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 53040,
+      "t1_ms": 53280,
+      "kind": "speech_onset",
+      "conf": 0.7983580231666565,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "missed"
+    },
+    {
+      "t_ms": 53280,
+      "t1_ms": 53560,
+      "kind": "speech_onset",
+      "conf": 0.7623058557510376,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 53560,
+      "t1_ms": 53860,
+      "kind": "speech_onset",
+      "conf": 0.9934149980545044,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "so"
+    },
+    {
+      "t_ms": 53860,
+      "t1_ms": 54100,
+      "kind": "speech_onset",
+      "conf": 0.9997783303260803,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "much"
+    },
+    {
+      "t_ms": 54100,
+      "t1_ms": 54380,
+      "kind": "speech_onset",
+      "conf": 0.27583786845207214,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Oh"
+    },
+    {
+      "t_ms": 54380,
+      "t1_ms": 54580,
+      "kind": "speech_onset",
+      "conf": 0.9495146870613098,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "my"
+    },
+    {
+      "t_ms": 54580,
+      "t1_ms": 55280,
+      "kind": "speech_onset",
+      "conf": 0.25552618503570557,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "God"
+    },
+    {
+      "t_ms": 55280,
+      "t1_ms": 55780,
+      "kind": "speech_onset",
+      "conf": 0.16930986940860748,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Where"
+    },
+    {
+      "t_ms": 55780,
+      "t1_ms": 55960,
+      "kind": "speech_onset",
+      "conf": 0.4979894161224365,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "are"
+    },
+    {
+      "t_ms": 55960,
+      "t1_ms": 56140,
+      "kind": "speech_onset",
+      "conf": 0.9696938395500183,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you?"
+    },
+    {
+      "t_ms": 57160,
+      "t1_ms": 57640,
+      "kind": "speech_onset",
+      "conf": 0.3631943464279175,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Oh"
+    },
+    {
+      "t_ms": 57640,
+      "t1_ms": 57880,
+      "kind": "speech_onset",
+      "conf": 0.9096176028251648,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "my"
+    },
+    {
+      "t_ms": 57880,
+      "t1_ms": 58120,
+      "kind": "speech_onset",
+      "conf": 0.7606674432754517,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "God"
+    },
+    {
+      "t_ms": 59560,
+      "t1_ms": 59960,
+      "kind": "speech_onset",
+      "conf": 0.4361499845981598,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "You"
+    },
+    {
+      "t_ms": 59960,
+      "t1_ms": 60100,
+      "kind": "speech_onset",
+      "conf": 0.731915295124054,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "know"
+    },
+    {
+      "t_ms": 60100,
+      "t1_ms": 60300,
+      "kind": "speech_onset",
+      "conf": 0.8404403328895569,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "what"
+    },
+    {
+      "t_ms": 60300,
+      "t1_ms": 60600,
+      "kind": "speech_onset",
+      "conf": 0.7367780208587646,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "guys?"
+    },
+    {
+      "t_ms": 60780,
+      "t1_ms": 60800,
+      "kind": "speech_onset",
+      "conf": 0.589729368686676,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Bring"
+    },
+    {
+      "t_ms": 60800,
+      "t1_ms": 61140,
+      "kind": "speech_onset",
+      "conf": 0.9234689474105835,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "it"
+    },
+    {
+      "t_ms": 61140,
+      "t1_ms": 61220,
+      "kind": "speech_onset",
+      "conf": 0.9791411757469177,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "in"
+    },
+    {
+      "t_ms": 61220,
+      "t1_ms": 61340,
+      "kind": "speech_onset",
+      "conf": 0.0006328693125396967,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Bring"
+    },
+    {
+      "t_ms": 61340,
+      "t1_ms": 61660,
+      "kind": "speech_onset",
+      "conf": 0.9698953032493591,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "it"
+    },
+    {
+      "t_ms": 61660,
+      "t1_ms": 61760,
+      "kind": "speech_onset",
+      "conf": 0.9752429723739624,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "in"
+    },
+    {
+      "t_ms": 66120,
+      "t1_ms": 66520,
+      "kind": "speech_onset",
+      "conf": 0.003086078679189086,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "You"
+    },
+    {
+      "t_ms": 66520,
+      "t1_ms": 66920,
+      "kind": "speech_onset",
+      "conf": 0.27796149253845215,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "have"
+    },
+    {
+      "t_ms": 66920,
+      "t1_ms": 67140,
+      "kind": "speech_onset",
+      "conf": 0.6989529728889465,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "a"
+    },
+    {
+      "t_ms": 67140,
+      "t1_ms": 67300,
+      "kind": "speech_onset",
+      "conf": 0.08464052528142929,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "hotel"
+    },
+    {
+      "t_ms": 67300,
+      "t1_ms": 67660,
+      "kind": "speech_onset",
+      "conf": 0.3965703845024109,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "right?"
+    },
+    {
+      "t_ms": 67740,
+      "t1_ms": 68140,
+      "kind": "speech_onset",
+      "conf": 0.9328910708427429,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 68140,
+      "t1_ms": 68500,
+      "kind": "speech_onset",
+      "conf": 0.8968234658241272,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "thought"
+    },
+    {
+      "t_ms": 68500,
+      "t1_ms": 68680,
+      "kind": "speech_onset",
+      "conf": 0.9829040169715881,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 68680,
+      "t1_ms": 68720,
+      "kind": "speech_onset",
+      "conf": 0.9650694727897644,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "could"
+    },
+    {
+      "t_ms": 68720,
+      "t1_ms": 68880,
+      "kind": "speech_onset",
+      "conf": 0.9585384726524353,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "stay"
+    },
+    {
+      "t_ms": 68880,
+      "t1_ms": 69060,
+      "kind": "speech_onset",
+      "conf": 0.9971550703048706,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "with"
+    },
+    {
+      "t_ms": 69060,
+      "t1_ms": 69200,
+      "kind": "speech_onset",
+      "conf": 0.9970780611038208,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 69200,
+      "t1_ms": 69560,
+      "kind": "speech_onset",
+      "conf": 0.9571642875671387,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "though"
+    },
+    {
+      "t_ms": 69560,
+      "t1_ms": 69760,
+      "kind": "speech_onset",
+      "conf": 0.47052574157714844,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 69760,
+      "t1_ms": 69960,
+      "kind": "speech_onset",
+      "conf": 0.9187527894973755,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "have"
+    },
+    {
+      "t_ms": 69960,
+      "t1_ms": 70100,
+      "kind": "speech_onset",
+      "conf": 0.9785191416740417,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "a"
+    },
+    {
+      "t_ms": 70100,
+      "t1_ms": 70280,
+      "kind": "speech_onset",
+      "conf": 0.9702521562576294,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "twin"
+    },
+    {
+      "t_ms": 70280,
+      "t1_ms": 70480,
+      "kind": "speech_onset",
+      "conf": 0.8995448350906372,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "bed"
+    },
+    {
+      "t_ms": 70480,
+      "t1_ms": 70640,
+      "kind": "speech_onset",
+      "conf": 0.8483904600143433,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "like"
+    },
+    {
+      "t_ms": 70640,
+      "t1_ms": 70780,
+      "kind": "speech_onset",
+      "conf": 0.9347809255123138,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "we're"
+    },
+    {
+      "t_ms": 70780,
+      "t1_ms": 70940,
+      "kind": "speech_onset",
+      "conf": 0.9585762619972229,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "both"
+    },
+    {
+      "t_ms": 70940,
+      "t1_ms": 71080,
+      "kind": "speech_onset",
+      "conf": 0.08056790381669998,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "not"
+    },
+    {
+      "t_ms": 71080,
+      "t1_ms": 71260,
+      "kind": "speech_onset",
+      "conf": 0.8810532689094543,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "gonna"
+    },
+    {
+      "t_ms": 71260,
+      "t1_ms": 71480,
+      "kind": "speech_onset",
+      "conf": 0.897539496421814,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "fit"
+    },
+    {
+      "t_ms": 71480,
+      "t1_ms": 71840,
+      "kind": "speech_onset",
+      "conf": 0.6020690202713013,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "in"
+    },
+    {
+      "t_ms": 71840,
+      "t1_ms": 72040,
+      "kind": "speech_onset",
+      "conf": 0.5293504595756531,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Are"
+    },
+    {
+      "t_ms": 72040,
+      "t1_ms": 72400,
+      "kind": "speech_onset",
+      "conf": 0.9821208119392395,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 72400,
+      "t1_ms": 72660,
+      "kind": "speech_onset",
+      "conf": 0.9890093207359314,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "sure?"
+    },
+    {
+      "t_ms": 72900,
+      "t1_ms": 72900,
+      "kind": "speech_onset",
+      "conf": 0.9246780276298523,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 72900,
+      "t1_ms": 73140,
+      "kind": "speech_onset",
+      "conf": 0.38964948058128357,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "think"
+    },
+    {
+      "t_ms": 73140,
+      "t1_ms": 73280,
+      "kind": "speech_onset",
+      "conf": 0.9917324781417847,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "we"
+    },
+    {
+      "t_ms": 73280,
+      "t1_ms": 73500,
+      "kind": "speech_onset",
+      "conf": 0.790440559387207,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "could"
+    },
+    {
+      "t_ms": 73500,
+      "t1_ms": 73720,
+      "kind": "speech_onset",
+      "conf": 0.9672697186470032,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "fit"
+    },
+    {
+      "t_ms": 73720,
+      "t1_ms": 74160,
+      "kind": "speech_onset",
+      "conf": 0.5887184739112854,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "in"
+    },
+    {
+      "t_ms": 74160,
+      "t1_ms": 74320,
+      "kind": "speech_onset",
+      "conf": 0.07730969786643982,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 74320,
+      "t1_ms": 74620,
+      "kind": "speech_onset",
+      "conf": 0.9800702035427094,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "don't"
+    },
+    {
+      "t_ms": 74620,
+      "t1_ms": 74760,
+      "kind": "speech_onset",
+      "conf": 0.965675413608551,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "think"
+    },
+    {
+      "t_ms": 74760,
+      "t1_ms": 75260,
+      "kind": "speech_onset",
+      "conf": 0.9978760480880737,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "so"
+    },
+    {
+      "t_ms": 75260,
+      "t1_ms": 75500,
+      "kind": "speech_onset",
+      "conf": 0.12792403995990753,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Babe,"
+    },
+    {
+      "t_ms": 75500,
+      "t1_ms": 75660,
+      "kind": "speech_onset",
+      "conf": 0.9977647066116333,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 75660,
+      "t1_ms": 75840,
+      "kind": "speech_onset",
+      "conf": 0.9982129633426666,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "don't"
+    },
+    {
+      "t_ms": 75840,
+      "t1_ms": 76020,
+      "kind": "speech_onset",
+      "conf": 0.9987485408782959,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "care"
+    },
+    {
+      "t_ms": 76020,
+      "t1_ms": 76160,
+      "kind": "speech_onset",
+      "conf": 0.8192660808563232,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "if"
+    },
+    {
+      "t_ms": 76160,
+      "t1_ms": 76360,
+      "kind": "speech_onset",
+      "conf": 0.9955531358718872,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I'm"
+    },
+    {
+      "t_ms": 76360,
+      "t1_ms": 76720,
+      "kind": "speech_onset",
+      "conf": 0.9946862459182739,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "uncomfortable"
+    },
+    {
+      "t_ms": 76720,
+      "t1_ms": 77060,
+      "kind": "speech_onset",
+      "conf": 0.9894798398017883,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "and"
+    },
+    {
+      "t_ms": 77060,
+      "t1_ms": 77340,
+      "kind": "speech_onset",
+      "conf": 0.4862251877784729,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "switched"
+    },
+    {
+      "t_ms": 77340,
+      "t1_ms": 77680,
+      "kind": "speech_onset",
+      "conf": 0.00968002900481224,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "As"
+    },
+    {
+      "t_ms": 77680,
+      "t1_ms": 77880,
+      "kind": "speech_onset",
+      "conf": 0.9993065595626831,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "long"
+    },
+    {
+      "t_ms": 77880,
+      "t1_ms": 78020,
+      "kind": "speech_onset",
+      "conf": 0.9993509650230408,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "as"
+    },
+    {
+      "t_ms": 78020,
+      "t1_ms": 78200,
+      "kind": "speech_onset",
+      "conf": 0.9963949024677277,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I'm"
+    },
+    {
+      "t_ms": 78200,
+      "t1_ms": 78380,
+      "kind": "speech_onset",
+      "conf": 0.9997941851615906,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "with"
+    },
+    {
+      "t_ms": 78380,
+      "t1_ms": 78740,
+      "kind": "speech_onset",
+      "conf": 0.9979115128517151,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 78740,
+      "t1_ms": 79160,
+      "kind": "speech_onset",
+      "conf": 0.20979006588459015,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "No,"
+    },
+    {
+      "t_ms": 79220,
+      "t1_ms": 79360,
+      "kind": "speech_onset",
+      "conf": 0.9990692734718323,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 79360,
+      "t1_ms": 79640,
+      "kind": "speech_onset",
+      "conf": 0.9100261926651001,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "really"
+    },
+    {
+      "t_ms": 79640,
+      "t1_ms": 79880,
+      "kind": "speech_onset",
+      "conf": 0.9761072397232056,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "think"
+    },
+    {
+      "t_ms": 79880,
+      "t1_ms": 80040,
+      "kind": "speech_onset",
+      "conf": 0.9798055291175842,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 80040,
+      "t1_ms": 80180,
+      "kind": "speech_onset",
+      "conf": 0.998384952545166,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "should"
+    },
+    {
+      "t_ms": 80180,
+      "t1_ms": 80340,
+      "kind": "speech_onset",
+      "conf": 0.9932155609130859,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "get"
+    },
+    {
+      "t_ms": 80340,
+      "t1_ms": 80440,
+      "kind": "speech_onset",
+      "conf": 0.14872053265571594,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "a"
+    },
+    {
+      "t_ms": 80440,
+      "t1_ms": 80760,
+      "kind": "speech_onset",
+      "conf": 0.9536947011947632,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "hotel"
+    },
+    {
+      "t_ms": 80760,
+      "t1_ms": 81260,
+      "kind": "speech_onset",
+      "conf": 0.21918754279613495,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 81260,
+      "t1_ms": 81620,
+      "kind": "speech_onset",
+      "conf": 0.7101501226425171,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "will"
+    },
+    {
+      "t_ms": 81620,
+      "t1_ms": 82000,
+      "kind": "speech_onset",
+      "conf": 0.9266397356987,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 82000,
+      "t1_ms": 82180,
+      "kind": "speech_onset",
+      "conf": 0.9871969223022461,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "guess"
+    },
+    {
+      "t_ms": 82180,
+      "t1_ms": 82420,
+      "kind": "speech_onset",
+      "conf": 0.9776583909988403,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 82420,
+      "t1_ms": 82620,
+      "kind": "speech_onset",
+      "conf": 0.9945569038391113,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "always"
+    },
+    {
+      "t_ms": 82620,
+      "t1_ms": 82820,
+      "kind": "speech_onset",
+      "conf": 0.9965316653251648,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "think"
+    },
+    {
+      "t_ms": 82820,
+      "t1_ms": 82960,
+      "kind": "speech_onset",
+      "conf": 0.8055514693260193,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "of"
+    },
+    {
+      "t_ms": 82960,
+      "t1_ms": 83060,
+      "kind": "speech_onset",
+      "conf": 0.8830242156982422,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "me"
+    },
+    {
+      "t_ms": 83060,
+      "t1_ms": 83320,
+      "kind": "speech_onset",
+      "conf": 0.9356875419616699,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "first"
+    },
+    {
+      "t_ms": 83320,
+      "t1_ms": 83560,
+      "kind": "speech_onset",
+      "conf": 0.5377691984176636,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "babe"
+    },
+    {
+      "t_ms": 83560,
+      "t1_ms": 83860,
+      "kind": "speech_onset",
+      "conf": 0.7986042499542236,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I'll"
+    },
+    {
+      "t_ms": 83860,
+      "t1_ms": 83960,
+      "kind": "speech_onset",
+      "conf": 0.9939847588539124,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "get"
+    },
+    {
+      "t_ms": 83960,
+      "t1_ms": 84100,
+      "kind": "speech_onset",
+      "conf": 0.9963273406028748,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "a"
+    },
+    {
+      "t_ms": 84100,
+      "t1_ms": 84300,
+      "kind": "speech_onset",
+      "conf": 0.9962026476860046,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "hotel"
+    },
+    {
+      "t_ms": 84300,
+      "t1_ms": 84500,
+      "kind": "speech_onset",
+      "conf": 0.8838906288146973,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "and"
+    },
+    {
+      "t_ms": 84500,
+      "t1_ms": 84640,
+      "kind": "speech_onset",
+      "conf": 0.9774209856987,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "you"
+    },
+    {
+      "t_ms": 84640,
+      "t1_ms": 84760,
+      "kind": "speech_onset",
+      "conf": 0.9750588536262512,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "stay"
+    },
+    {
+      "t_ms": 84760,
+      "t1_ms": 85120,
+      "kind": "speech_onset",
+      "conf": 0.9993249177932739,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "here"
+    },
+    {
+      "t_ms": 85120,
+      "t1_ms": 85360,
+      "kind": "speech_onset",
+      "conf": 0.24462999403476715,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Well"
+    },
+    {
+      "t_ms": 85360,
+      "t1_ms": 85520,
+      "kind": "speech_onset",
+      "conf": 0.40205973386764526,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "like"
+    },
+    {
+      "t_ms": 85520,
+      "t1_ms": 85680,
+      "kind": "speech_onset",
+      "conf": 0.9175703525543213,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "what"
+    },
+    {
+      "t_ms": 85680,
+      "t1_ms": 85780,
+      "kind": "speech_onset",
+      "conf": 0.8268172144889832,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "time"
+    },
+    {
+      "t_ms": 85780,
+      "t1_ms": 85900,
+      "kind": "speech_onset",
+      "conf": 0.9189248085021973,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "is"
+    },
+    {
+      "t_ms": 85900,
+      "t1_ms": 86020,
+      "kind": "speech_onset",
+      "conf": 0.9889822602272034,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "your"
+    },
+    {
+      "t_ms": 86020,
+      "t1_ms": 86200,
+      "kind": "speech_onset",
+      "conf": 0.7946246862411499,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "flight"
+    },
+    {
+      "t_ms": 86200,
+      "t1_ms": 86400,
+      "kind": "speech_onset",
+      "conf": 0.1052638441324234,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "time?"
+    },
+    {
+      "t_ms": 87260,
+      "t1_ms": 87900,
+      "kind": "speech_onset",
+      "conf": 8.427200555161107e-06,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Tomorrow?"
+    },
+    {
+      "t_ms": 88760,
+      "t1_ms": 89060,
+      "kind": "speech_onset",
+      "conf": 0.5895294547080994,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Yeah"
+    },
+    {
+      "t_ms": 89060,
+      "t1_ms": 89560,
+      "kind": "speech_onset",
+      "conf": 0.31871103442972526,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "You're"
+    },
+    {
+      "t_ms": 89560,
+      "t1_ms": 89760,
+      "kind": "speech_onset",
+      "conf": 0.9281029105186462,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "going"
+    },
+    {
+      "t_ms": 89760,
+      "t1_ms": 90040,
+      "kind": "speech_onset",
+      "conf": 0.3456127643585205,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "home"
+    },
+    {
+      "t_ms": 90040,
+      "t1_ms": 90660,
+      "kind": "speech_onset",
+      "conf": 0.47029343247413635,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "right?"
+    },
+    {
+      "t_ms": 91080,
+      "t1_ms": 91260,
+      "kind": "speech_onset",
+      "conf": 0.8488426208496094,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Oh"
+    },
+    {
+      "t_ms": 91260,
+      "t1_ms": 91520,
+      "kind": "speech_onset",
+      "conf": 0.5254560112953186,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "no"
+    },
+    {
+      "t_ms": 91520,
+      "t1_ms": 92040,
+      "kind": "speech_onset",
+      "conf": 0.3255091905593872,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I"
+    },
+    {
+      "t_ms": 92040,
+      "t1_ms": 92180,
+      "kind": "speech_onset",
+      "conf": 0.988112211227417,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "don't"
+    },
+    {
+      "t_ms": 92180,
+      "t1_ms": 92380,
+      "kind": "speech_onset",
+      "conf": 0.9118662476539612,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "have"
+    },
+    {
+      "t_ms": 92380,
+      "t1_ms": 92380,
+      "kind": "speech_onset",
+      "conf": 0.9977720379829407,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "to"
+    },
+    {
+      "t_ms": 92380,
+      "t1_ms": 92560,
+      "kind": "speech_onset",
+      "conf": 0.9948370456695557,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "take"
+    },
+    {
+      "t_ms": 92560,
+      "t1_ms": 92720,
+      "kind": "speech_onset",
+      "conf": 0.9936493039131165,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "my"
+    },
+    {
+      "t_ms": 92720,
+      "t1_ms": 92980,
+      "kind": "speech_onset",
+      "conf": 0.9908422231674194,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "cousin"
+    },
+    {
+      "t_ms": 92980,
+      "t1_ms": 93120,
+      "kind": "speech_onset",
+      "conf": 0.39597153663635254,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "trick"
+    },
+    {
+      "t_ms": 93120,
+      "t1_ms": 93280,
+      "kind": "speech_onset",
+      "conf": 0.9356176257133484,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "or"
+    },
+    {
+      "t_ms": 93280,
+      "t1_ms": 93500,
+      "kind": "speech_onset",
+      "conf": 0.21723946928977966,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "cheating"
+    },
+    {
+      "t_ms": 93500,
+      "t1_ms": 93840,
+      "kind": "speech_onset",
+      "conf": 0.9764394760131836,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "anymore"
+    },
+    {
+      "t_ms": 93840,
+      "t1_ms": 94580,
+      "kind": "speech_onset",
+      "conf": 0.7312624007463455,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "I'm"
+    },
+    {
+      "t_ms": 94580,
+      "t1_ms": 94760,
+      "kind": "speech_onset",
+      "conf": 0.7878969311714172,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "staying"
+    },
+    {
+      "t_ms": 94760,
+      "t1_ms": 95580,
+      "kind": "speech_onset",
+      "conf": 0.998059093952179,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "here"
+    },
+    {
+      "t_ms": 95580,
+      "t1_ms": 96020,
+      "kind": "speech_onset",
+      "conf": 0.05891423299908638,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Until"
+    },
+    {
+      "t_ms": 96020,
+      "t1_ms": 96820,
+      "kind": "speech_onset",
+      "conf": 0.9812421798706055,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Halloween"
+    },
+    {
+      "t_ms": 97400,
+      "t1_ms": 97840,
+      "kind": "speech_onset",
+      "conf": 0.3345581293106079,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Halloween?"
+    },
+    {
+      "t_ms": 98700,
+      "t1_ms": 99340,
+      "kind": "speech_onset",
+      "conf": 0.819888710975647,
+      "detector": "faster-whisper-tiny",
+      "stem": "mixture",
+      "text": "Yeah"
+    }
+  ]
+}

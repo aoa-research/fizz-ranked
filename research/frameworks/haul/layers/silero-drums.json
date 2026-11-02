@@ -1,0 +1,1 @@
+{"candidate_id": "silero-vad", "row_id": "L-silero-drums", "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2", "pipeline_profile": "tape-1-local-layers", "seed": 0, "input": "drums", "refused": false, "reason": "", "layer": "drums", "voiced_ms": 0, "events": []}

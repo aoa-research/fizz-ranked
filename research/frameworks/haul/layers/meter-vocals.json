@@ -1,0 +1,28 @@
+{
+  "candidate_id": "librosa-beat-track",
+  "row_id": "L-meter-vocals",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local-layers",
+  "seed": 0,
+  "input": "vocals",
+  "refused": false,
+  "reason": "",
+  "meter": {
+    "owner": "none",
+    "shipped_bpm": null,
+    "score_bpm": 161.54902343749998,
+    "origin_ms": 81.26984126984127,
+    "grid_subdiv": null,
+    "beat_residual_ms": 121.3408565576303,
+    "e_k1_ms": 88.09035149121263,
+    "owner_gate_ms": 40.0,
+    "gate_result": "refused",
+    "voter_count": 201,
+    "percussive_onsets": 504,
+    "harmonic_onsets": 545,
+    "warnings": [
+      "no_grid_tactus_residual"
+    ]
+  },
+  "events": []
+}

@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-10-31T18:22:31.861511+00:00",
+  "decision": "incomplete",
+  "decision_note": "Fill after downstream bracket and human ASU listen.",
+  "cost_usd_total": null,
+  "checkpoints": [
+    {
+      "checkpoint_key": "stub",
+      "profile_id": "local-cpu-smoke",
+      "runs": [
+        "stub-clean"
+      ],
+      "winner": false
+    }
+  ],
+  "synthetic": {
+    "variant": "clean",
+    "beats": {
+      "f1_mix": 0.0,
+      "f1_bandit": 0.0,
+      "f1_clean": 0.0,
+      "recovery": null,
+      "recovery_reason": "pending"
+    },
+    "speech": {
+      "f1_mix": 0.0,
+      "f1_bandit": 0.0,
+      "f1_clean": 0.0,
+      "recovery": null,
+      "recovery_reason": "pending"
+    }
+  },
+  "asu": {
+    "notes": "pending"
+  }
+}

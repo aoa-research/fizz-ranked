@@ -1,0 +1,38 @@
+{
+  "run_id": "smoke-12s-cpu",
+  "profile_id": "local-cpu-smoke",
+  "status": "failed",
+  "checkpoint": {
+    "family": "bandit-v2",
+    "file": "checkpoint-multi.ckpt",
+    "md5": "fea2868787551b0cff36cfcf7c3622a3"
+  },
+  "input": {
+    "path": "/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/fixture/generated/slices/s0-12s.wav",
+    "media_hash": "sha256:9db89bbeb2b155394b96130837396ca3112afcd9270abb465f3dd230aefc9f81",
+    "duration_ms": 12000,
+    "sample_rate": 48000,
+    "channels": 1,
+    "source": "synthetic"
+  },
+  "backend": {
+    "device": "cpu",
+    "precision": "float32",
+    "chunk_seconds": 4.0
+  },
+  "implementation": {
+    "id": "bandit-infer",
+    "commit": "8f76499a32112c68f793dab8fe1a00d49b4fbfd5",
+    "env_lock_hash": "sha256:e83e24eeabe5579b5a6d36f12b60c4170e25794cc61efe67e21cdda3eda440df"
+  },
+  "started_at": "2026-10-31T18:37:03.885019+00:00",
+  "finished_at": "2026-10-31T18:46:35.312385+00:00",
+  "refused": false,
+  "failure_stage": "inference",
+  "reason": "Error opening '/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/runs/smoke-12s-cpu/stems/dx.wav': Format not recognised.",
+  "measurements": {
+    "peak_rss_mb": 1070.938,
+    "wall_seconds": 571.484243
+  },
+  "exception": "LibsndfileError: Error opening '/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/runs/smoke-12s-cpu/stems/dx.wav': Format not recognised.\nTraceback (most recent call last):\n  File \"/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/worker/run_separation.py\", line 384, in main\n    result = separate_wav(\n             ^^^^^^^^^^^^^\n  File \"/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/worker/adapter.py\", line 90, in separate_wav\n    sf.write(dest, stem_arr, target_sr)\n  File \"/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/.venv/lib/python3.12/site-packages/soundfile.py\", line 375, in write\n    with SoundFile(file, 'w', samplerate, channels,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/.venv/lib/python3.12/site-packages/soundfile.py\", line 708, in __init__\n    self._file = self._open(file, mode_int, closefd)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/.venv/lib/python3.12/site-packages/soundfile.py\", line 1296, in _open\n    raise LibsndfileError(err, prefix=f\"Error opening {self.name!r}: \")\nsoundfile.LibsndfileError: Error opening '/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/runs/smoke-12s-cpu/stems/dx.wav': Format not recognised.\n"
+}

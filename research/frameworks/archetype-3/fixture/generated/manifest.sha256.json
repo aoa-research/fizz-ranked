@@ -1,0 +1,14 @@
+{
+  "files": {
+    "mixes/clean_mix.wav": "a4fbcdfadb18ad32d31c39a75db1187629e81f58b3e2ca9ecff369eb52758475",
+    "mixes/music_minus_12_db_mix.wav": "742061bd99aec9b54fd93b5ca73a515958dd6a5170697ca5de1cfcd1f2cf552b",
+    "mixes/music_minus_20_db_mix.wav": "99311f38f3f580fac47781268d567c6c4ecf53e4190c57da04d441469727470b",
+    "mixes/ducking_under_speech_mix.wav": "15c2a3bcf8ab7aea3107e8d288d1b23e83d6e7f131e166a0df3d13063781df44",
+    "mixes/room_reverb_mix.wav": "b20cc7b09260b8b3a25d7bddd057a766378cb440dcd8a6bd36b35a484368b3aa",
+    "mixes/aac_social_mix.wav": "ec5961c6b27eb42d8581ec32b6495babbe1b4015879db95448efa75f1861c06f",
+    "stems/clean_speech.wav": "747b8c39baf3af6c3bc808c2c6a29dad796fc201c8b17c894beb1977b28805d9",
+    "stems/clean_music.wav": "826233356ed71f1a746a7e37ed045fa980a35b259e9f7a5241270368e7d89dab",
+    "stems/clean_fx.wav": "6ffbbe1b84e75b1a83e5db50ee00b747000432a99b7b2e3613f10a76d060cae5"
+  },
+  "seed": 42
+}

@@ -1,0 +1,777 @@
+{
+  "candidate_id": "basic-pitch",
+  "row_id": "R06",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local",
+  "seed": 0,
+  "input": "mix",
+  "refused": false,
+  "reason": "",
+  "events": [
+    {
+      "t_ms": 441,
+      "t1_ms": 592,
+      "kind": "music_onset",
+      "conf": 0.3202348053455353,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 60
+    },
+    {
+      "t_ms": 975,
+      "t1_ms": 1115,
+      "kind": "music_onset",
+      "conf": 0.4834037721157074,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 58
+    },
+    {
+      "t_ms": 2544,
+      "t1_ms": 2741,
+      "kind": "music_onset",
+      "conf": 0.4609734117984772,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 65
+    },
+    {
+      "t_ms": 3101,
+      "t1_ms": 3310,
+      "kind": "music_onset",
+      "conf": 0.5589157938957214,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 63
+    },
+    {
+      "t_ms": 3856,
+      "t1_ms": 3985,
+      "kind": "music_onset",
+      "conf": 0.48349401354789734,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 64
+    },
+    {
+      "t_ms": 4124,
+      "t1_ms": 4298,
+      "kind": "music_onset",
+      "conf": 0.3585359454154968,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 68
+    },
+    {
+      "t_ms": 5250,
+      "t1_ms": 5436,
+      "kind": "music_onset",
+      "conf": 0.47392988204956055,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 57
+    },
+    {
+      "t_ms": 9212,
+      "t1_ms": 9351,
+      "kind": "music_onset",
+      "conf": 0.4965308606624603,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 52
+    },
+    {
+      "t_ms": 12337,
+      "t1_ms": 12488,
+      "kind": "music_onset",
+      "conf": 0.29244711995124817,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 56
+    },
+    {
+      "t_ms": 14196,
+      "t1_ms": 14371,
+      "kind": "music_onset",
+      "conf": 0.34008318185806274,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 76
+    },
+    {
+      "t_ms": 16334,
+      "t1_ms": 16496,
+      "kind": "music_onset",
+      "conf": 0.43409493565559387,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 57
+    },
+    {
+      "t_ms": 16508,
+      "t1_ms": 16682,
+      "kind": "music_onset",
+      "conf": 0.326528400182724,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 72
+    },
+    {
+      "t_ms": 18680,
+      "t1_ms": 18831,
+      "kind": "music_onset",
+      "conf": 0.36421582102775574,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 67
+    },
+    {
+      "t_ms": 18831,
+      "t1_ms": 19017,
+      "kind": "music_onset",
+      "conf": 0.4880664050579071,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 67
+    },
+    {
+      "t_ms": 19296,
+      "t1_ms": 19505,
+      "kind": "music_onset",
+      "conf": 0.5146281719207764,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 70
+    },
+    {
+      "t_ms": 24803,
+      "t1_ms": 24942,
+      "kind": "music_onset",
+      "conf": 0.5317432284355164,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 52
+    },
+    {
+      "t_ms": 25209,
+      "t1_ms": 25360,
+      "kind": "music_onset",
+      "conf": 0.5855503678321838,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 51
+    },
+    {
+      "t_ms": 25360,
+      "t1_ms": 25499,
+      "kind": "music_onset",
+      "conf": 0.6001477837562561,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 50
+    },
+    {
+      "t_ms": 27091,
+      "t1_ms": 27242,
+      "kind": "music_onset",
+      "conf": 0.5198623538017273,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 47
+    },
+    {
+      "t_ms": 27381,
+      "t1_ms": 27544,
+      "kind": "music_onset",
+      "conf": 0.3808188736438751,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 35
+    },
+    {
+      "t_ms": 27753,
+      "t1_ms": 28079,
+      "kind": "music_onset",
+      "conf": 0.32083189487457275,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 31
+    },
+    {
+      "t_ms": 28973,
+      "t1_ms": 29171,
+      "kind": "music_onset",
+      "conf": 0.36081281304359436,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 30
+    },
+    {
+      "t_ms": 30484,
+      "t1_ms": 30751,
+      "kind": "music_onset",
+      "conf": 0.6385906338691711,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 93
+    },
+    {
+      "t_ms": 32540,
+      "t1_ms": 32749,
+      "kind": "music_onset",
+      "conf": 0.429296612739563,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 69
+    },
+    {
+      "t_ms": 34945,
+      "t1_ms": 35096,
+      "kind": "music_onset",
+      "conf": 0.44121044874191284,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 71
+    },
+    {
+      "t_ms": 36107,
+      "t1_ms": 36281,
+      "kind": "music_onset",
+      "conf": 0.5749257206916809,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 69
+    },
+    {
+      "t_ms": 36478,
+      "t1_ms": 36838,
+      "kind": "music_onset",
+      "conf": 0.44460272789001465,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 69
+    },
+    {
+      "t_ms": 36838,
+      "t1_ms": 37036,
+      "kind": "music_onset",
+      "conf": 0.6868606209754944,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 68
+    },
+    {
+      "t_ms": 38152,
+      "t1_ms": 38349,
+      "kind": "music_onset",
+      "conf": 0.6103681921958923,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 71
+    },
+    {
+      "t_ms": 40034,
+      "t1_ms": 40208,
+      "kind": "music_onset",
+      "conf": 0.28326818346977234,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 69
+    },
+    {
+      "t_ms": 40208,
+      "t1_ms": 40347,
+      "kind": "music_onset",
+      "conf": 0.6207900047302246,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 69
+    },
+    {
+      "t_ms": 40916,
+      "t1_ms": 41776,
+      "kind": "music_onset",
+      "conf": 0.5467456579208374,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 69
+    },
+    {
+      "t_ms": 41253,
+      "t1_ms": 41415,
+      "kind": "music_onset",
+      "conf": 0.473776638507843,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 81
+    },
+    {
+      "t_ms": 44680,
+      "t1_ms": 44831,
+      "kind": "music_onset",
+      "conf": 0.4410896897315979,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 65
+    },
+    {
+      "t_ms": 45632,
+      "t1_ms": 45761,
+      "kind": "music_onset",
+      "conf": 0.3809477388858795,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 70
+    },
+    {
+      "t_ms": 46168,
+      "t1_ms": 46319,
+      "kind": "music_onset",
+      "conf": 0.5857844948768616,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 76
+    },
+    {
+      "t_ms": 47678,
+      "t1_ms": 47876,
+      "kind": "music_onset",
+      "conf": 0.27473512291908264,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 66
+    },
+    {
+      "t_ms": 47980,
+      "t1_ms": 48131,
+      "kind": "music_onset",
+      "conf": 0.3950749933719635,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 56
+    },
+    {
+      "t_ms": 49199,
+      "t1_ms": 49431,
+      "kind": "music_onset",
+      "conf": 0.5105072259902954,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 61
+    },
+    {
+      "t_ms": 49594,
+      "t1_ms": 49734,
+      "kind": "music_onset",
+      "conf": 0.42986202239990234,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 60
+    },
+    {
+      "t_ms": 50059,
+      "t1_ms": 50210,
+      "kind": "music_onset",
+      "conf": 0.4872918725013733,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 58
+    },
+    {
+      "t_ms": 50756,
+      "t1_ms": 50977,
+      "kind": "music_onset",
+      "conf": 0.4754050374031067,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 58
+    },
+    {
+      "t_ms": 52464,
+      "t1_ms": 52661,
+      "kind": "music_onset",
+      "conf": 0.4489471912384033,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 71
+    },
+    {
+      "t_ms": 52847,
+      "t1_ms": 52998,
+      "kind": "music_onset",
+      "conf": 0.41212257742881775,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 71
+    },
+    {
+      "t_ms": 52998,
+      "t1_ms": 53161,
+      "kind": "music_onset",
+      "conf": 0.5158300399780273,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 71
+    },
+    {
+      "t_ms": 53625,
+      "t1_ms": 53754,
+      "kind": "music_onset",
+      "conf": 0.6338656544685364,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 70
+    },
+    {
+      "t_ms": 53777,
+      "t1_ms": 53917,
+      "kind": "music_onset",
+      "conf": 0.4848048985004425,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 71
+    },
+    {
+      "t_ms": 54358,
+      "t1_ms": 54509,
+      "kind": "music_onset",
+      "conf": 0.4710005223751068,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 73
+    },
+    {
+      "t_ms": 54892,
+      "t1_ms": 55031,
+      "kind": "music_onset",
+      "conf": 0.5799838900566101,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 77
+    },
+    {
+      "t_ms": 55623,
+      "t1_ms": 55752,
+      "kind": "music_onset",
+      "conf": 0.5575321316719055,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 70
+    },
+    {
+      "t_ms": 55752,
+      "t1_ms": 55973,
+      "kind": "music_onset",
+      "conf": 0.4552423655986786,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 71
+    },
+    {
+      "t_ms": 55973,
+      "t1_ms": 56124,
+      "kind": "music_onset",
+      "conf": 0.42830413579940796,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 71
+    },
+    {
+      "t_ms": 56495,
+      "t1_ms": 56727,
+      "kind": "music_onset",
+      "conf": 0.7513710260391235,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 74
+    },
+    {
+      "t_ms": 57412,
+      "t1_ms": 57704,
+      "kind": "music_onset",
+      "conf": 0.5528537631034851,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 72
+    },
+    {
+      "t_ms": 57704,
+      "t1_ms": 57855,
+      "kind": "music_onset",
+      "conf": 0.5748327970504761,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 72
+    },
+    {
+      "t_ms": 58087,
+      "t1_ms": 58412,
+      "kind": "music_onset",
+      "conf": 0.6200971603393555,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 72
+    },
+    {
+      "t_ms": 59865,
+      "t1_ms": 60120,
+      "kind": "music_onset",
+      "conf": 0.46202173829078674,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 69
+    },
+    {
+      "t_ms": 60805,
+      "t1_ms": 61003,
+      "kind": "music_onset",
+      "conf": 0.5322247743606567,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 70
+    },
+    {
+      "t_ms": 62095,
+      "t1_ms": 62374,
+      "kind": "music_onset",
+      "conf": 0.3689877986907959,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 69
+    },
+    {
+      "t_ms": 62107,
+      "t1_ms": 62269,
+      "kind": "music_onset",
+      "conf": 0.4479832947254181,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 63
+    },
+    {
+      "t_ms": 64593,
+      "t1_ms": 64813,
+      "kind": "music_onset",
+      "conf": 0.347974568605423,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 87
+    },
+    {
+      "t_ms": 68357,
+      "t1_ms": 68566,
+      "kind": "music_onset",
+      "conf": 0.4297991693019867,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 64
+    },
+    {
+      "t_ms": 69274,
+      "t1_ms": 69448,
+      "kind": "music_onset",
+      "conf": 0.5430925488471985,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 52
+    },
+    {
+      "t_ms": 75874,
+      "t1_ms": 76048,
+      "kind": "music_onset",
+      "conf": 0.5265872478485107,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 65
+    },
+    {
+      "t_ms": 76640,
+      "t1_ms": 76791,
+      "kind": "music_onset",
+      "conf": 0.35137370228767395,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 62
+    },
+    {
+      "t_ms": 77744,
+      "t1_ms": 77918,
+      "kind": "music_onset",
+      "conf": 0.33181580901145935,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 65
+    },
+    {
+      "t_ms": 78452,
+      "t1_ms": 78615,
+      "kind": "music_onset",
+      "conf": 0.5642113089561462,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 50
+    },
+    {
+      "t_ms": 78917,
+      "t1_ms": 79137,
+      "kind": "music_onset",
+      "conf": 0.5629002451896667,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 57
+    },
+    {
+      "t_ms": 81101,
+      "t1_ms": 81310,
+      "kind": "music_onset",
+      "conf": 0.5046751499176025,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 50
+    },
+    {
+      "t_ms": 81310,
+      "t1_ms": 81497,
+      "kind": "music_onset",
+      "conf": 0.5872227549552917,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 50
+    },
+    {
+      "t_ms": 82216,
+      "t1_ms": 82402,
+      "kind": "music_onset",
+      "conf": 0.40022796392440796,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 59
+    },
+    {
+      "t_ms": 82483,
+      "t1_ms": 82785,
+      "kind": "music_onset",
+      "conf": 0.5030958652496338,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 60
+    },
+    {
+      "t_ms": 82785,
+      "t1_ms": 82925,
+      "kind": "music_onset",
+      "conf": 0.3162241280078888,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 59
+    },
+    {
+      "t_ms": 83076,
+      "t1_ms": 83215,
+      "kind": "music_onset",
+      "conf": 0.5725165009498596,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 55
+    },
+    {
+      "t_ms": 83913,
+      "t1_ms": 84133,
+      "kind": "music_onset",
+      "conf": 0.5229254961013794,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 60
+    },
+    {
+      "t_ms": 84284,
+      "t1_ms": 84528,
+      "kind": "music_onset",
+      "conf": 0.40146929025650024,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 57
+    },
+    {
+      "t_ms": 84900,
+      "t1_ms": 85051,
+      "kind": "music_onset",
+      "conf": 0.6823247075080872,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 55
+    },
+    {
+      "t_ms": 85178,
+      "t1_ms": 85318,
+      "kind": "music_onset",
+      "conf": 0.508989691734314,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 62
+    },
+    {
+      "t_ms": 85598,
+      "t1_ms": 85737,
+      "kind": "music_onset",
+      "conf": 0.530567467212677,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 63
+    },
+    {
+      "t_ms": 92289,
+      "t1_ms": 92440,
+      "kind": "music_onset",
+      "conf": 0.29646098613739014,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 66
+    },
+    {
+      "t_ms": 96123,
+      "t1_ms": 96285,
+      "kind": "music_onset",
+      "conf": 0.5329400300979614,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 63
+    },
+    {
+      "t_ms": 97109,
+      "t1_ms": 97389,
+      "kind": "music_onset",
+      "conf": 0.4538613557815552,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 62
+    },
+    {
+      "t_ms": 98550,
+      "t1_ms": 98690,
+      "kind": "music_onset",
+      "conf": 0.618388295173645,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 59
+    },
+    {
+      "t_ms": 98701,
+      "t1_ms": 98852,
+      "kind": "music_onset",
+      "conf": 0.5455016493797302,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 60
+    },
+    {
+      "t_ms": 101432,
+      "t1_ms": 101641,
+      "kind": "music_onset",
+      "conf": 0.4990064203739166,
+      "detector": "basic-pitch",
+      "stem": "mixture",
+      "midi": 29
+    }
+  ]
+}

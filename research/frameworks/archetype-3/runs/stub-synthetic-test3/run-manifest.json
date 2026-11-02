@@ -1,0 +1,59 @@
+{
+  "run_id": "stub-synthetic-test3",
+  "profile_id": "local-cpu-smoke",
+  "status": "success",
+  "checkpoint": {
+    "family": "bandit-v2",
+    "file": "checkpoint-multi.ckpt",
+    "md5": "fea2868787551b0cff36cfcf7c3622a3",
+    "sha256": "abcfccf65446752a057f4a302c941479a54b7560ebf8d7bca039d2ea98e64cfc"
+  },
+  "input": {
+    "path": "/Users/gallagher/Documents/fizz-ranked/research/frameworks/archetype-3/fixture/generated/mixes/clean_mix.wav",
+    "media_hash": "sha256:a4fbcdfadb18ad32d31c39a75db1187629e81f58b3e2ca9ecff369eb52758475",
+    "duration_ms": 60000,
+    "sample_rate": 48000,
+    "channels": 1,
+    "source": "synthetic"
+  },
+  "backend": {
+    "device": "cpu",
+    "precision": "float32",
+    "chunk_seconds": 4.0,
+    "peak_rss_mb": 118.203,
+    "wall_seconds": 0.237357,
+    "seconds_per_audio_second": 0.003956,
+    "cost_usd_estimate": 0.0
+  },
+  "implementation": {
+    "id": "stub",
+    "commit": "",
+    "env_lock_hash": "sha256:e83e24eeabe5579b5a6d36f12b60c4170e25794cc61efe67e21cdda3eda440df"
+  },
+  "started_at": "2026-10-31T18:32:42.370482+00:00",
+  "finished_at": "2026-10-31T18:32:42.608057+00:00",
+  "refused": false,
+  "stems": {
+    "dx": {
+      "path": "runs/stub-synthetic-test3/stems/dx.wav",
+      "sha256": "9429e8fd1ca87814a117b4446129fa3a6624762cbeb1c5230e8d2061f9df2619",
+      "sample_rate": 48000,
+      "channels": 1,
+      "samples": 2880000
+    },
+    "mx": {
+      "path": "runs/stub-synthetic-test3/stems/mx.wav",
+      "sha256": "b8ad9fa544aff57de40eaf1aa45f389bb5d4c9120a55cf9b7191bd42f22735be",
+      "sample_rate": 48000,
+      "channels": 1,
+      "samples": 2880000
+    },
+    "fx": {
+      "path": "runs/stub-synthetic-test3/stems/fx.wav",
+      "sha256": "54731ba9fcf6f9417096e88f103d818b71fc5fd7a4f0017bb5d6a765bea2ec9f",
+      "sample_rate": 48000,
+      "channels": 1,
+      "samples": 2880000
+    }
+  }
+}

@@ -1,0 +1,4770 @@
+{
+  "candidate_id": "librosa-onset",
+  "row_id": "R01",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local",
+  "seed": 0,
+  "input": "mix",
+  "refused": false,
+  "reason": "",
+  "source_file": "fizz-engine/out/run-a.fizz",
+  "source_pipeline": "archetype-1-librosa-onset",
+  "caption": {
+    "bpm": 215.33203125,
+    "origin_ms": 11.609977324263038
+  },
+  "events": [
+    {
+      "t_ms": 81.26984126984127,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.7085316181182861,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 278.6394557823129,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3255590796470642,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 441.1791383219955,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.42551758885383606,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 626.9387755102041,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2364632487297058,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 789.4784580498866,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16638687252998352,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 1102.9478458049887,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.24727541208267212,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 1311.9274376417234,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4098809063434601,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 1439.6371882086166,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11254056543111801,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 1625.3968253968253,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4251660406589508,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 1822.766439909297,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.524347186088562,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 1973.6961451247166,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3412359356880188,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 2136.235827664399,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3765895366668701,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 2321.9954648526077,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3024809956550598,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 2461.315192743764,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.7412587404251099,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 2670.294784580499,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4842374920845032,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 2809.614512471655,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4911752939224243,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 2972.154195011338,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1907312572002411,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 3181.1337868480723,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.27869468927383423,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 3343.673469387755,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21467307209968567,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 3587.4829931972786,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2024727314710617,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 3738.412698412699,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.20826174318790436,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 3866.122448979592,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16142986714839935,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 3993.8321995464853,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6083174347877502,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 4133.151927437642,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.24597856402397156,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 4260.861678004536,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22598896920681,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 4435.011337868481,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21044908463954926,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 4620.770975056689,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19519145786762238,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 4783.310657596372,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18407714366912842,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 4969.07029478458,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13625743985176086,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 5201.269841269841,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.8719948530197144,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 5433.469387755103,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.709487795829773,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 5584.399092970521,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.43122392892837524,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 5712.108843537415,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2889799475669861,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 5886.25850340136,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2369574010372162,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 6072.018140589569,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5173181295394897,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 6199.727891156463,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13637582957744598,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 6420.31746031746,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.7271283268928528,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 6571.247165532879,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6960523128509521,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 6722.1768707483,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6327839493751526,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 6861.496598639456,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6688072681427002,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 7012.426303854875,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.793671727180481,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 7186.57596371882,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0792045146226883,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 7360.725623582766,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09830697625875473,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 7546.485260770975,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11218228191137314,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 7720.6349206349205,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.381161630153656,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 7883.174603174603,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07877830415964127,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 8022.49433106576,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0741477981209755,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 8196.643990929704,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0914822593331337,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 8394.013605442178,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.260935515165329,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 8626.213151927437,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08745472133159637,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 8765.532879818593,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5593993663787842,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 8904.85260770975,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09338867664337158,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 9171.8820861678,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2732519805431366,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 9334.421768707482,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2082357406616211,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 9496.961451247165,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0873958021402359,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 9694.331065759638,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09480297565460205,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 9845.260770975055,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.071628138422966,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 9984.580498866213,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.34282034635543823,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 10170.340136054423,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.30549076199531555,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 10321.269841269841,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18846046924591064,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 10483.809523809525,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15326261520385742,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 10692.789115646257,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09791869670152664,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 10866.938775510205,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.38727515935897827,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 10994.648526077099,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.31254252791404724,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 11133.968253968254,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12497137486934662,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 11296.507936507936,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13296911120414734,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 11482.267573696145,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16346877813339233,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 11679.637188208617,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19482538104057312,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 11807.34693877551,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08954349905252457,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 11958.27664399093,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2080535739660263,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 12155.6462585034,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.31544816493988037,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 12341.40589569161,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.26780834794044495,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 12585.215419501134,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13972066342830658,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 12794.195011337868,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4942708909511566,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 12956.734693877552,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1665455549955368,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 13142.494331065758,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2530612051486969,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 13293.42403628118,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2016298472881317,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 13444.3537414966,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14796167612075806,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 13618.503401360544,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2181635946035385,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 13850.702947845806,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15718594193458557,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 14001.632653061224,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.30902257561683655,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 14199.002267573696,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12458795309066772,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 14338.321995464852,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14851687848567963,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 14535.691609977324,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14768484234809875,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 14709.84126984127,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16271457076072693,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 14849.160997732426,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.06590444594621658,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 14976.87074829932,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16379936039447784,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 15104.580498866213,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.122646763920784,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 15290.340136054421,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.38809916377067566,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 15476.099773242631,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07867451012134552,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 15627.029478458051,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08842584490776062,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 15917.278911564626,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17533378303050995,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 16161.088435374151,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.28086915612220764,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 16312.01814058957,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19966156780719757,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 16462.94784580499,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14734700322151184,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 16625.48752834467,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12798823416233063,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 16776.41723356009,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1811181753873825,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 16927.34693877551,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12297911196947098,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 17066.666666666668,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10817338526248932,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 17264.03628117914,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09542405605316162,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 17414.96598639456,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1648406833410263,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 17554.285714285714,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1137813851237297,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 17705.21541950113,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09946312010288239,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 17867.755102040817,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.228697270154953,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 18065.124716553288,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12246208637952805,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 18285.714285714286,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10875658690929413,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 18425.03401360544,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1329980343580246,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 18587.573696145126,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5018026828765869,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 18761.72335600907,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.29095080494880676,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 18924.26303854875,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17711161077022552,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 19098.4126984127,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3497914969921112,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 19319.0022675737,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.49847477674484253,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 19469.931972789116,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1742924600839615,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 19609.25170068027,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14716412127017975,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 19841.451247165533,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19234304130077362,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 20015.60090702948,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07117051631212234,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 20178.14058956916,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19748668372631073,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 20387.120181405895,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11011877655982971,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 20607.709750566893,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11669392138719559,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 20747.02947845805,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15265870094299316,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 20886.349206349205,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21074216067790985,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 21025.668934240362,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.33559250831604004,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 21153.378684807256,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12434803694486618,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 21327.528344671202,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15744590759277344,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 21478.458049886623,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2574155628681183,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 21652.607709750566,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1746297925710678,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 21780.31746031746,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14152199029922485,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 21908.027210884353,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11703804135322571,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 22047.34693877551,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1556393951177597,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 22221.496598639456,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.29308512806892395,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 22349.206349206346,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09429208189249039,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 22488.526077097507,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13350117206573486,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 22651.06575963719,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.29048776626586914,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 22929.705215419504,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.36783432960510254,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 23127.074829931975,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07911444455385208,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 23278.004535147393,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13088153302669525,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 23428.93424036281,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1720169335603714,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 23591.473922902496,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08707641810178757,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 23846.89342403628,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08330041915178299,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 24009.433106575965,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10515650361776352,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 24148.752834467123,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.26134875416755676,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 24415.78231292517,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13619014620780945,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 24578.321995464852,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07948552072048187,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 24740.861678004534,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.32446926832199097,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 24880.18140589569,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13667798042297363,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 25065.941043083898,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.23475641012191772,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 25251.700680272108,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12615767121315002,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 25425.850340136054,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10801897197961807,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 25600.0,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15850892663002014,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 25774.149659863946,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09642867743968964,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 25936.689342403628,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08813834935426712,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 26110.839002267574,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16350741684436798,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 26250.15873015873,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11307507753372192,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 26412.69841269841,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11428484320640564,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 26610.068027210888,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19163158535957336,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 26737.77777777778,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08362148702144623,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 26900.31746031746,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1085914745926857,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 27074.467120181405,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07746180891990662,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 27248.61678004535,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08384176343679428,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 27376.326530612245,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09835291653871536,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 27504.03628117914,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11111317574977875,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 27701.405895691612,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09833162277936935,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 27829.115646258506,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10384515672922134,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 28061.31519274376,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22412508726119995,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 28223.854875283447,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.20958547294139862,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 28363.174603174604,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07950545102357864,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 28583.764172335603,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09692360460758209,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 28723.083900226757,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09185080975294113,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 28908.843537414967,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09839985519647598,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 29152.65306122449,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08739475905895233,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 29291.972789115647,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08331245929002762,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 29500.95238095238,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08762175589799881,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 29733.151927437644,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08464047312736511,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 29895.691609977323,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07769380509853363,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 30104.67120181406,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1339261382818222,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 30255.60090702948,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1685907542705536,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 30406.530612244896,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.24587763845920563,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 30545.850340136058,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.26094329357147217,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 30673.56009070295,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.289652556180954,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 30894.149659863946,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.20669060945510864,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 31126.34920634921,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12810750305652618,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 31277.278911564626,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12925204634666443,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 31428.208616780044,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.020886145532131195,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 31590.748299319726,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0954626202583313,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 31764.897959183676,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.039677467197179794,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 31892.607709750566,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1506401002407074,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 32031.927437641727,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14704735577106476,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 32159.63718820862,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1828198879957199,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 32333.786848072563,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21640196442604065,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 32554.37641723356,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17438480257987976,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 32740.136054421768,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1353524625301361,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 32914.28571428571,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2604409456253052,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 33053.60544217687,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11706120520830154,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 33192.92517006803,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1683783382177353,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 33332.244897959186,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12610207498073578,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 33494.78458049887,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1233714371919632,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 33657.32426303854,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11619526147842407,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 33785.03401360544,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10175732523202896,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 33947.573696145126,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.581204891204834,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 34133.333333333336,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08836974948644638,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 34272.65306122449,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12867535650730133,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 34411.97278911564,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2521402835845947,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 34539.68253968254,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6901729106903076,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 34748.662131519275,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4156966805458069,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 34934.42176870748,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22970975935459137,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 35108.57142857143,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17319847643375397,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 35329.160997732426,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21268899738788605,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 35561.360544217685,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2232826054096222,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 35770.34013605442,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10057497769594193,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 35990.92970521542,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2628497779369354,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 36118.639455782315,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.42729106545448303,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 36327.619047619046,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3051748275756836,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 36466.9387755102,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.25251907110214233,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 36699.138321995466,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10483070462942123,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 36826.84807256236,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12101513892412186,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 37000.99773242631,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12437238544225693,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 37140.31746031746,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1092357262969017,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 37314.467120181405,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22076524794101715,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 37523.44671201814,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.39675042033195496,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 37697.596371882086,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17258456349372864,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 37883.356009070296,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22044670581817627,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 38011.06575963719,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.25559964776039124,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 38173.60544217687,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16041631996631622,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 38347.755102040814,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2222549319267273,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 38487.07482993197,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2553784251213074,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 38707.664399092966,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2679920792579651,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 38881.814058956916,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13644061982631683,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 39090.79365079365,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2139487862586975,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 39218.50340136054,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.31809040904045105,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 39392.65306122449,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.30801790952682495,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 39531.97278911565,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19349068403244019,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 39694.51247165533,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.20906274020671844,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 39903.49206349206,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11267877370119095,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 40089.251700680274,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22617490589618683,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 40228.57142857143,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.24704772233963013,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 40414.33106575964,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1769050806760788,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 40553.6507936508,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5104079842567444,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 40681.36054421769,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1263551414012909,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 40809.070294784586,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2597658336162567,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 40960.0,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1623353362083435,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 41099.319727891154,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1314261555671692,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 41296.68934240363,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10291139036417007,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 41436.009070294785,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12392805516719818,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 41575.32879818594,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10905343294143677,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 41795.91836734694,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2316649854183197,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 41946.84807256236,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1853005737066269,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 42086.16780045351,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08878733217716217,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 42225.487528344675,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0912533551454544,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 42538.95691609977,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4950917959213257,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 42666.666666666664,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1112167090177536,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 42840.816326530614,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21762581169605255,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 43014.965986394556,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.24928435683250427,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 43212.335600907034,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2348734587430954,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 43421.315192743765,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16686643660068512,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 43583.85487528345,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.05197077617049217,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 43769.61451247166,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08288311213254929,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 43908.93424036281,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08895322680473328,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 44059.86394557823,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10103784501552582,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 44199.183673469386,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12260129302740097,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 44361.723356009075,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09227311611175537,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 44512.65306122449,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08759550005197525,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 44686.80272108843,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.859082043170929,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 44872.56235827665,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1349135786294937,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 45116.37188208617,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2854519188404083,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 45348.57142857143,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.43347400426864624,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 45569.160997732426,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.28807443380355835,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 45696.87074829932,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2338944673538208,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 45847.800453514734,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.432149738073349,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 46033.56009070295,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13808201253414154,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 46161.269841269845,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.299975723028183,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 46312.19954648526,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.20696519315242767,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 46439.90929705215,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10666286945343018,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 46614.058956916095,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.24393215775489807,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 46788.208616780044,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12967920303344727,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 46985.578231292515,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18741732835769653,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 47159.727891156464,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1805907040834427,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 47333.87755102041,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10937359184026718,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 47554.467120181405,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14937560260295868,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 47693.78684807256,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13447155058383942,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 47914.376417233565,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15124671161174774,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 48042.08616780046,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14504554867744446,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 48193.01587301587,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10567092150449753,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 48378.775510204076,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1331861913204193,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 48541.315192743765,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10205063968896866,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 48761.904761904756,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10380417853593826,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 48947.66439909297,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1737755388021469,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 49086.98412698413,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10746928304433823,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 49319.183673469386,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14186793565750122,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 49504.943310657596,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.443168967962265,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 49760.36281179138,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15750128030776978,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 49888.07256235828,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16942498087882996,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 50120.272108843536,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14110712707042694,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 50294.42176870748,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2527047395706177,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 50491.791383219956,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09367691725492477,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 50631.11111111111,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.06467671692371368,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 50944.58049886621,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11056546121835709,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 51246.43990929705,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3494223952293396,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 51397.36961451247,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22049163281917572,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 51571.51927437642,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.23570163547992706,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 51757.27891156462,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.295102596282959,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 51896.598639455784,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.20872193574905396,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 52152.01814058957,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1518682837486267,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 52291.337868480725,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.048728492110967636,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 52453.87755102041,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3808118999004364,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 52628.02721088436,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10164844989776611,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 52767.34693877551,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4404681622982025,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 52953.10657596371,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.059485264122486115,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 53162.08616780045,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12330906838178635,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 53405.89569160998,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2633263170719147,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 53556.82539682539,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.39282429218292236,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 53696.14512471655,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10021328181028366,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 53823.85487528345,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.42423078417778015,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 54044.444444444445,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22668816149234772,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 54241.814058956916,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2106451839208603,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 54415.963718820865,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2797456979751587,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 54613.333333333336,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3089868426322937,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 54764.26303854876,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13605065643787384,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 54973.24263038549,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13401862978935242,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 55182.22222222222,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13601580262184143,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 55344.7619047619,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2751176357269287,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 55553.74149659864,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2982214689254761,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 55785.941043083905,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2007976472377777,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 55960.09070294785,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21399180591106415,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 56157.46031746032,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.27505484223365784,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 56296.78004535147,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13600850105285645,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 56482.53968253968,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1531122773885727,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 56621.859410430836,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1238907054066658,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 56784.399092970525,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1951119750738144,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 56970.15873015873,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.06355311721563339,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 57097.86848072562,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.06863899528980255,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 57353.28798185941,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21647022664546967,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 57539.047619047626,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09901105612516403,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 57724.80725623583,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16634462773799896,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 57875.73696145124,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1374073326587677,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 58038.27664399093,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16341416537761688,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 58165.986394557825,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1098656952381134,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 58374.965986394556,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12609823048114777,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 58525.89569160998,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1682594269514084,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 58653.60544217687,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.06074384227395058,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 58816.14512471655,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09360019862651825,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 58955.464852607714,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09204009920358658,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 59187.66439909297,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2080535739660263,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 59385.034013605444,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11120843142271042,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 59547.57369614512,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.052961088716983795,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 59733.333333333336,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08139430731534958,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 59895.87301587302,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.31353285908699036,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 60139.68253968254,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2067575752735138,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 60290.61224489796,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2602292001247406,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 60441.54195011337,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14730361104011536,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 60662.13151927438,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.30983516573905945,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 60813.06122448979,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19595587253570557,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 60952.38095238095,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1704588532447815,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 61126.5306122449,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.06143699586391449,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 61323.90022675737,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1264951378107071,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 61451.60997732426,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1429806500673294,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 61614.14965986395,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14912232756614685,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 61776.68934240363,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4700097143650055,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 61997.27891156463,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1285695880651474,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 62148.208616780044,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.23148947954177856,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 62287.5283446712,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16667601466178894,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 62450.06802721088,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1307743936777115,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 62635.8276643991,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15654483437538147,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 62775.14739229025,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14915572106838226,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 62902.857142857145,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11306639760732651,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 63169.88662131519,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2203947901725769,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 63320.816326530614,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15223991870880127,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 63483.35600907029,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14536188542842865,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 63645.89569160998,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12427981197834015,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 63796.8253968254,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1263873428106308,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 63924.53514739229,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12264713644981384,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 64087.07482993198,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10274548828601837,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 64307.66439909297,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10592232644557953,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 64493.42403628118,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09926777333021164,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 64632.74376417233,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10232960432767868,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 64760.45351473922,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12213007360696793,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 64888.16326530612,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1318732053041458,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 65027.48299319728,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14717690646648407,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 65155.19274376417,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1203811764717102,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 65282.902494331065,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12236098200082779,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 65457.052154195015,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13771286606788635,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 65607.98185941043,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13311076164245605,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 65758.91156462584,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1357416957616806,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 65956.28117913831,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09862896054983139,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 66095.60090702948,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10751469433307648,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 66292.97052154195,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07881545275449753,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 66490.34013605442,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08616041392087936,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 66699.31972789115,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19575224816799164,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 66966.3492063492,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2540926933288574,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 67128.88888888889,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.28879275918006897,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 67337.86848072562,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15751877427101135,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 67546.84807256235,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08344227820634842,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 67697.77777777777,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2132129967212677,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 67871.92743764173,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.7662460207939148,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 67999.63718820862,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6788179874420166,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 68127.34693877552,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08983070403337479,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 68278.27664399093,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 68487.25623582766,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3598652482032776,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 68661.40589569161,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3312109410762787,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 68847.16553287981,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11449107527732849,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 69021.31519274377,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1945960819721222,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 69207.07482993197,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5479602217674255,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 69439.27437641723,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08206308633089066,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 69601.81405895692,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5815356373786926,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 69787.57369614513,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18318161368370056,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 69973.33333333333,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.335016667842865,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 70101.04308390022,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2845320701599121,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 70298.4126984127,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.36353909969329834,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 70484.1723356009,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3170010447502136,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 70751.20181405896,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19372202455997467,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 70925.3514739229,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.38128456473350525,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 71076.28117913831,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15950684249401093,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 71203.9909297052,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09749282151460648,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 71401.36054421768,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12831804156303406,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 71552.2902494331,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12097284197807312,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 71703.21995464854,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.06961557269096375,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 71854.14965986395,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.26278600096702576,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 72016.68934240362,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07383761554956436,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 72144.39909297052,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.7644501328468323,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 72318.54875283447,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3979489505290985,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 72469.4784580499,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3591611981391907,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 72643.62811791383,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18550695478916168,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 72899.04761904762,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19183038175106049,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 73084.80725623583,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.25733688473701477,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 73282.1768707483,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.44966378808021545,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 73456.32653061225,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1232176348567009,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 73607.25623582766,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.25620850920677185,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 73746.57596371883,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2429450899362564,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 73897.50566893425,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17049989104270935,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 74071.65532879818,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12324858456850052,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 74245.80498866213,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5454298853874207,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 74419.95464852607,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17318499088287354,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 74570.8843537415,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08711425960063934,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 74733.42403628118,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08867046982049942,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 74895.96371882087,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2445206493139267,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 75046.89342403629,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12910334765911102,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 75174.60317460318,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10457579791545868,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 75325.5328798186,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5443447232246399,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 75499.68253968254,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5506070852279663,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 75685.44217687075,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11112266778945923,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 75813.15192743765,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6351800560951233,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 76010.52154195012,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22853881120681763,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 76173.0612244898,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10843566060066223,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 76393.6507936508,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5841032862663269,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 76567.80045351473,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18358463048934937,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 76741.95011337868,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.29582422971725464,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 76904.48979591837,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2968893349170685,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 77067.02947845805,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14908558130264282,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 77241.179138322,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3068709969520569,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 77415.32879818593,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5459977984428406,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 77612.6984126984,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1192789375782013,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 77775.23809523809,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17083826661109924,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 77972.60770975056,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3455614447593689,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 78100.31746031746,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21907515823841095,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 78262.85714285714,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1401117593050003,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 78541.49659863945,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10902618616819382,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 78680.81632653062,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0956769660115242,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 78901.40589569161,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.46136578917503357,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 79029.1156462585,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11200442910194397,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 79180.04535147392,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12773080170154572,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 79319.36507936509,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.26731836795806885,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 79458.68480725623,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07466890662908554,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 79632.83446712018,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09083102643489838,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 79772.15419501135,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17699748277664185,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 79957.91383219956,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13933366537094116,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 80120.45351473923,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2020120918750763,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 80271.38321995465,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2601427435874939,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 80399.09297052154,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1875736564397812,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 80561.63265306123,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4364684224128723,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 80700.95238095238,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14421182870864868,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 80944.76190476191,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10274277627468109,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 81084.08163265306,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2947678864002228,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 81269.84126984127,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08890024572610855,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 81409.16099773243,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.20843608677387238,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 81560.09070294784,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13222697377204895,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 81757.46031746031,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14257296919822693,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 81896.78004535148,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5158506035804749,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 82070.92970521541,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.25343671441078186,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 82210.24943310658,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19875475764274597,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 82349.56916099774,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18612858653068542,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 82477.27891156463,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22766909003257751,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 82604.98866213152,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13813765347003937,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 82790.74829931973,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6251128315925598,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 82953.28798185941,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10912729799747467,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 83185.48752834466,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.37043190002441406,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 83336.41723356009,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.41225549578666687,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 83510.56689342404,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3189813494682312,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 83696.32653061223,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3078533709049225,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 83835.6462585034,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5231515765190125,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 83963.3560090703,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21967102587223053,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 84172.33560090703,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4958101809024811,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 84369.7052154195,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1694636195898056,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 84532.24489795919,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6887659430503845,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 84659.95464852608,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4502268433570862,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 84799.27437641723,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09058868885040283,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 84973.42403628117,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1386784017086029,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 85194.01360544217,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.3883407413959503,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 85368.16326530612,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.25734812021255493,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 85519.09297052154,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.21761664748191833,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 85774.51247165533,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17354650795459747,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 85902.22222222222,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1615760326385498,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 86169.25170068028,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.16824588179588318,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 86389.84126984127,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08541736006736755,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 86563.9909297052,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.20780910551548004,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 86691.7006802721,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10485092550516129,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 86865.85034013605,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13220377266407013,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 87040.0,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.33677780628204346,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 87248.97959183673,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09643835574388504,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 87492.78911564626,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10708444565534592,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 87643.71882086167,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6562172174453735,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 87806.25850340136,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12839438021183014,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 88003.62811791383,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18089044094085693,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 88131.33786848072,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12210385501384735,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 88317.09750566893,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10450607538223267,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 88502.85714285714,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07862292230129242,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 88665.39682539682,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2987838089466095,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 88851.15646258504,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09109431505203247,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 89048.5260770975,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1864493489265442,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 89222.67573696145,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08038479089736938,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 89373.60544217686,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0820479542016983,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 89512.92517006803,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14471018314361572,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 89687.07482993197,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1193852424621582,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 89872.83446712019,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14694060385227203,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 90070.20408163265,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19233889877796173,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 90267.57369614512,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0878363847732544,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 90395.28344671201,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08495938032865524,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 90546.21315192743,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11460697650909424,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 90743.58276643991,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0924578532576561,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 90882.90249433107,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09339374303817749,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 91068.66213151928,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6017404794692993,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 91219.59183673469,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.17214903235435486,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 91416.96145124716,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2171178013086319,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 91602.72108843537,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12625934183597565,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 91742.04081632654,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13458383083343506,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 91916.19047619047,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.9306319952011108,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 92067.1201814059,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13986879587173462,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 92206.43990929704,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15281279385089874,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 92357.36961451248,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19570696353912354,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 92566.3492063492,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.6907538175582886,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 92705.66893424037,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.7326234579086304,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 92879.8185941043,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18848493695259094,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 93030.74829931972,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.23366694152355194,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 93228.11791383219,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5276387929916382,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 93379.04761904762,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1796698421239853,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 93518.36734693877,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5161272883415222,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 93692.51700680272,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2476065307855606,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 93959.54648526077,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.124942347407341,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 94087.25623582766,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.08180735260248184,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 94214.96598639456,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09023968130350113,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 94447.16553287982,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.36001741886138916,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 94574.87528344672,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.27942973375320435,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 94737.41496598639,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15638992190361023,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 94934.78458049888,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19596156477928162,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 95085.71428571429,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.06567918509244919,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 95271.4739229025,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11784248799085617,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 95480.45351473923,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12461046874523163,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 95619.77324263038,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18711493909358978,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 95828.75283446713,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.39224737882614136,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 95979.68253968254,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.14376801252365112,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 96130.61224489796,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19554221630096436,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 96281.54195011337,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.28991568088531494,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 96420.86167800454,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.33446741104125977,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 96548.57142857143,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.19323554635047913,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 96745.9410430839,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07013961672782898,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 96920.09070294784,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0983651876449585,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 97117.46031746031,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2049333155155182,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 97314.8299319728,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13123103976249695,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 97500.58956916099,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09677678346633911,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 97628.29931972788,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2079433798789978,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 97825.66893424037,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.13548064231872559,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 97999.8185941043,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.0831243246793747,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 98127.5283446712,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.07466069608926773,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 98266.84807256235,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09474124759435654,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 98406.16780045352,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09443578869104385,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 98591.92743764173,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.22237682342529297,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 98719.63718820862,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.11969487369060516,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 98928.61678004534,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.2472134381532669,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 99125.98639455783,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.051092956215143204,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 99265.30612244898,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1613498032093048,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 99393.01587301587,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.20407022535800934,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 99532.33560090703,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.12041032314300537,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 99752.92517006802,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.18401972949504852,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 99892.24489795919,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.237606480717659,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 100136.0544217687,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.171003520488739,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 100403.08390022676,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.15375405550003052,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 100542.40362811791,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09702841192483902,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 100728.16326530612,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09534405171871185,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 100913.92290249433,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.24389205873012543,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 101076.46258503401,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.10692363977432251,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 101285.44217687074,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.1142636239528656,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 101761.45124716553,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.5424609184265137,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 101947.21088435374,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.4379292130470276,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 102121.36054421769,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.09418883919715881,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 102272.2902494331,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.05234214663505554,
+      "detector": "librosa.onset",
+      "stem": "music"
+    },
+    {
+      "t_ms": 102423.21995464854,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 0.03811511769890785,
+      "detector": "librosa.onset",
+      "stem": "music"
+    }
+  ]
+}

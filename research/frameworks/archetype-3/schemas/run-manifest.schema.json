@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fizz.archetype3.run-manifest.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "profile_id",
+    "status",
+    "checkpoint",
+    "input",
+    "backend",
+    "implementation",
+    "started_at",
+    "finished_at",
+    "refused"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "profile_id": { "type": "string" },
+    "status": { "enum": ["success", "failed", "refused"] },
+    "checkpoint": { "$ref": "#/$defs/checkpoint" },
+    "input": { "$ref": "#/$defs/input" },
+    "backend": { "$ref": "#/$defs/backend" },
+    "implementation": { "$ref": "#/$defs/implementation" },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "refused": { "type": "boolean" },
+    "stems": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dx", "mx", "fx"],
+      "properties": {
+        "dx": { "$ref": "#/$defs/stem" },
+        "mx": { "$ref": "#/$defs/stem" },
+        "fx": { "$ref": "#/$defs/stem" }
+      }
+    },
+    "failure_stage": { "type": "string", "minLength": 1 },
+    "reason": { "type": "string" },
+    "exception": { "type": "string" },
+    "exit_code": { "type": "integer" },
+    "measurements": { "$ref": "#/$defs/failure_measurements" },
+    "sanity_path": { "type": "string" },
+    "leakage_path": { "type": "string" },
+    "downstream_dir": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "success" } },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["stems"],
+        "properties": {
+          "refused": { "const": false },
+          "checkpoint": {
+            "required": ["family", "file", "md5", "sha256"]
+          },
+          "input": {
+            "required": ["path", "media_hash", "duration_ms", "sample_rate", "channels"]
+          },
+          "backend": {
+            "required": [
+              "device",
+              "precision",
+              "chunk_seconds",
+              "peak_rss_mb",
+              "wall_seconds",
+              "seconds_per_audio_second",
+              "cost_usd_estimate"
+            ]
+          },
+          "implementation": {
+            "required": ["id", "commit", "env_lock_hash"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "enum": ["failed", "refused"] } },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["failure_stage", "reason", "measurements"],
+        "properties": {
+          "stems": false
+        },
+        "anyOf": [{ "required": ["exception"] }, { "required": ["exit_code"] }]
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "refused" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "refused": { "const": true }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "status": { "const": "failed" } },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "refused": { "const": false }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "file", "md5"],
+      "properties": {
+        "family": { "enum": ["bandit-v2", "bandit-v1"] },
+        "file": { "type": "string" },
+        "md5": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "media_hash", "duration_ms", "sample_rate"],
+      "properties": {
+        "path": { "type": "string" },
+        "media_hash": { "type": "string", "pattern": "^sha256:" },
+        "duration_ms": { "type": "integer", "minimum": 1 },
+        "sample_rate": { "type": "integer", "minimum": 8000 },
+        "channels": { "type": "integer", "minimum": 1 },
+        "variant": { "type": "string" },
+        "source": { "enum": ["synthetic", "asu_excerpt", "other"] }
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["device", "precision", "chunk_seconds"],
+      "properties": {
+        "device": { "enum": ["cpu", "cuda"] },
+        "precision": { "enum": ["float32", "float16", "bfloat16"] },
+        "chunk_seconds": { "type": "number", "minimum": 0.5 },
+        "gpu_model": { "type": "string" },
+        "peak_vram_mb": { "type": "number" },
+        "peak_rss_mb": { "type": "number", "minimum": 0 },
+        "wall_seconds": { "type": "number", "minimum": 0 },
+        "seconds_per_audio_second": { "type": "number", "minimum": 0 },
+        "cost_usd_estimate": { "type": "number", "minimum": 0 }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "commit": { "type": "string" },
+        "env_lock_hash": { "type": "string", "pattern": "^sha256:" }
+      }
+    },
+    "stem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "sample_rate", "channels", "samples"],
+      "properties": {
+        "path": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "sample_rate": { "type": "integer", "minimum": 8000 },
+        "channels": { "type": "integer", "minimum": 1 },
+        "samples": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "failure_measurements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["peak_rss_mb", "wall_seconds"],
+      "properties": {
+        "peak_rss_mb": { "type": "number", "minimum": 0 },
+        "wall_seconds": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

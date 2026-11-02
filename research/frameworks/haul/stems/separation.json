@@ -1,0 +1,33 @@
+{
+  "model": "openunmix-umxl",
+  "device": "cpu",
+  "license": "MIT code; umxl weights CC BY-NC-SA",
+  "simultaneous": true,
+  "louder_stem_rule": false,
+  "note": "umxl has vocals, drums, bass, and other. It has no ambient class. residual is mix minus those four, kept as its own layer.",
+  "energy_fraction_of_mix": {
+    "vocals": 0.8141362071037292,
+    "drums": 0.009955341927707195,
+    "bass": 0.08466404676437378,
+    "other": 0.026147887110710144,
+    "residual": 0.005335300229489803
+  },
+  "frames": 1054,
+  "frame_ms": 100,
+  "active_fraction": {
+    "vocals": 0.6129032258064516,
+    "drums": 0.9032258064516129,
+    "bass": 0.9136622390891841,
+    "other": 0.8444022770398482,
+    "residual": 0.9658444022770398
+  },
+  "vocal_and_music_fraction": 0.5977229601518027,
+  "vocal_and_music_and_residual_fraction": 0.5977229601518027,
+  "targets_written": [
+    "vocals",
+    "drums",
+    "bass",
+    "other",
+    "residual"
+  ]
+}

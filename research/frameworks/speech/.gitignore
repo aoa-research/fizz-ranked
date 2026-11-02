@@ -1,0 +1,5 @@
+.venv/
+*.wav
+weights/
+__pycache__/
+*.pyc

@@ -1,0 +1,3110 @@
+{
+  "candidate_id": "essentia",
+  "row_id": "R15",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local",
+  "seed": 0,
+  "input": "mix",
+  "refused": false,
+  "reason": "",
+  "license": "AGPL-3.0",
+  "tempo_bpm": 135.6008,
+  "events": [
+    {
+      "t_ms": 46.44,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 278.639,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 417.959,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 708.209,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 928.798,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 1102.948,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 1253.878,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 1509.297,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 1787.936,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 1973.696,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 2310.385,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 2461.315,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 2565.805,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 2658.685,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 2798.005,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 2983.764,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 3169.524,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 3413.333,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 3610.703,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 3715.193,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 3761.633,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 3970.612,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 4121.542,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 4318.912,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 4411.791,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 4458.231,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 4667.211,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 4876.191,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 5166.44,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 5305.759,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 5410.249,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 5479.909,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 5688.889,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 5886.259,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 6048.798,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 6269.388,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 6536.417,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 6687.347,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 6838.277,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 6989.206,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 7256.236,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 7685.805,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 8301.134,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 8394.013,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 8753.922,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 8962.902,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 9137.053,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 9218.322,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 9322.812,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 9972.971,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 10054.24,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 10147.12,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 10298.05,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 10414.149,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 10483.809,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 10750.839,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 10843.719,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 10913.379,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 11122.358,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 11261.678,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 11366.168,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 11563.538,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 11668.027,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 12085.986,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 12341.406,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 12631.656,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 12759.365,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 12945.125,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 13130.884,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 13595.284,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 13966.803,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 14048.073,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 14628.572,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 14976.871,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 15023.311,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 15267.12,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 15348.39,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 15534.15,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 15661.86,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 15719.91,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 15905.669,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 15998.549,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 16126.259,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 16335.238,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 16648.708,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 16741.587,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 17786.486,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 17983.854,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 18146.395,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 18483.084,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 18692.064,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 18854.603,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 18982.313,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 19168.072,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 19319.002,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 19446.712,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 19597.641,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 20201.361,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 20468.39,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 20712.2,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 20897.959,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 20990.839,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 21606.169,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 22105.396,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 22209.887,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 22627.846,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 22906.485,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 23672.743,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 24148.752,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 24241.632,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 24404.173,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 24694.422,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 25158.821,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 26087.62,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 26122.45,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 27318.277,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 28223.854,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 29976.961,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 30511.021,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 30661.951,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 30743.219,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 32240.906,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 32415.058,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 32902.676,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 33564.445,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 33831.474,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 33959.183,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 34179.771,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 34353.924,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 34516.464,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 34725.441,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 34922.813,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 35038.91,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 35166.622,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 35398.819,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 35561.359,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 35619.411,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 35979.321,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 36316.01,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 36420.498,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 36757.187,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 37175.148,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 37477.005,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 37860.138,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 38254.875,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 38359.364,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 38463.856,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 38696.053,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 38951.473,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 39206.894,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 39381.042,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 39497.143,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 39682.903,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 39949.932,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 40193.741,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 40321.453,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 40542.042,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 40739.41,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 42271.927,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 42515.736,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 42805.984,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 42887.257,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 42980.137,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 43189.117,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 43293.606,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 44651.974,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 44872.562,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 44977.051,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 45313.74,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 45476.28,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 45708.481,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 45836.189,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 46138.05,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 46323.811,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 46486.351,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 46590.839,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 46973.969,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 47159.729,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 47206.169,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 47461.586,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 49145.035,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 49330.795,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 49365.623,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 49481.724,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 49760.365,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 49888.073,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 49992.561,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 50108.662,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 50271.202,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 50735.6,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 51025.852,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 51246.441,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 51385.761,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 51559.91,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 51734.058,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 51873.379,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 52384.216,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 52755.737,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 52987.938,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 53313.015,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 53394.287,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 53556.824,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 53789.024,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 53893.517,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 54032.833,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 54346.302,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 54601.723,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 54764.263,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 54857.143,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 55298.321,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 55530.521,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 55762.722,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 55960.091,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 56134.239,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 56238.731,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 56459.32,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 56505.76,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 57364.899,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 57550.659,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 57597.099,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 57724.808,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 57782.856,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 58049.885,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 59872.654,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 60267.391,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 60638.912,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 60813.061,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 60929.161,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 61172.97,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 61347.118,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 61614.151,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 61753.468,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 62032.108,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 62241.089,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 62508.118,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 62635.826,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 62984.127,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 63169.888,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 63425.304,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 66676.102,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 66943.13,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 67070.839,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 67117.279,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 67326.256,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 67419.136,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 67674.561,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 67848.709,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 67988.029,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 68255.058,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 68371.155,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 68638.184,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 68777.504,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 68916.824,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 69021.317,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 69195.465,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 69532.158,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 69741.135,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 69961.723,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 70089.432,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 70240.364,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 70472.565,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 70588.661,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 70739.594,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 70902.13,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 71250.427,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 71761.269,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 71842.537,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 72109.566,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 72283.722,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 72539.139,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 72736.511,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 72933.876,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 73073.196,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 73177.689,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 73293.785,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 73491.158,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 73595.65,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 73746.574,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 74222.588,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 74431.564,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 74628.937,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 74768.257,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 74895.966,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 75197.823,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 75476.463,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 75789.932,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 76068.573,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 76231.11,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 76382.042,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 76474.922,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 76649.071,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 76753.563,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 76881.271,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 77113.472,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 77229.568,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 77392.105,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 77659.142,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 77879.73,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 78135.147,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 78332.52,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 78878.189,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 79075.554,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 79307.755,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 79528.343,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 79760.544,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 79957.916,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 80166.893,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 80271.385,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 80538.414,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 81002.815,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 81327.888,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 81641.357,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 81861.954,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 81989.662,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 82314.743,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 82477.28,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 82686.256,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 82790.749,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 82837.189,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 83034.561,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 83173.874,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 83313.194,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 83522.179,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 83673.103,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 83835.648,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 83940.14,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 84149.117,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 84474.197,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 84671.562,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 84845.711,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 85031.471,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 85159.187,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 85344.94,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 85495.872,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 85600.365,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 85646.805,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 85995.102,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 86215.691,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 86436.279,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 86865.852,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 87028.389,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 87608.887,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 87841.087,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 88630.569,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 89036.919,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 89269.119,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 89478.096,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 89582.588,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 89779.953,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 90058.594,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 91033.829,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 91289.253,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 91579.498,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 91892.967,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 92287.712,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 92380.592,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 92543.129,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 92694.061,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 92949.478,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 93123.627,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 93216.507,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 93506.76,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 93704.124,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 94307.846,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 94447.166,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 94609.703,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 94760.635,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 95178.596,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 95677.826,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 95805.534,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 96084.175,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 96281.54,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 96397.644,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 97059.41,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 97605.08,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 98568.71,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 98708.031,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 99358.185,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 99601.997,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 99973.518,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 100403.084,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 100635.284,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 100797.821,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 100925.529,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 101355.103,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 101691.788,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 101865.944,
+      "t1_ms": null,
+      "kind": "music_onset",
+      "conf": 1.0,
+      "detector": "essentia",
+      "stem": "mixture"
+    }
+  ]
+}

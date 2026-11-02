@@ -1,0 +1,64 @@
+{
+  "windows": [
+    {
+      "id": "speech_only",
+      "t0_ms": 0,
+      "t1_ms": 8000,
+      "dx_rms": 0.051461996867726824,
+      "mx_rms": 0.10002935402309475,
+      "fx_rms": 0.08007101702533223,
+      "speech_in_mx_ratio": 1.943751858997021,
+      "music_in_dx_ratio": null
+    },
+    {
+      "id": "music_only",
+      "t0_ms": 8000,
+      "t1_ms": 16000,
+      "dx_rms": 0.08734211793752138,
+      "mx_rms": 0.10425987820339785,
+      "fx_rms": 0.08188827785177771,
+      "speech_in_mx_ratio": null,
+      "music_in_dx_ratio": 0.837734693391769
+    },
+    {
+      "id": "fx_only",
+      "t0_ms": 16000,
+      "t1_ms": 22000,
+      "dx_rms": 0.05620373697280714,
+      "mx_rms": 0.1009137696308478,
+      "fx_rms": 0.08016544273587581,
+      "speech_in_mx_ratio": null,
+      "music_in_dx_ratio": null
+    },
+    {
+      "id": "speech_quiet_music",
+      "t0_ms": 22000,
+      "t1_ms": 35000,
+      "dx_rms": 0.055145790112402907,
+      "mx_rms": 0.10043111706808745,
+      "fx_rms": 0.08017071421151502,
+      "speech_in_mx_ratio": 1.8211927881019985,
+      "music_in_dx_ratio": 0.549090672026739
+    },
+    {
+      "id": "speech_music_fx",
+      "t0_ms": 35000,
+      "t1_ms": 45000,
+      "dx_rms": 0.057458301590206755,
+      "mx_rms": 0.10070488427472879,
+      "fx_rms": 0.08022549516093941,
+      "speech_in_mx_ratio": 1.7526602724928568,
+      "music_in_dx_ratio": 0.5705612139218188
+    },
+    {
+      "id": "processed",
+      "t0_ms": 45000,
+      "t1_ms": 60000,
+      "dx_rms": 0.05572738940632073,
+      "mx_rms": 0.10043111903186645,
+      "fx_rms": 0.08009654952108514,
+      "speech_in_mx_ratio": 1.8021859322606164,
+      "music_in_dx_ratio": 0.554881687953282
+    }
+  ]
+}

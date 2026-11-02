@@ -1,0 +1,6 @@
+{
+  "run_id": "smoke-12s-cpu",
+  "status": "failed",
+  "peak_rss_mb": 1070.938,
+  "wall_seconds": 571.484243
+}

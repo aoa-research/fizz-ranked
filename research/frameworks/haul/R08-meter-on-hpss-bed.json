@@ -1,0 +1,23 @@
+{
+  "candidate_id": "librosa-beat-track",
+  "row_id": "R08",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local",
+  "seed": 0,
+  "input": "mix",
+  "refused": false,
+  "reason": "",
+  "meter": {
+    "bpm": 162.8740234375,
+    "origin_ms": 118.108128145602,
+    "beat_residual_ms": 116.54575408680616,
+    "e_k1_ms": 87.4775524955458,
+    "owner_gate_ms": 40.0,
+    "gate_result": "refused",
+    "voter_count": 226,
+    "warnings": [
+      "no_grid_tactus_residual"
+    ]
+  },
+  "events": []
+}

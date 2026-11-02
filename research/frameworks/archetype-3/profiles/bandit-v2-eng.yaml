@@ -1,0 +1,21 @@
+profile_id: bandit-v2-eng
+authority: cuda-canonical
+bandit:
+  family: bandit-v2
+  repo_env: BANDIT_V2_ROOT
+  checkpoint_file: checkpoint-eng.ckpt
+  checkpoint_md5: 9b74787e7f752709ce986ba1b1ac29a9
+  zenodo_record: "12701995"
+  sample_rate: 48000
+  stems:
+    dx: speech
+    mx: music
+    fx: sfx
+inference:
+  device: cuda
+  precision: float32
+  chunk_seconds: 8.0
+  batch_size: 1
+downstream:
+  beat_detector: beat_this.final0
+  speech_detector: faster_whisper.tiny.v0

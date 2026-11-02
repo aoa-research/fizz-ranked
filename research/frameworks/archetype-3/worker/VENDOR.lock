@@ -1,0 +1,7 @@
+# Phase 1 inference runtime (not upstream Hydra bandit-v2 graph)
+bandit_infer_repo=https://github.com/ChenPaulYu/bandit-infer
+bandit_infer_commit=8f76499a32112c68f793dab8fe1a00d49b4fbfd5
+
+# Reference only — not invoked by run_separation.py in Phase 1
+bandit_v2_repo=https://github.com/kwatcharasupat/bandit-v2
+bandit_v2_commit=unpinned

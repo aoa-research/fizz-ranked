@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "frozen_meter": {
+    "snap_budget_ms": 12,
+    "coverage_margin": 0.04,
+    "subdivision_menu": [[2, 4], [3, 6], [5, 7]],
+    "owner_beat_residual_gate_ms": 40
+  },
+  "candidates": [
+    {
+      "id": "librosa-hpss",
+      "lane": "baseline",
+      "license": "ISC (librosa)",
+      "installed": true,
+      "notes": "HPSS onset probe and owner-path meter in fizz-engine; comparison row for all lanes.",
+      "movable_metric": "music_stem_beat_residual_ms"
+    },
+    {
+      "id": "silero-vad-faster-whisper-tiny",
+      "lane": "EN-TYPE",
+      "license": "MIT (Silero VAD); MIT (faster-whisper)",
+      "installed": true,
+      "notes": "Speech draft only. silero-vad 6.2.3 and faster-whisper 1.2.1 tiny. Word times are not a 12 ms snap. research/frameworks/speech/.venv.",
+      "movable_metric": "speech_region_error_ms"
+    },
+    {
+      "id": "montreal-forced-aligner",
+      "lane": "EN-TYPE",
+      "license": "MIT (code); acoustic models have their own licenses",
+      "installed": false,
+      "notes": "Syllable nuclei once a transcript exists; no conda on this Mac.",
+      "movable_metric": "syllable_error_ms"
+    },
+    {
+      "id": "torchcrepe-tiny",
+      "lane": "EN-TYPE",
+      "license": "MIT",
+      "installed": true,
+      "notes": "Pitch-hold / sung vs spoken after stem exists; research/frameworks/music/.venv.",
+      "movable_metric": "pitch_hold_accuracy"
+    },
+    {
+      "id": "basic-pitch",
+      "lane": "EN-TYPE",
+      "license": "Apache-2.0",
+      "installed": true,
+      "notes": "Note attacks on an instrumental stem. basic-pitch 0.4.0 via CoreML, no TensorFlow. research/frameworks/music/.venv.",
+      "movable_metric": "note_onset_f"
+    },
+    {
+      "id": "pyscenedetect",
+      "lane": "EN-CUT",
+      "license": "BSD-3-Clause",
+      "installed": true,
+      "notes": "edit_cut candidates. scenedetect 0.7.2 in research/frameworks/cuts-metrics/.venv.",
+      "movable_metric": "cut_agreement"
+    },
+    {
+      "id": "mir-eval",
+      "lane": "EN-GOLD",
+      "license": "MIT",
+      "installed": true,
+      "notes": "Metric only, not a detector. mir_eval 0.8.2. Synthetic onset F on a 50 ms window was 1.0.",
+      "movable_metric": "none"
+    },
+    {
+      "id": "sam-audio-small",
+      "lane": "EN-SEP",
+      "license": "SAM License (Meta)",
+      "installed": false,
+      "notes": "Pinned in separation/; weights not on this Mac.",
+      "movable_metric": "music_stem_beat_residual_ms"
+    },
+    {
+      "id": "audiosep",
+      "lane": "EN-SEP",
+      "license": "MIT (code); checkpoint rights are separate",
+      "installed": false,
+      "notes": "Pinned; weights not downloaded on this machine.",
+      "movable_metric": "music_stem_beat_residual_ms"
+    },
+    {
+      "id": "demucs-htdemucs",
+      "lane": "EN-SEP",
+      "license": "MIT (code); official weights research-use only",
+      "installed": false,
+      "notes": "Second opinion on drums; weights not downloaded here.",
+      "movable_metric": "music_stem_beat_residual_ms"
+    }
+  ]
+}

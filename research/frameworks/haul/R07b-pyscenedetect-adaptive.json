@@ -1,0 +1,164 @@
+{
+  "candidate_id": "pyscenedetect-adaptive",
+  "row_id": "R07b",
+  "media_hash": "sha256:54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+  "pipeline_profile": "tape-1-local",
+  "seed": 0,
+  "input": "picture",
+  "refused": false,
+  "reason": "",
+  "events": [
+    {
+      "t_ms": 6448,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 7758,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 14552,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 18552,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 30000,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 32380,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 33932,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 37345,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 39000,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 41828,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 48897,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 52413,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 66620,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 67828,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 69587,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 75172,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 85068,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 97000,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    },
+    {
+      "t_ms": 101380,
+      "t1_ms": null,
+      "kind": "edit_cut",
+      "conf": 1.0,
+      "detector": "pyscenedetect-adaptive",
+      "stem": "mixture"
+    }
+  ]
+}

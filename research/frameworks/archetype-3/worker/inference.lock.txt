@@ -1,0 +1,9 @@
+torch==2.15.0
+numpy==2.5.4
+soundfile==0.14.0
+PyYAML==6.0.3
+jsonschema==4.26.0
+scipy==1.18.1
+bandit-infer==0.1.0
+python==3.12
+bandit-infer-commit=8f76499a32112c68f793dab8fe1a00d49b4fbfd5

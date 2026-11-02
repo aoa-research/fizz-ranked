@@ -1,0 +1,41 @@
+{
+  "run_id": "stub-clean",
+  "profile_id": "local-cpu-smoke",
+  "checkpoint": {
+    "family": "bandit-v2",
+    "file": "checkpoint-multi.ckpt",
+    "md5": "fea2868787551b0cff36cfcf7c3622a3"
+  },
+  "input": {
+    "path": "fixture/generated/mixes/clean_mix.wav",
+    "media_hash": "sha256:a4fbcdfadb18ad32d31c39a75db1187629e81f58b3e2ca9ecff369eb52758475",
+    "duration_ms": 60000,
+    "sample_rate": 48000,
+    "variant": "",
+    "source": "synthetic"
+  },
+  "backend": {
+    "device": "cpu",
+    "precision": "float32",
+    "chunk_seconds": 4.0
+  },
+  "started_at": "2026-10-31T18:22:29.105540+00:00",
+  "finished_at": "2026-10-31T18:22:29.346972+00:00",
+  "refused": false,
+  "reason": "",
+  "stems": {
+    "dx": {
+      "path": "runs/stub-clean/stems/dx.wav",
+      "sha256": "1cc974455e7a827510347c20fc3715333391923d9ffad361b2377019bc336916"
+    },
+    "mx": {
+      "path": "runs/stub-clean/stems/mx.wav",
+      "sha256": "86834353b0d58b3593c80ff9b35ee768d0301f2f20ac2a9857ad230fe56ea1af"
+    },
+    "fx": {
+      "path": "runs/stub-clean/stems/fx.wav",
+      "sha256": "27ed79c3c0081e9610b93ed4b6d20f0c8cbff1b4a21d89edede70517ed3d3d71"
+    }
+  },
+  "bandit_repo_commit": ""
+}
