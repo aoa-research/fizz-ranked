@@ -56,15 +56,39 @@ Accent rule: cyan is sparse — active underlines, focus rings, field particle t
 
 ```text
 [ FizzField canvas + veil ]
-[ SiteNav — brand | Home Invited Runs Profile | Contact ]
-[ Hero — kicker · stacked display · lede · invite CTA ]
+[ SiteNav — brand | Home Invited Runs Profile | Subscribe ]
+[ Hero — kicker · stacked display · lede ]
+[ Newsletter panel — email sign-up + private-invite link ]
 [ Doors — Invited · Account ]
-[ Contact — email + social row ]
+[ Contact — email panel ]
+[ Socials row ]
 [ Marquee tape ]
 [ Legal line ]
 ```
 
 Inner app routes (`/invited`, `/runs`, `/profile`, `/c/*`, auth) reuse the same nav + token shell with a dark app stage, not the light grey MVP shell.
+
+## 4b. Newsletter CTA primitive
+
+Marketing home primary CTA is email subscribe (not an invite paste field).
+
+| Layer | Spec |
+|---|---|
+| Panel | `min(560px, 100% − 48px)`, `padding 24px`, `border 1px rgba(255,255,255,.12)`, `background rgba(18,28,43,.62)`, hard `8px 8px 0` shadow, `backdrop-filter blur(8px)`, border transition 240ms |
+| Eyebrow | “Newsletter” label with 28×1px cyan rule (kicker pattern) |
+| Row | CSS grid: `1fr auto` ≥640px; single column below (full-width button on narrow) |
+| Input | `min-height 52px`, dark fill, cyan focus ring; error border `#ff8a7a` |
+| Button | Global `.aoa-button--primary`; `min-width 150px` desktop; label “Sending…” while busy |
+| Microcopy | Launch news, charts, invite drops; unsubscribe anytime |
+| Honeypot | `company` field off-screen (not `display:none`); always sent in JSON |
+
+**State machine:** `idle` → `submitting` → `success` \| `error` (with API or client error code). Client pre-check: trimmed email must contain `@` and `.` in domain before POST. On error, keep email value and refocus input. Success replaces form body: Bebas “You are in.” + inbox line + `Follow @fizzranked` → `#contact`.
+
+**API:** `POST /api/subscribe` — JSON `{ email, source: 'web-home' \| 'web-nav' \| 'web-footer', company }`. Responses: `200 {ok:true}`; `400` invalid_email/bad_request; `429` rate_limited; `403` forbidden; `500` server_error. Network/abort → server_error. 10s `AbortController` timeout.
+
+**A11y:** `aria-label` on form; `htmlFor` on eyebrow; `role="status"` / `aria-live="polite"` on success; `role="alert"` on errors; `aria-busy` on submit; `aria-invalid` when errored.
+
+**Motion:** Success panel border shifts to cyan tint; body entrance `opacity` + `translateY(8px→0)` 360ms; disabled under `prefers-reduced-motion`.
 
 ## 5. Motion budget (ship ≥ 3)
 
@@ -91,6 +115,9 @@ Inner app routes (`/invited`, `/runs`, `/profile`, `/c/*`, auth) reuse the same 
 | `apps/web/components/FizzField.tsx` | Signal-field canvas (AOA CapitalField lineage) |
 | `apps/web/components/PageShell.tsx` | App routes shell |
 | `apps/web/app/page.tsx` | Marketing home |
+| `apps/web/components/NewsletterForm.tsx` | Subscribe state machine + API client |
+| `apps/web/components/newsletter-form.module.css` | Newsletter panel styles |
+| `apps/web/app/api/subscribe/route.ts` | Subscribe POST handler |
 
 ## 8. Deploy note
 

@@ -26,6 +26,10 @@ Only documents under `docs/alpha/` control current implementation.
 
 [beta/README.md](beta/README.md) indexes the former audio-first program. The legacy files remain in place to preserve their links and experiment provenance, but they are frozen. They must not be treated as prerequisites for Alpha.
 
+## Archived: Beta web product surfaces
+
+[`beta/web/README.md`](../beta/web/README.md) indexes the former Next.js player/operator UIs (Studio, Cloud Lab, runtime host, sign-in/profile/runs). Live Vercel deploy is marketing-only via `apps/web`.
+
 ## Historical legal material
 
 [legal/](legal/README.md) contains product-structure research from the prior program. It remains useful context but must be revalidated against the actual Alpha distribution model before a public release.

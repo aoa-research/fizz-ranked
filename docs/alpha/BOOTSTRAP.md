@@ -38,10 +38,27 @@ pnpm --filter @fizzranked/api dev
 # open http://localhost:3000/api/health
 ```
 
+## Newsletter env
+
+Homepage signup (`POST /api/subscribe` on `apps/web`) stores subscribers in Neon and sends notification + welcome mail via Cloudflare Email Sending.
+
+Set in the Vercel project (**Production** and **Preview**) for `apps/web`:
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Neon HTTP connection for `newsletter_subscribers` |
+| `CF_ACCOUNT_ID` | Cloudflare account for Email Sending API |
+| `CF_EMAIL_API_TOKEN` | Cloudflare API token with Email Sending send |
+| `AUTH_EMAIL_FROM` | From address (default `FizzRanked <login@fizzranked.com>`) |
+| `NEWSLETTER_NOTIFY_TO` | Internal signup alert recipient (default `business@fizzranked.com`) |
+| `NEWSLETTER_HASH_SALT` | Salt mixed into stored subscriber IP hashes (optional; default in code) |
+
+Mirror the same keys in local `.env.local` for dev. See repo root `.env.example`.
+
 ## Operator leftovers (not agent tracks)
 
 1. Cloudflare account **2FA** on `admin@aoa.capital`, then enforce 2FA. Still open. `enforce_twofactor` is false.
 2. Workers **`usage_block`** at $15. A `#billing:edit` token is valid, and Workers Paid is active. `POST /accounts/{id}/billing/spend-policies` still returns HTTP 404 / code 1003, which Cloudflare also uses when the account is not allowlisted. Set Budget alerts at $10 and $25 until that changes. See [CLOUDFLARE-LOCKDOWN.md](CLOUDFLARE-LOCKDOWN.md).
-3. Push `.env.local` keys into the Vercel project under **AOA Research**.
+3. Push `.env.local` keys into the Vercel project under **AOA Research** (include newsletter vars above).
 4. Point `api.fizzranked.com` (then studio, lab, play, apex) at Vercel when those deploys exist.
 5. Bootstrap `ADMIN` is seeded: `admin@aoa.capital` in `operator_access`. Credentials live in gitignored `.bootstrap-admin.txt`. Rotate after first real login.

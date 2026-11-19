@@ -721,3 +721,29 @@ Better Auth's official database documentation defines the core `user`, `session`
 - [Cloudflare R2 presigned URL model](https://developers.cloudflare.com/r2/api/s3/presigned-urls/)
 
 This document owns FizzRanked's product tables and invariants. [FIZZ-ANNOTATION.md](FIZZ-ANNOTATION.md) owns the structure inside `level_versions.geometry_jsonb`; [MIDI-COMPILER.md](MIDI-COMPILER.md) owns how that geometry is produced.
+
+## Addendum: `newsletter_subscribers`
+
+**Purpose:** capture marketing-site email signups from the home CTA; supports operator notification (`business@`) and optional welcome mail without coupling to Better Auth accounts.
+
+| Column | Type | Rule |
+|---|---|---|
+| `id` | `uuid` | primary key; `gen_random_uuid()` |
+| `email` | `text` | address as submitted, trimmed |
+| `email_normalized` | `text` | lowercase + trim; dedupe key |
+| `status` | `text` | `SUBSCRIBED` (default) or `UNSUBSCRIBED` |
+| `source` | `text` | default `web-home`; CTA origin |
+| `referrer` | `text null` | HTTP referrer when present |
+| `user_agent` | `text null` | client UA string |
+| `ip_hash` | `char(64) null` | salted SHA-256 of client IP; raw IP never stored |
+| `notified_at` | `timestamptz null` | set when internal notification email succeeds |
+| `welcome_sent_at` | `timestamptz null` | set when welcome email succeeds |
+| `unsubscribed_at` | `timestamptz null` | set on unsubscribe |
+| `created_at` | `timestamptz` | required |
+| `updated_at` | `timestamptz` | required |
+
+**Uniqueness:** unique index on `email_normalized` — at most one row per normalized address; re-signup upserts the same row.
+
+**Lifecycle:** `SUBSCRIBED` on create; transition to `UNSUBSCRIBED` sets `unsubscribed_at`. Marketing sends honor `status`.
+
+**Privacy:** client IP is hashed server-side (salted SHA-256 hex in `ip_hash`); plaintext IP is not persisted.

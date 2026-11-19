@@ -2,15 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-
-const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/invited", label: "Invited" },
-  { href: "/runs", label: "Runs" },
-  { href: "/profile", label: "Profile" },
-] as const;
 
 type SiteNavProps = {
   /** Marketing home uses transparent-over-field nav */
@@ -18,7 +10,6 @@ type SiteNavProps = {
 };
 
 export function SiteNav({ home = false }: SiteNavProps) {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(!home);
 
@@ -35,10 +26,6 @@ export function SiteNav({ home = false }: SiteNavProps) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [home]);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   return (
     <>
@@ -66,28 +53,9 @@ export function SiteNav({ home = false }: SiteNavProps) {
           </span>
         </Link>
 
-        <nav className="aoa-nav__links" aria-label="Primary">
-          {NAV.map(({ href, label }) => {
-            const active =
-              href === "/"
-                ? pathname === "/"
-                : pathname === href || pathname.startsWith(`${href}/`);
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={`aoa-nav__link${active ? " is-active" : ""}`}
-                aria-current={active ? "page" : undefined}
-              >
-                {label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <a className="aoa-nav__cta" href="#contact">
-          <span>Contact</span>
-        </a>
+        <Link className="aoa-nav__cta" href="/#subscribe">
+          <span>Early access</span>
+        </Link>
 
         <button
           type="button"
@@ -106,25 +74,13 @@ export function SiteNav({ home = false }: SiteNavProps) {
         className={open ? "aoa-mobile-menu is-open" : "aoa-mobile-menu"}
         aria-hidden={!open}
       >
-        <nav className="aoa-mobile-menu__links">
-          {NAV.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className="aoa-mobile-menu__link"
-              onClick={() => setOpen(false)}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <a
+        <Link
           className="aoa-button aoa-button--light aoa-mobile-menu__cta"
-          href="#contact"
+          href="/#subscribe"
           onClick={() => setOpen(false)}
         >
-          Contact
-        </a>
+          Early access
+        </Link>
       </div>
     </>
   );

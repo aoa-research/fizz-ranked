@@ -1,18 +1,19 @@
 import Image from "next/image";
-import Link from "next/link";
+import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import { FizzField } from "@/components/FizzField";
 import { SiteNav } from "@/components/SiteNav";
 import { BRAND } from "@/lib/brand";
 import styles from "./home.module.css";
 
 const tape = [
-  "Private invites",
+  "Early access",
   "Rhythm tape",
   "FizzRanked",
   BRAND.handle,
   "Play",
   "Rank",
   "Repeat",
+  "Discord soon",
 ];
 
 export default function HomePage() {
@@ -36,97 +37,22 @@ export default function HomePage() {
         />
         <p className={styles.kicker}>
           <span>FizzRanked</span>
-          <span>Player site</span>
+          <span>Early access</span>
         </p>
         <h1 data-hero="h1">
-          Invite
-          <span>Play</span>
+          Play
           <span>Rank</span>
+          <span>Repeat</span>
         </h1>
         <p className={styles.lede}>
-          Short creator charts turned into ranked rhythm runs. Play starts from a private
-          invite — paste your link when you are ready.
+          Short creator charts turned into ranked rhythm runs. Request early access and we will
+          email you when the next drop opens.
         </p>
       </section>
 
-      <form className={styles.invite} aria-label="Open invite">
-        <label htmlFor="invite-link">Invite link</label>
-        <input
-          id="invite-link"
-          name="invite"
-          type="url"
-          placeholder="https://fizzranked.com/c/…"
-          autoComplete="off"
-        />
-        <button type="button" className="aoa-button aoa-button--primary aoa-button--block aoa-button--inert">
-          Continue
-        </button>
-        <p className={styles.inviteHint}>
-          Already have an account?{" "}
-          <Link href="/sign-in" className="text-link">
-            Sign in
-          </Link>
-        </p>
-      </form>
-
-      <section className={styles.doors} aria-label="Start">
-        <Link href="/invited" className={styles.door}>
-          <span className={styles.doorMark}>
-            <span className={styles.doorGlow} aria-hidden="true" />
-            <Image
-              src="/brand/fr-bubble.png"
-              alt=""
-              width={64}
-              height={64}
-              className={styles.doorLogo}
-            />
-          </span>
-          <span className={styles.doorIndex}>Play</span>
-          <h2>Invited</h2>
-          <p>Open challenges shared with you through private links.</p>
-          <em>Your invites</em>
-        </Link>
-        <Link href="/sign-up" className={styles.door}>
-          <span className={styles.doorMark}>
-            <span className={styles.doorGlow} aria-hidden="true" />
-            <Image
-              src="/brand/fr-solid.png"
-              alt=""
-              width={64}
-              height={64}
-              className={styles.doorLogo}
-            />
-          </span>
-          <span className={styles.doorIndex}>Account</span>
-          <h2>Claim runs</h2>
-          <p>Create a player identity so ranked sessions stay on your profile.</p>
-          <em>Sign up</em>
-        </Link>
+      <section id="subscribe" className={styles.subscribe}>
+        <EarlyAccessForm id="early-access-email" source="web-home" />
       </section>
-
-      <section id="contact" className={styles.contact}>
-        <div>
-          <span>Contact</span>
-          <h2>FizzRanked</h2>
-          <p>Partnerships, creators, and business inquiries.</p>
-        </div>
-        <a className={styles.contactMail} href={BRAND.mailto}>
-          {BRAND.email}
-          <span aria-hidden="true">→</span>
-        </a>
-      </section>
-
-      <div className={styles.socials} aria-label="Social">
-        <a href={BRAND.socials.tiktok} target="_blank" rel="noreferrer">
-          TikTok {BRAND.handle}
-        </a>
-        <a href={BRAND.socials.instagram} target="_blank" rel="noreferrer">
-          Instagram {BRAND.handle}
-        </a>
-        <a href={BRAND.socials.youtube} target="_blank" rel="noreferrer">
-          YouTube {BRAND.handle}
-        </a>
-      </div>
 
       <div className={styles.marquee} aria-hidden="true">
         <div>
@@ -136,9 +62,20 @@ export default function HomePage() {
         </div>
       </div>
 
-      <footer className={styles.legal}>
-        <span>FizzRanked · AOA Research</span>
-        <Link href="/internal">Internal</Link>
+      <footer id="follow" className={styles.footer}>
+        <nav className={styles.footerLinks} aria-label="Social">
+          <a href={BRAND.socials.tiktok} target="_blank" rel="noreferrer">
+            TikTok
+          </a>
+          <a href={BRAND.socials.instagram} target="_blank" rel="noreferrer">
+            Instagram
+          </a>
+          <a href={BRAND.socials.youtube} target="_blank" rel="noreferrer">
+            YouTube
+          </a>
+          <a href={BRAND.mailto}>{BRAND.email}</a>
+        </nav>
+        <p className={styles.footerCopy}>FizzRanked</p>
       </footer>
     </main>
   );

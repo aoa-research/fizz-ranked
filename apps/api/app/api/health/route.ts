@@ -1,5 +1,4 @@
-import { createDb } from "@fizzranked/db";
-import { sql } from "drizzle-orm";
+import { createDb, sql } from "@fizzranked/db";
 
 export async function GET() {
   try {

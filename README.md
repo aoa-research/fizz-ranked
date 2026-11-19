@@ -12,12 +12,20 @@ video + MIDI
 
 There is no media analysis, source separation, transient discovery, model training, or GPU runtime in Alpha. Those ideas are preserved as the **Beta automated-authoring research archive** and are not on the current implementation path.
 
-## Bootstrap (P1 cloud foundation)
+## Live web
 
-Monorepo slice is initialized under `apps/api` + `packages/{db,auth,email}`.
+`apps/web` is the public marketing landing + early-access subscribe API for Vercel (`fizzranked.com`). Former web product UIs live under [`beta/web/`](beta/web/README.md).
 
 ```bash
 pnpm install
+pnpm --filter @fizzranked/web dev
+```
+
+## Bootstrap (cloud foundation)
+
+Backend slice: `apps/api` + `packages/{db,auth,email}`.
+
+```bash
 pnpm systems:check
 pnpm db:migrate
 pnpm --filter @fizzranked/api dev
@@ -52,6 +60,9 @@ The archive is evidence, not an active backlog. Internal words such as “curren
 
 | Path | Status | Purpose |
 |---|---|---|
+| `apps/web` | active | Marketing landing + subscribe API (Vercel) |
+| `apps/api`, `packages/*` | active | Cloud API / db / auth / email foundation |
+| `beta/web/` | archived | Former Studio, Cloud Lab, runtime host, and player web pages |
 | `docs/alpha/` | active | Platform MVP, compiler, contract, runtime, fixture, and build plan |
 | `docs/beta/` | archived index | Map of the frozen Beta research corpus |
 | `docs/prd/`, `docs/research/` | archived Beta | Former audio/transient specifications and research |

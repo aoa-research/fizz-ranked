@@ -116,6 +116,28 @@ export const assets = pgTable(
   (t) => [uniqueIndex("assets_bucket_object_key_uidx").on(t.bucket, t.objectKey)],
 );
 
+export const newsletterSubscribers = pgTable(
+  "newsletter_subscribers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    email: text("email").notNull(),
+    emailNormalized: text("email_normalized").notNull(),
+    status: text("status").notNull().default("SUBSCRIBED"),
+    source: text("source").notNull().default("web-home"),
+    referrer: text("referrer"),
+    userAgent: text("user_agent"),
+    ipHash: char("ip_hash", { length: 64 }),
+    notifiedAt: timestamp("notified_at", { withTimezone: true }),
+    welcomeSentAt: timestamp("welcome_sent_at", { withTimezone: true }),
+    unsubscribedAt: timestamp("unsubscribed_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex("newsletter_subscribers_email_normalized_uidx").on(t.emailNormalized)],
+);
+
+export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
+export type NewNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
+
 export const authSchema = {
   user: authUsers,
   session: authSessions,

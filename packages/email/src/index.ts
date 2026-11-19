@@ -15,20 +15,68 @@ export type SendEmailResult = {
 };
 
 /**
- * Cloudflare Email Sending REST API.
+ * Cloudflare Email Sending.
+ * Prefers CF_EMAIL_WORKER_URL (Workers send_email binding proxy) when set;
+ * otherwise uses the account REST API with CF_ACCOUNT_ID + CF_EMAIL_API_TOKEN.
  * From address defaults to AUTH_EMAIL_FROM (login@fizzranked.com).
  */
 export async function sendTransactionalEmail(
   input: SendEmailInput,
 ): Promise<SendEmailResult> {
-  const accountId = process.env.CF_ACCOUNT_ID;
   const token = process.env.CF_EMAIL_API_TOKEN;
+  const workerUrl = process.env.CF_EMAIL_WORKER_URL?.replace(/\/$/, "");
   const from =
     input.from ??
     process.env.AUTH_EMAIL_FROM ??
     "FizzRanked <login@fizzranked.com>";
 
-  if (!accountId || !token) {
+  if (!token) {
+    return {
+      ok: false,
+      error: "CF_EMAIL_API_TOKEN is required to send email",
+    };
+  }
+
+  if (workerUrl) {
+    const response = await fetch(workerUrl, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: input.to,
+        subject: input.subject,
+        text: input.text,
+        html: input.html ?? `<pre>${input.text}</pre>`,
+      }),
+    });
+
+    const json = (await response.json()) as {
+      ok?: boolean;
+      error?: string;
+      messageId?: string;
+      delivered?: string[];
+      queued?: string[];
+    };
+
+    if (!response.ok || !json.ok) {
+      return {
+        ok: false,
+        error: json.error || `Email worker failed (${response.status})`,
+      };
+    }
+
+    return {
+      ok: true,
+      delivered: json.delivered,
+      queued: json.queued,
+    };
+  }
+
+  const accountId = process.env.CF_ACCOUNT_ID;
+  if (!accountId) {
     return {
       ok: false,
       error: "CF_ACCOUNT_ID and CF_EMAIL_API_TOKEN are required to send email",
