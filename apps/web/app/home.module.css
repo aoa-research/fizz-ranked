@@ -278,8 +278,8 @@
   display: flex;
   width: max-content;
   padding: 12px 0;
-  animation: tape 36s linear infinite;
-  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .marqueeGroup {
@@ -374,20 +374,10 @@
   }
 }
 
-@keyframes tape {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .brandMark,
   .doorLogo,
-  .doorGlow,
-  .marqueeTrack {
+  .doorGlow {
     animation: none;
   }
 }

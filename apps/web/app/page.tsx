@@ -18,6 +18,9 @@ const tape = [
   "Discord soon",
 ];
 
+/** One marquee segment — duplicated in the track for a seamless -50% loop. */
+const tapeSegment = [...tape, ...tape, ...tape];
+
 export default function HomePage() {
   return (
     <main className={styles.page}>
@@ -64,15 +67,15 @@ export default function HomePage() {
 
       <div className={styles.bottom}>
         <div className={styles.marquee} aria-hidden="true">
-          <div className={styles.marqueeTrack}>
+          <div className={styles.marqueeTrack} data-marquee-track>
             <div className={styles.marqueeGroup}>
-              {tape.map((item) => (
-                <span key={`a-${item}`}>{item}</span>
+              {tapeSegment.map((item, index) => (
+                <span key={`a-${item}-${index}`}>{item}</span>
               ))}
             </div>
             <div className={styles.marqueeGroup}>
-              {tape.map((item) => (
-                <span key={`b-${item}`}>{item}</span>
+              {tapeSegment.map((item, index) => (
+                <span key={`b-${item}-${index}`}>{item}</span>
               ))}
             </div>
           </div>
