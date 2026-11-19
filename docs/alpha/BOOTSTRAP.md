@@ -14,7 +14,7 @@
 | Cloudflare R2 | `fizz-ranked-alpha-media`, `fizz-ranked-alpha-exports` private; `r2.dev` off; CORS allowlisted | ready |
 | Cloudflare Email | Domain `fizzranked.com` onboarded; transactional from `notifications@fizzranked.com` (auth stays `login@`); SPF/DKIM/DMARC applied | ready |
 | Cloudflare zone | `fizzranked.com` active on account | ready |
-| Vercel | Project `fizz-ranked` (web: `apps/web`) on AOA Research | ready — https://fizz-ranked.vercel.app; attach `fizzranked.com` when DNS is ready |
+| Vercel | Project `fizz-ranked` (web: `apps/web`) on AOA Research | ready — https://www.fizzranked.com (From: notifications@; login@ auth-only) |
 | Better Auth | Package `@fizzranked/auth` + `/api/auth/*` on `apps/api` | code ready |
 | Local secrets | `.env.local` (gitignored) | ready |
 
