@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { BRAND } from "@/lib/brand";
+import { openFollowModal } from "./FollowModal";
 import styles from "./early-access-form.module.css";
 
 type SubscribeSource = "web-home" | "web-nav" | "web-footer";
@@ -88,6 +89,7 @@ export function EarlyAccessForm({ source = "web-home", id }: EarlyAccessFormProp
 
       if (response.ok && payload?.ok) {
         setUi({ phase: "success" });
+        openFollowModal();
         return;
       }
 

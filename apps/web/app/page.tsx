@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
 import { FizzField } from "@/components/FizzField";
+import { FollowModal } from "@/components/FollowModal";
 import { SiteNav } from "@/components/SiteNav";
 import { BRAND } from "@/lib/brand";
 import styles from "./home.module.css";
@@ -41,19 +42,25 @@ export default function HomePage() {
           <span>Early access</span>
         </p>
         <h1 data-hero="h1">
-          Challenge<span className={styles.comma}>,</span>{" "}
-          <span className={styles.soft}>Play</span>{" "}
-          <span className={styles.amp}>&amp;</span> Rank
+          Play<span className={styles.comma}>,</span>{" "}
+          <span className={styles.soft}>Rank</span>{" "}
+          <span className={styles.amp}>&amp;</span> Repeat
         </h1>
         <p className={styles.lede}>
           Turn any popular clip into ranked rhythm runs. Subscribe to early access and we will
-          email you when the next drop opens.
+          email you when the first drop opens.
         </p>
       </section>
 
       <section id="subscribe" className={styles.subscribe}>
         <EarlyAccessForm id="early-access-email" source="web-home" />
       </section>
+
+      <div className={styles.mid}>
+        <a className={styles.followUs} href="#follow">
+          FOLLOW US {BRAND.handle}
+        </a>
+      </div>
 
       <div className={styles.bottom}>
         <div className={styles.marquee} aria-hidden="true">
@@ -71,7 +78,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <footer id="follow" className={styles.footer}>
+        <footer className={styles.footer}>
           <nav className={styles.footerLinks} aria-label="Social">
             <a href={BRAND.socials.tiktok} target="_blank" rel="noreferrer">
               TikTok
@@ -89,6 +96,8 @@ export default function HomePage() {
           <p className={styles.footerCopy}>FizzRanked</p>
         </footer>
       </div>
+
+      <FollowModal />
     </main>
   );
 }

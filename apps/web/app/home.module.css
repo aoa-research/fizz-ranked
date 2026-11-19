@@ -32,6 +32,7 @@
 
 .hero,
 .doors,
+.mid,
 .bottom,
 .footer,
 .marquee,
@@ -44,8 +45,32 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  margin: 8px auto 72px;
+  margin: 8px auto 0;
   scroll-margin-top: 96px;
+}
+
+.mid {
+  flex: 1 0 auto;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 120px;
+  padding: 48px 24px;
+}
+
+.followUs {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-thickness: 1px;
+  transition: color 160ms ease;
+}
+
+.followUs:hover {
+  color: var(--aoa-white);
 }
 
 .inviteLink {
@@ -121,16 +146,16 @@
 
 .comma,
 .amp {
-  color: rgba(255, 255, 255, 0.34);
+  color: rgba(255, 255, 255, 0.28);
   letter-spacing: 0;
 }
 
 .comma {
-  margin-right: 0.08em;
+  margin-right: 0.1em;
 }
 
 .amp {
-  margin-inline: 0.02em;
+  margin-inline: 0.04em;
 }
 
 @media (max-width: 520px) {
@@ -276,8 +301,8 @@
 }
 
 .bottom {
-  margin-top: auto;
   width: 100%;
+  margin-top: 0;
 }
 
 .footer {
@@ -383,8 +408,9 @@
     gap: 22px;
   }
 
-  .subscribe {
-    margin-bottom: 56px;
+  .mid {
+    min-height: 96px;
+    padding: 36px 16px;
   }
 
   .footer {
