@@ -31,8 +31,8 @@ export default function HomePage() {
         <Image
           src="/brand/fr-bubble.png"
           alt=""
-          width={96}
-          height={96}
+          width={112}
+          height={112}
           className={styles.brandMark}
           priority
         />
@@ -41,15 +41,12 @@ export default function HomePage() {
           <span>Early access</span>
         </p>
         <h1 data-hero="h1">
-          Build<span className={styles.comma}>,</span>{" "}
-          <span>Play</span>
-          <span className={styles.comma}>,</span>{" "}
-          <span>Rank</span>
-          <span className={styles.comma}>,</span>{" "}
-          <span>Repeat</span>
+          Challenge<span className={styles.comma}>,</span>{" "}
+          <span className={styles.soft}>Play</span>{" "}
+          <span className={styles.amp}>&amp;</span> Rank
         </h1>
         <p className={styles.lede}>
-          Short creator charts turned into ranked rhythm runs. Request early access and we will
+          Turn any popular clip into ranked rhythm runs. Subscribe to early access and we will
           email you when the next drop opens.
         </p>
       </section>

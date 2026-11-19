@@ -1,8 +1,8 @@
 .panel {
   position: relative;
-  width: min(560px, calc(100% - 48px));
+  width: min(720px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 24px;
+  padding: 36px 40px 32px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 0;
   background: rgba(18, 28, 43, 0.62);
@@ -49,8 +49,8 @@
 
 .row input {
   width: 100%;
-  min-height: 52px;
-  padding: 0 14px;
+  min-height: 58px;
+  padding: 0 18px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 2px;
   background: rgba(7, 9, 13, 0.55);
@@ -74,7 +74,7 @@
 }
 
 .row button {
-  min-height: 52px;
+  min-height: 58px;
 }
 
 .honeypot {
@@ -135,10 +135,17 @@
 @media (min-width: 640px) {
   .row {
     grid-template-columns: 1fr auto;
+    gap: 12px;
   }
 
   .row button {
-    min-width: 150px;
+    min-width: 168px;
+  }
+}
+
+@media (max-width: 639px) {
+  .panel {
+    padding: 28px 22px 24px;
   }
 }
 

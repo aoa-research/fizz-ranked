@@ -4,7 +4,7 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: 128px 0 0;
+  padding: 148px 0 0;
   color: var(--aoa-white);
   background: var(--fizz-field);
   overflow: clip;
@@ -41,6 +41,9 @@
 }
 
 .subscribe {
+  width: 100%;
+  display: flex;
+  justify-content: center;
   margin: 8px auto 72px;
   scroll-margin-top: 96px;
 }
@@ -67,8 +70,8 @@
 }
 
 .brandMark {
-  width: 96px;
-  height: 96px;
+  width: 112px;
+  height: 112px;
   object-fit: contain;
   filter: drop-shadow(0 0 18px rgba(61, 240, 255, 0.35));
   animation: logoBreath 7.5s ease-in-out infinite;
@@ -101,23 +104,41 @@
 
 .hero h1 {
   margin: 0;
-  max-width: min(100%, 22ch);
+  max-width: 100%;
   font-family: "Bebas Neue", sans-serif;
-  font-size: clamp(2.6rem, 6.4vw, 4.8rem);
-  line-height: 1.05;
+  font-size: clamp(3.2rem, 7.6vw, 6.4rem);
+  line-height: 1;
   letter-spacing: 0.06em;
-  word-spacing: 0.12em;
+  word-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--aoa-white);
 }
 
-.hero h1 span {
+.soft {
   color: rgba(255, 255, 255, 0.72);
 }
 
-.comma {
+.comma,
+.amp {
   color: rgba(255, 255, 255, 0.34);
   letter-spacing: 0;
+}
+
+.comma {
   margin-right: 0.08em;
+}
+
+.amp {
+  margin-inline: 0.02em;
+}
+
+@media (max-width: 520px) {
+  .hero h1 {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+    letter-spacing: 0.04em;
+    word-spacing: 0.06em;
+  }
 }
 
 .lede {
@@ -348,7 +369,7 @@
 
 @media (max-width: 800px) {
   .page {
-    padding-top: 76px;
+    padding-top: 96px;
   }
 
   .doors {
