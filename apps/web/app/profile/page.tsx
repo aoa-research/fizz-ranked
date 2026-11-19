@@ -19,7 +19,7 @@ export default function ProfilePage() {
         </div>
         <div>
           <dt>Email</dt>
-          <dd>admin@aoa.capital</dd>
+          <dd>business@fizzranked.com</dd>
         </div>
         <div>
           <dt>Avatar</dt>

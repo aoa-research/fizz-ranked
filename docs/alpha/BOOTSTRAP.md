@@ -14,7 +14,7 @@
 | Cloudflare R2 | `fizz-ranked-alpha-media`, `fizz-ranked-alpha-exports` private; `r2.dev` off; CORS allowlisted | ready |
 | Cloudflare Email | Domain `fizzranked.com` onboarded; from `login@fizzranked.com`; SPF/DKIM/DMARC applied | ready |
 | Cloudflare zone | `fizzranked.com` active on account | ready |
-| Vercel | Project `fizz-ranked` on AOA Research | project exists; env push via MCP returned 404 — set env in dashboard or `vercel link --scope aoa-research` |
+| Vercel | Project `fizz-ranked` (web: `apps/web`) on AOA Research | recreate/link via GitHub `aoa-research/fizz-ranked`; rootDirectory `apps/web` |
 | Better Auth | Package `@fizzranked/auth` + `/api/auth/*` on `apps/api` | code ready |
 | Local secrets | `.env.local` (gitignored) | ready |
 

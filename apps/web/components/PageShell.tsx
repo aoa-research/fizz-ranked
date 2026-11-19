@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
+import { SiteNav } from "./SiteNav";
 
 type PageShellProps = {
   children: ReactNode;
@@ -11,7 +11,7 @@ type PageShellProps = {
 export function PageShell({ children, variant = "default" }: PageShellProps) {
   return (
     <div className="site-root">
-      <SiteHeader />
+      <SiteNav />
       <main className={`site-main site-main--${variant}`}>{children}</main>
       <SiteFooter />
     </div>

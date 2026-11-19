@@ -10,6 +10,7 @@ The current product is a deterministic MIDI-to-game pipeline. Start with [alpha/
 | [alpha/ADR-001-PLATFORM-STACK.md](alpha/ADR-001-PLATFORM-STACK.md) | Accepted Vercel, Neon, Better Auth, R2, Drizzle, and monorepo decision |
 | [alpha/CLOUDFLARE-LOCKDOWN.md](alpha/CLOUDFLARE-LOCKDOWN.md) | R2/Workers security primitives, spend containment, account lockdown |
 | [alpha/BOOTSTRAP.md](alpha/BOOTSTRAP.md) | Live Neon/R2/Email/Vercel/Better Auth bootstrap inventory |
+| [alpha/UI-REDESIGN-PRIMITIVES.md](alpha/UI-REDESIGN-PRIMITIVES.md) | aoa.capital-aligned web UI tokens, brand, and composition |
 | [alpha/DATA-MODEL.md](alpha/DATA-MODEL.md) | Complete theoretical Alpha database contract |
 | [alpha/STACK-OPTIONS.md](alpha/STACK-OPTIONS.md) | Historical option evaluation and contingency rationale |
 | [alpha/COST-MODEL.md](alpha/COST-MODEL.md) | Theoretical concurrency and monthly infrastructure cost |
