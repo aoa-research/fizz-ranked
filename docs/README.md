@@ -6,6 +6,8 @@ The current product is a deterministic MIDI-to-game pipeline. Start with [alpha/
 
 | Document | Owns |
 |---|---|
+| [alpha/ROADMAP.md](alpha/ROADMAP.md) | Visual product roadmap, MVP boundary, surface ownership, and expansion through competitive seasons |
+| [alpha/PRD-REGISTRY.md](alpha/PRD-REGISTRY.md) | Numbered engineering primitives, implementation checklists, and integration dependencies |
 | [alpha/PRD-PLATFORM-MVP.md](alpha/PRD-PLATFORM-MVP.md) | Controlling product, platform, permissions, deployment, and end-to-end launch PRD |
 | [alpha/ADR-001-PLATFORM-STACK.md](alpha/ADR-001-PLATFORM-STACK.md) | Accepted Vercel, Neon, Better Auth, R2, Drizzle, and monorepo decision |
 | [alpha/CLOUDFLARE-LOCKDOWN.md](alpha/CLOUDFLARE-LOCKDOWN.md) | R2/Workers security primitives, spend containment, account lockdown |

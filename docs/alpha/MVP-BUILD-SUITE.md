@@ -6,6 +6,8 @@
 **Does not own:** product scope, table shapes, MIDI math, or annotation fields  
 **Reads with:** [PRD](PRD-PLATFORM-MVP.md), [DATA-MODEL](DATA-MODEL.md), [FIZZ-ANNOTATION](FIZZ-ANNOTATION.md), [MIDI-COMPILER](MIDI-COMPILER.md), [ASU fixture](fixtures/ASU-ALPHA-FIXTURE.md), [BOOTSTRAP](BOOTSTRAP.md)
 
+For Topology, use the [PRD registry](PRD-REGISTRY.md) for deliverable IDs, ownership, and integration dependencies. The tracks below document the earlier platform plan.
+
 The large build is P2–P6 in the PRD: Studio, compiler, runtime, Cloud Lab launch, guest play, and claim. This document is the todo list and the parallel suite for that build.
 
 Run **S first, alone**. Then run **A, B, C, and D together**. Run **E only after A and C have merged**. Do not start E beside A.

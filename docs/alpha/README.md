@@ -6,7 +6,11 @@
 
 ## Alpha in one sentence
 
-Create a private FizzRanked level in Cloud Lab, author it in FR Studio from a rights-clean full video plus pre-existing MIDI tape, compile and freeze canonical Fizz geometry, launch a permissioned link, and let a guest play it in the FizzRanked frontend before optionally creating an account to claim the score.
+Phase 1, **Topology**, connects the Rust desktop app and cloud API around **ASU Girlfriend**. One private link lets a guest play a ten-second, single-line run in the browser, then retry or optionally sign in to save the score.
+
+Start with the [visual product roadmap](ROADMAP.md) for phase order, the MVP boundary, and ownership across desktop, web, and cloud. The roadmap takes precedence for surface placement and sequencing where earlier documents differ.
+
+Use the [PRD registry](PRD-REGISTRY.md) to scope and order implementation PRDs. Its numbered primitives and lettered integrations supersede the older build-suite track assignments for Topology.
 
 ## Authority
 

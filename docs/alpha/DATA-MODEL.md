@@ -419,6 +419,8 @@ Launch of exactly one immutable level version.
 
 A challenge never follows `levels.active_version_id` dynamically. It remains pinned to the exact reviewed version it launched.
 
+The [Topology challenge](ROADMAP.md#phase-1--topology) also pins a playback window of `0–10000 ms` on launch. Bootstrap serves that window and run verification uses the same bounds. The window describes the playable attempt within the full versioned chart. It is independent of the challenge availability timestamps `starts_at` and `ends_at`.
+
 ### 8.2 `challenge_access_grants`
 
 Revocable permission to open one private challenge.

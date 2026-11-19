@@ -53,6 +53,8 @@ The MIDI is therefore already a compact one-lane gameplay tape: note timing is e
 
 ## Required interpretation
 
+The [Phase 1 challenge](../ROADMAP.md#phase-1--topology) uses the first ten seconds as its playable run window. The full-video compile below still applies to the source fixture and the desktop inspector.
+
 The complete 105.38-second video is the level. The 9.6-second MIDI begins at video time zero and supplies notes for only the first four bars.
 
 ```text
@@ -94,4 +96,4 @@ MIDI end-of-track is not level end. After 9.6 seconds, the bar and beat grid con
 5. Confirm whether the 31 onsets read as one satisfying lane.
 6. Record the final mapping, compiled annotation hash, and level version id.
 
-This document records the founder decision that the full video is the level and the MIDI tape occupies its beginning.
+The level geometry spans the full video, and the Phase 1 challenge finishes at ten seconds.
