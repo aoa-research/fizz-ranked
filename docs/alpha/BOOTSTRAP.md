@@ -14,7 +14,7 @@
 | Cloudflare R2 | `fizz-ranked-alpha-media`, `fizz-ranked-alpha-exports` private; `r2.dev` off; CORS allowlisted | ready |
 | Cloudflare Email | Domain `fizzranked.com` onboarded; from `login@fizzranked.com`; SPF/DKIM/DMARC applied | ready |
 | Cloudflare zone | `fizzranked.com` active on account | ready |
-| Vercel | Project `fizz-ranked` (web: `apps/web`) on AOA Research | **blocked:** MCP token returns 403 on project create (team has 0 projects). Create in dashboard: Import `aoa-research/fizz-ranked`, Root Directory `apps/web`, then attach `fizzranked.com` |
+| Vercel | Project `fizz-ranked` (web: `apps/web`) on AOA Research | ready — https://fizz-ranked.vercel.app; attach `fizzranked.com` when DNS is ready |
 | Better Auth | Package `@fizzranked/auth` + `/api/auth/*` on `apps/api` | code ready |
 | Local secrets | `.env.local` (gitignored) | ready |
 
