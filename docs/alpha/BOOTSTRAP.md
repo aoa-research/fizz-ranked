@@ -12,7 +12,7 @@
 | Neon | Project `fizz-ranked` (``), PG 16, `aws-us-west-2` | ready |
 | Neon schema | `auth_*`, `profiles`, `operator_access`, `assets` migrated | ready |
 | Cloudflare R2 | `fizz-ranked-alpha-media`, `fizz-ranked-alpha-exports` private; `r2.dev` off; CORS allowlisted | ready |
-| Cloudflare Email | Domain `fizzranked.com` onboarded; from `login@fizzranked.com`; SPF/DKIM/DMARC applied | ready |
+| Cloudflare Email | Domain `fizzranked.com` onboarded; transactional from `notifications@fizzranked.com` (auth stays `login@`); SPF/DKIM/DMARC applied | ready |
 | Cloudflare zone | `fizzranked.com` active on account | ready |
 | Vercel | Project `fizz-ranked` (web: `apps/web`) on AOA Research | ready — https://fizz-ranked.vercel.app; attach `fizzranked.com` when DNS is ready |
 | Better Auth | Package `@fizzranked/auth` + `/api/auth/*` on `apps/api` | code ready |
@@ -49,7 +49,7 @@ Set in the Vercel project (**Production** and **Preview**) for `apps/web`:
 | `DATABASE_URL` | Neon HTTP connection for `newsletter_subscribers` |
 | `CF_ACCOUNT_ID` | Cloudflare account for Email Sending API |
 | `CF_EMAIL_API_TOKEN` | Cloudflare API token with Email Sending send |
-| `AUTH_EMAIL_FROM` | From address (default `FizzRanked <login@fizzranked.com>`) |
+| `AUTH_EMAIL_FROM` | Product/transactional from (default `FizzRanked <notifications@fizzranked.com>`); keep `login@` for auth only |
 | `NEWSLETTER_NOTIFY_TO` | Internal signup alert recipient (default `business@fizzranked.com`) |
 | `NEWSLETTER_HASH_SALT` | Salt mixed into stored subscriber IP hashes (optional; default in code) |
 

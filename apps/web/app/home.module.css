@@ -1,7 +1,10 @@
 .page {
   position: relative;
   min-height: 100vh;
-  padding: 128px 0 56px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 128px 0 0;
   color: var(--aoa-white);
   background: var(--fizz-field);
   overflow: clip;
@@ -29,6 +32,7 @@
 
 .hero,
 .doors,
+.bottom,
 .footer,
 .marquee,
 .subscribe {
@@ -37,7 +41,7 @@
 }
 
 .subscribe {
-  margin: 0 auto 56px;
+  margin: 8px auto 72px;
   scroll-margin-top: 96px;
 }
 
@@ -55,11 +59,11 @@
 
 .hero {
   width: min(var(--aoa-max), calc(100% - 48px));
-  margin: 0 auto 40px;
+  margin: 0 auto 56px;
   display: grid;
   justify-items: center;
   text-align: center;
-  gap: 18px;
+  gap: 26px;
 }
 
 .brandMark {
@@ -97,24 +101,31 @@
 
 .hero h1 {
   margin: 0;
+  max-width: min(100%, 22ch);
   font-family: "Bebas Neue", sans-serif;
-  font-size: clamp(4.4rem, 10vw, 7.4rem);
-  line-height: 0.86;
-  letter-spacing: 0.03em;
+  font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  word-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .hero h1 span {
-  display: block;
   color: rgba(255, 255, 255, 0.72);
+}
+
+.comma {
+  color: rgba(255, 255, 255, 0.34);
+  letter-spacing: 0;
+  margin-right: 0.08em;
 }
 
 .lede {
   max-width: 36rem;
-  margin: 8px auto 0;
+  margin: 12px auto 0;
   color: rgba(255, 255, 255, 0.72);
   font-size: 1.05rem;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .doors {
@@ -217,30 +228,48 @@
   background: rgba(7, 9, 13, 0.45);
 }
 
-.marquee div {
+.marqueeTrack {
   display: flex;
   width: max-content;
-  gap: 42px;
   padding: 12px 0;
-  animation: tape 28s linear infinite;
+  animation: tape 36s linear infinite;
+  will-change: transform;
+}
+
+.marqueeGroup {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 42px;
+  padding-right: 42px;
 }
 
 .marquee span {
+  flex-shrink: 0;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-size: 0.72rem;
   font-weight: 800;
   color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+
+.bottom {
+  margin-top: auto;
+  width: 100%;
 }
 
 .footer {
-  width: min(var(--aoa-max), calc(100% - 48px));
-  margin: 48px auto 24px;
+  width: 100%;
+  margin: 0;
+  padding: 36px 24px 40px;
   display: grid;
   justify-items: center;
-  gap: 18px;
+  gap: 16px;
   text-align: center;
   scroll-margin-top: 96px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 9, 13, 0.72);
 }
 
 .footerLinks {
@@ -250,7 +279,8 @@
   gap: 8px 22px;
 }
 
-.footerLinks a {
+.footerLinks a,
+.footerMail {
   color: rgba(255, 255, 255, 0.52);
   font-size: 0.78rem;
   font-weight: 600;
@@ -258,8 +288,13 @@
   transition: color 160ms ease;
 }
 
-.footerLinks a:hover {
+.footerLinks a:hover,
+.footerMail:hover {
   color: var(--aoa-white);
+}
+
+.footerMail {
+  display: block;
 }
 
 .footerCopy {
@@ -306,7 +341,7 @@
   .brandMark,
   .doorLogo,
   .doorGlow,
-  .marquee div {
+  .marqueeTrack {
     animation: none;
   }
 }
@@ -323,7 +358,16 @@
   }
 
   .hero {
-    margin: 0 auto 32px;
+    margin: 0 auto 44px;
+    gap: 22px;
+  }
+
+  .subscribe {
+    margin-bottom: 56px;
+  }
+
+  .footer {
+    padding: 28px 16px 32px;
   }
 
   .field,

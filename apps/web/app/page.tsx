@@ -10,6 +10,7 @@ const tape = [
   "Rhythm tape",
   "FizzRanked",
   BRAND.handle,
+  "Build",
   "Play",
   "Rank",
   "Repeat",
@@ -40,8 +41,11 @@ export default function HomePage() {
           <span>Early access</span>
         </p>
         <h1 data-hero="h1">
-          Play
+          Build<span className={styles.comma}>,</span>{" "}
+          <span>Play</span>
+          <span className={styles.comma}>,</span>{" "}
           <span>Rank</span>
+          <span className={styles.comma}>,</span>{" "}
           <span>Repeat</span>
         </h1>
         <p className={styles.lede}>
@@ -54,29 +58,40 @@ export default function HomePage() {
         <EarlyAccessForm id="early-access-email" source="web-home" />
       </section>
 
-      <div className={styles.marquee} aria-hidden="true">
-        <div>
-          {[...tape, ...tape].map((item, index) => (
-            <span key={`${item}-${index}`}>{item}</span>
-          ))}
+      <div className={styles.bottom}>
+        <div className={styles.marquee} aria-hidden="true">
+          <div className={styles.marqueeTrack}>
+            <div className={styles.marqueeGroup}>
+              {tape.map((item) => (
+                <span key={`a-${item}`}>{item}</span>
+              ))}
+            </div>
+            <div className={styles.marqueeGroup}>
+              {tape.map((item) => (
+                <span key={`b-${item}`}>{item}</span>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
 
-      <footer id="follow" className={styles.footer}>
-        <nav className={styles.footerLinks} aria-label="Social">
-          <a href={BRAND.socials.tiktok} target="_blank" rel="noreferrer">
-            TikTok
+        <footer id="follow" className={styles.footer}>
+          <nav className={styles.footerLinks} aria-label="Social">
+            <a href={BRAND.socials.tiktok} target="_blank" rel="noreferrer">
+              TikTok
+            </a>
+            <a href={BRAND.socials.instagram} target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+            <a href={BRAND.socials.youtube} target="_blank" rel="noreferrer">
+              YouTube
+            </a>
+          </nav>
+          <a className={styles.footerMail} href={BRAND.mailto}>
+            {BRAND.email}
           </a>
-          <a href={BRAND.socials.instagram} target="_blank" rel="noreferrer">
-            Instagram
-          </a>
-          <a href={BRAND.socials.youtube} target="_blank" rel="noreferrer">
-            YouTube
-          </a>
-          <a href={BRAND.mailto}>{BRAND.email}</a>
-        </nav>
-        <p className={styles.footerCopy}>FizzRanked</p>
-      </footer>
+          <p className={styles.footerCopy}>FizzRanked</p>
+        </footer>
+      </div>
     </main>
   );
 }

@@ -18,7 +18,8 @@ export type SendEmailResult = {
  * Cloudflare Email Sending.
  * Prefers CF_EMAIL_WORKER_URL (Workers send_email binding proxy) when set;
  * otherwise uses the account REST API with CF_ACCOUNT_ID + CF_EMAIL_API_TOKEN.
- * From address defaults to AUTH_EMAIL_FROM (login@fizzranked.com).
+ * From address defaults to AUTH_EMAIL_FROM (notifications@fizzranked.com).
+ * Keep login@fizzranked.com for auth mail separately.
  */
 export async function sendTransactionalEmail(
   input: SendEmailInput,
@@ -28,7 +29,7 @@ export async function sendTransactionalEmail(
   const from =
     input.from ??
     process.env.AUTH_EMAIL_FROM ??
-    "FizzRanked <login@fizzranked.com>";
+    "FizzRanked <notifications@fizzranked.com>";
 
   if (!token) {
     return {
