@@ -44,12 +44,13 @@ import {
   type PlayRunHud,
 } from "./notationPlayStore";
 import { measureIndexAtScrubMs } from "./playMeasureMissRecovery";
+import type { ManualJudgmentFxEvent } from "./playManualJudgment";
 import {
-  drainManualJudgmentFx,
   manualHitFired,
   manualMissCounted,
   processAutoMissesForScrub,
 } from "./playManualJudgment";
+import { registerPlayTapVisualHandlers } from "./playTapVisualBridge";
 import { buildManualHitBurstParticles } from "./playHitBurstFx";
 import { VideoFrameHealthBar } from "./VideoFrameHealthBar";
 import type { BoardHit } from "./boardLattice";
@@ -380,12 +381,11 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   const prevPlayPhaseRef = useRef(playPhase);
   const prevMeasureIdxRef = useRef(-1);
   const frozenHudRef = useRef<PlayRunHud | null>(null);
-  const lastJudgmentFxEpochRef = useRef(0);
-  const applyJudgmentFxDrainRef = useRef<() => void>(() => {});
+  const applyJudgmentFxEventsRef = useRef<
+    (events: ManualJudgmentFxEvent[]) => void
+  >(() => {});
 
   const clearBoardPlayVisualState = (scrubAtMs: number) => {
-    lastJudgmentFxEpochRef.current =
-      notationPlayStore.getState().judgmentEpoch;
     frozenHudRef.current = null;
     firedRef.current.clear();
     hitFiredRef.current.clear();
@@ -412,7 +412,6 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   };
 
   const resetManualRunTracking = (scrubAtMs: number) => {
-    lastJudgmentFxEpochRef.current = 0;
     notationPlayStore.resetBurnStrikes();
     clearBoardPlayVisualState(scrubAtMs);
   };
@@ -449,8 +448,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     }
   }, [playPhase]);
 
-  const drainJudgmentFxQueue = useCallback(() => {
-    const events = drainManualJudgmentFx();
+  const applyJudgmentFxEvents = useCallback((events: ManualJudgmentFxEvent[]) => {
     if (!events.length) return;
     const noteById = new Map<string, BoardHit>();
     for (const n of collectBoardHits(draft)) noteById.set(n.id, n);
@@ -499,30 +497,16 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     }
   }, [draft, hitPx]);
 
-  applyJudgmentFxDrainRef.current = drainJudgmentFxQueue;
+  applyJudgmentFxEventsRef.current = applyJudgmentFxEvents;
 
   useEffect(() => {
-    lastJudgmentFxEpochRef.current =
-      notationPlayStore.getState().judgmentEpoch;
-    const unsub = notationPlayStore.subscribe(() => {
-      const taps = notationPlayStore.drainReceptorTaps();
-      for (const tap of taps) {
-        setFretFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
-        setRingFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
-      }
-      const epoch = notationPlayStore.getState().judgmentEpoch;
-      const prev = lastJudgmentFxEpochRef.current;
-      if (epoch < prev) {
-        lastJudgmentFxEpochRef.current = epoch;
-        return;
-      }
-      if (epoch <= prev) return;
-      lastJudgmentFxEpochRef.current = epoch;
-      applyJudgmentFxDrainRef.current();
+    return registerPlayTapVisualHandlers({
+      onReceptorTap: (lane, born) => {
+        setFretFlashes((m) => ({ ...m, [lane]: born }));
+        setRingFlashes((m) => ({ ...m, [lane]: born }));
+      },
+      onJudgmentFx: (events) => applyJudgmentFxEventsRef.current(events),
     });
-    return () => {
-      unsub();
-    };
   }, []);
 
   useEffect(() => {
@@ -555,30 +539,26 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   useEffect(() => {
     const prev = prevScrubRef.current;
     prevScrubRef.current = scrubMs;
-    const discontinuousScrub = manualHitMode
-      ? scrubMs < prev - 120
-      : scrubMs < prev - 40 ||
-        (!clockAdvancing && Math.abs(scrubMs - prev) > 250);
+    const discontinuousScrub =
+      !manualHitMode &&
+      (scrubMs < prev - 40 ||
+        (!clockAdvancing && Math.abs(scrubMs - prev) > 250));
     if (discontinuousScrub) {
       firedRef.current.clear();
-      if (!manualHitMode) {
-        hitFiredRef.current.clear();
-        missStrikeCountedRef.current.clear();
-      }
+      hitFiredRef.current.clear();
+      missStrikeCountedRef.current.clear();
       burnMissSoundedRef.current.clear();
       fizzedRef.current.clear();
       burnSpawnRef.current.clear();
-      if (!manualHitMode) {
-        setStats({
-          hits: 0,
-          misses: 0,
-          accuracySum: 0,
-          combo: 0,
-          maxCombo: 0,
-          points: 0,
-        });
-        setFeedbackPop(null);
-      }
+      setStats({
+        hits: 0,
+        misses: 0,
+        accuracySum: 0,
+        combo: 0,
+        maxCombo: 0,
+        points: 0,
+      });
+      setFeedbackPop(null);
       return;
     }
 

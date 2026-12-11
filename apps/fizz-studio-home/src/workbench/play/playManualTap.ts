@@ -5,6 +5,10 @@ import { compositionMsNowForTap } from "./compositionClock";
 import { notationPlayStore } from "./notationPlayStore";
 import { playPlayKeyClick } from "./playKeyClicks";
 import { processManualKeyHit } from "./playManualJudgment";
+import {
+  flushPlayJudgmentFxToBoard,
+  notifyPlayReceptorTap,
+} from "./playTapVisualBridge";
 
 /** F/J or deck cap — sound + hit queue when a manual play run is active. */
 export function commitManualPlayKey(
@@ -25,8 +29,9 @@ export function commitManualPlayLane(
   playPlayKeyClick(key, trackId);
   const snap = notationPlayStore.getState();
   const ph = snap.phase;
+  const tapBorn = performance.now();
   if (snap.open) {
-    notationPlayStore.pushReceptorTap(lane);
+    notifyPlayReceptorTap(lane, tapBorn);
   }
   const compositionMs = compositionMsNowForTap();
   const earlyGo =
@@ -36,6 +41,6 @@ export function commitManualPlayLane(
   }
   if (ph === "playing" || ph === "failing" || earlyGo) {
     processManualKeyHit(lane, compositionMs);
-    notationPlayStore.emitJudgmentFx();
+    flushPlayJudgmentFxToBoard();
   }
 }
