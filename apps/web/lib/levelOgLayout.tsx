@@ -180,7 +180,7 @@ function OgChallengeTitle({
     );
   }
   const rankColor =
-    leaderboardRank === 1 ? LB_COLORS.rankFirst : LB_COLORS.rankOther;
+    leaderboardRank === 1 ? tierColor : LB_COLORS.rankOther;
 
   /** Satori rejects `textDecoration`; multi-child rows need `display: flex`. */
   const tierHeroStyle = {
