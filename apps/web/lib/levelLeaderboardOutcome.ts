@@ -1,11 +1,11 @@
 /** Mirrors studio playJudgmentTiers accuracy bands for API seeding. */
 const BANDS = [
-  { label: "flawless", min: 97 },
-  { label: "brilliant", min: 82 },
-  { label: "great", min: 70 },
-  { label: "good", min: 58 },
+  { label: "flawless", min: 87 },
+  { label: "brilliant", min: 80 },
+  { label: "great", min: 65 },
+  { label: "good", min: 55 },
   { label: "okay", min: 45 },
-  { label: "bad", min: 28 },
+  { label: "bad", min: 30 },
   { label: "awful", min: 0 },
 ] as const;
 

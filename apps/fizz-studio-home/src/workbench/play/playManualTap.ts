@@ -39,7 +39,7 @@ export function commitManualPlayLane(
   if (ph === "lobby") {
     return;
   }
-  if (ph === "playing" || ph === "failing" || earlyGo) {
+  if (ph === "playing" || ph === "failing" || ph === "finished" || earlyGo) {
     processManualKeyHit(lane, compositionMs);
     flushPlayJudgmentFxToBoard();
   }

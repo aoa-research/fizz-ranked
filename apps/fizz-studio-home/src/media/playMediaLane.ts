@@ -4,7 +4,8 @@
  */
 import {
   notationPlayStore,
-  PLAY_MAX_BURN_STRIKES,
+  playRunAutoFailOnBurnCap,
+  shouldFailForBurnStrikes,
 } from "../workbench/play/notationPlayStore";
 import { sessionStore } from "../session/sessionStore";
 import {
@@ -356,10 +357,16 @@ function tickPlayClock(maxUs: number): void {
     if (snap.phase === "failing" || snap.phase === "failed") {
       return;
     }
-    const lostRun =
-      snap.burnStrikes >= PLAY_MAX_BURN_STRIKES ||
-      (snap.runHud.points === 0 && snap.runHud.misses > 0);
-    if (lostRun && snap.phase === "playing") {
+    if (shouldFailForBurnStrikes(snap.burnStrikes) && snap.phase === "playing") {
+      notationPlayStore.beginFailSequence();
+      return;
+    }
+    if (
+      playRunAutoFailOnBurnCap() &&
+      snap.runHud.points === 0 &&
+      snap.runHud.misses > 0 &&
+      snap.phase === "playing"
+    ) {
       notationPlayStore.beginFailSequence();
       return;
     }

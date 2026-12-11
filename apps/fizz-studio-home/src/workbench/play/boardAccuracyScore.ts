@@ -12,4 +12,4 @@ export {
 } from "./playJudgmentTiers";
 
 export const SCORE_TIER_PURPLE = JUDGMENT_TIERS.flawless.color;
-export const FLAWLESS_ACCURACY_MIN = 95;
+export const FLAWLESS_ACCURACY_MIN = 87;

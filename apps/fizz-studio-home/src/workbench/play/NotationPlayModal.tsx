@@ -60,7 +60,8 @@ import { PlayKeyLaneSettings } from "./PlayKeyLaneSettings";
 import {
   notationPlayRunActive,
   notationPlayStore,
-  PLAY_MAX_BURN_STRIKES,
+  playRunAutoFailOnBurnCap,
+  playMaxBurnStrikes,
   useNotationPlay,
 } from "./notationPlayStore";
 import { playRunEndSourceUs } from "./playRunEnd";
@@ -260,7 +261,8 @@ export function NotationPlayModal() {
   );
 
   useEffect(() => {
-    if (phase !== "playing" || burnStrikes < PLAY_MAX_BURN_STRIKES) return;
+    if (!playRunAutoFailOnBurnCap()) return;
+    if (phase !== "playing" || burnStrikes < playMaxBurnStrikes()) return;
     notationPlayStore.beginFailSequence();
   }, [phase, burnStrikes]);
 
@@ -510,7 +512,7 @@ export function NotationPlayModal() {
             <p className="np-hint np-hint-live">
               <kbd>F</kbd> / <kbd>J</kbd> · misses{" "}
               <strong>
-                {burnStrikes}/{PLAY_MAX_BURN_STRIKES}
+                {burnStrikes}/{playMaxBurnStrikes()}
               </strong>
             </p>
           )}

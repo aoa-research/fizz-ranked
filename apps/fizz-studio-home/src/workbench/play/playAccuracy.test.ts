@@ -49,11 +49,11 @@ describe("playRunAccuracyPercent", () => {
     expect(playRunAccuracyPercent(r)).toBeCloseTo(66.67, 1);
   });
 
-  it("maps run-mean % to the strict label bands", () => {
-    expect(tierForAccuracy(98).label).toBe("flawless");
+  it("maps run-mean % to the label bands", () => {
+    expect(tierForAccuracy(90).label).toBe("flawless");
     expect(tierForAccuracy(85).label).toBe("brilliant");
-    expect(tierForAccuracy(74).label).toBe("great");
-    expect(tierForAccuracy(62).label).toBe("good");
+    expect(tierForAccuracy(70).label).toBe("great");
+    expect(tierForAccuracy(58).label).toBe("good");
     expect(tierForAccuracy(50).label).toBe("okay");
     expect(tierForAccuracy(35).label).toBe("bad");
     expect(tierForAccuracy(20).label).toBe("awful");

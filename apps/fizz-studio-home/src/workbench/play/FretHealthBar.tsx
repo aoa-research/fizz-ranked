@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
-import { PLAY_MAX_BURN_STRIKES } from "./notationPlayStore";
+import { playMaxBurnStrikes } from "./notationPlayStore";
 
 const SPRING = { stiffness: 0.088, damping: 0.72 };
 
@@ -19,8 +19,8 @@ export const FretHealthBar = memo(function FretHealthBar({
   visible,
 }: Props) {
   const target =
-    (PLAY_MAX_BURN_STRIKES - Math.min(burnStrikes, PLAY_MAX_BURN_STRIKES)) /
-    PLAY_MAX_BURN_STRIKES;
+    (playMaxBurnStrikes() - Math.min(burnStrikes, playMaxBurnStrikes())) /
+    playMaxBurnStrikes();
 
   const [display, setDisplay] = useState(1);
   const displayRef = useRef(1);

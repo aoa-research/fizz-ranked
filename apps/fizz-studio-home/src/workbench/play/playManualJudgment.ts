@@ -12,7 +12,7 @@ import {
 } from "./boardPlayTiming";
 import {
   notationPlayStore,
-  PLAY_MAX_BURN_STRIKES,
+  shouldFailForBurnStrikes,
 } from "./notationPlayStore";
 import { playPlayGhostClick } from "./playKeyClicks";
 import { recordPlayInputDiagKeyDown, recordPlayInputDiagJudged } from "./playInputDiag";
@@ -94,7 +94,7 @@ export function processManualKeyHit(lane: number, scrubMs: number): void {
       noteId: best.id,
       born,
     });
-    if (burnStrikes >= PLAY_MAX_BURN_STRIKES) {
+    if (shouldFailForBurnStrikes(burnStrikes)) {
       notationPlayStore.beginFailSequence();
     }
     recordPlayInputDiagJudged(performance.now() - t0);
@@ -109,7 +109,7 @@ export function processManualKeyHit(lane: number, scrubMs: number): void {
     judgment: null,
   });
   fxQueue.push({ kind: "miss", lane, trackIndex: lane, born });
-  if (burnStrikes >= PLAY_MAX_BURN_STRIKES) {
+  if (shouldFailForBurnStrikes(burnStrikes)) {
     notationPlayStore.beginFailSequence();
   }
   recordPlayInputDiagJudged(performance.now() - t0);
@@ -128,12 +128,17 @@ export function processAutoMissesForScrub(scrubMs: number): ManualJudgmentFxEven
   );
   for (const n of pending) {
     missStrikeCounted.add(n.id);
-    notationPlayStore.applyRunJudgmentBatch({
+  }
+  if (pending.length > 0) {
+    const burnStrikes = notationPlayStore.applyRunJudgmentBatch({
       hitLanes: [],
-      missLanes: [n.lane],
+      missLanes: pending.map((n) => n.lane),
       accuracyAdd: 0,
       judgment: null,
     });
+    if (shouldFailForBurnStrikes(burnStrikes)) {
+      notationPlayStore.beginFailSequence();
+    }
   }
   return pending.map((n) => ({
     kind: "miss" as const,

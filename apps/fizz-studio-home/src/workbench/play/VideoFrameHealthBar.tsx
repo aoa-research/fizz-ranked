@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, useState } from "react";
 import {
   notationPlayRunActive,
-  PLAY_MAX_BURN_STRIKES,
+  playMaxBurnStrikes,
   useNotationPlay,
 } from "./notationPlayStore";
 import { NOTATION_TOP_FRET_STRIP_RATIO } from "./notationBoardLayout";
@@ -34,8 +34,8 @@ export const VideoFrameHealthBar = memo(function VideoFrameHealthBar() {
   const visible = playRunActive && phase !== "finished";
 
   const target =
-    (PLAY_MAX_BURN_STRIKES - Math.min(burnStrikes, PLAY_MAX_BURN_STRIKES)) /
-    PLAY_MAX_BURN_STRIKES;
+    (playMaxBurnStrikes() - Math.min(burnStrikes, playMaxBurnStrikes())) /
+    playMaxBurnStrikes();
 
   const fillRef = useRef<HTMLDivElement>(null);
   const displayRef = useRef(1);

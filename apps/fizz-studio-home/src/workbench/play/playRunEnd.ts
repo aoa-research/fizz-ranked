@@ -19,10 +19,20 @@ export function playRunEndSourceUs(
   const track = draft.tracks[0];
   if (!track?.measures.length) return fallback;
   const timeline = trackMeasureTimeline(track.measures, draft.bpmSeed);
+  if (!timeline.length) return fallback;
+  const lastEntry = timeline[timeline.length - 1]!;
+  const chartEndUs = Math.max(
+    1_000_000,
+    compositionMsToSourceUs(lastEntry.endMs),
+  );
   const entry = timeline.find((e) => e.measure.measure_id === endMeasureId);
-  if (!entry) return fallback;
-  const endUs = Math.max(1_000_000, compositionMsToSourceUs(entry.endMs));
-  // Level host: run ends at exported playRun measure — not desk IJ clip length.
-  if (isLevelHostMode() || isLevelHostPath()) return endUs;
-  return Math.max(1_000_000, Math.min(fallback, endUs));
+  const authoredEndUs = entry
+    ? Math.max(1_000_000, compositionMsToSourceUs(entry.endMs))
+    : chartEndUs;
+  // Level host: play the full exported chart (video caps). Authored endMeasureId
+  // can be mid-chart for desk preview; web level must not stop FX at bar 20/40.
+  if (isLevelHostMode() || isLevelHostPath()) {
+    return chartEndUs;
+  }
+  return Math.max(1_000_000, Math.min(fallback, authoredEndUs));
 }

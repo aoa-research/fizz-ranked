@@ -65,16 +65,16 @@ export type AccuracyTier = {
 };
 
 /**
- * Run-mean accuracy labels (strict scale).
- * bad ≈ 28–44 · okay 45–57 · good 58–69 · great 70–81 · brilliant 82–96 · flawless 97+.
+ * Run-mean accuracy labels.
+ * awful 0–29 · bad 30–44 · okay 45–54 · good 55–64 · great 65–79 · brilliant 80–86 · flawless 87+.
  */
 const SCORE_BANDS: AccuracyTier[] = [
-  { label: "flawless", min: 97, flawless: true, color: JUDGMENT_TIERS.flawless.color },
-  { label: "brilliant", min: 82, color: JUDGMENT_TIERS.brilliant.color },
-  { label: "great", min: 70, color: JUDGMENT_TIERS.great.color },
-  { label: "good", min: 58, color: JUDGMENT_TIERS.good.color },
+  { label: "flawless", min: 87, flawless: true, color: JUDGMENT_TIERS.flawless.color },
+  { label: "brilliant", min: 80, color: JUDGMENT_TIERS.brilliant.color },
+  { label: "great", min: 65, color: JUDGMENT_TIERS.great.color },
+  { label: "good", min: 55, color: JUDGMENT_TIERS.good.color },
   { label: "okay", min: 45, color: JUDGMENT_TIERS.okay.color },
-  { label: "bad", min: 28, color: JUDGMENT_TIERS.bad.color },
+  { label: "bad", min: 30, color: JUDGMENT_TIERS.bad.color },
   { label: "awful", min: 0, color: JUDGMENT_TIERS.awful.color },
 ];
 

@@ -26,6 +26,20 @@ export type NotationPlayPhase =
 
 export const PLAY_MAX_BURN_STRIKES = 10;
 
+/** Desk play: fail run at 10 misses. Web level: score misses only — no fail-out. */
+export function playRunAutoFailOnBurnCap(): boolean {
+  return !isLevelHostMode() && !isLevelHostPath();
+}
+
+export function playMaxBurnStrikes(): number {
+  return PLAY_MAX_BURN_STRIKES;
+}
+
+export function shouldFailForBurnStrikes(burnStrikes: number): boolean {
+  if (!playRunAutoFailOnBurnCap()) return false;
+  return burnStrikes >= PLAY_MAX_BURN_STRIKES;
+}
+
 /** 3, 2, 1 during count-in; null = blank overlay at go. */
 export type PlayCountdownToken = number;
 
@@ -344,6 +358,7 @@ export const notationPlayStore = {
     );
   },
   beginFailSequence() {
+    if (!playRunAutoFailOnBurnCap()) return;
     if (state.phase === "failing" || state.phase === "failed") return;
     state = { ...state, phase: "failing", countdown: null };
     emit();

@@ -4,7 +4,6 @@
  */
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { VexFlow } from "vexflow";
-import { publicUrl } from "../../lib/publicUrl";
 import { isLevelHostMode } from "../../export/levelHostMode";
 import { NOTATION_STRIP_FRAME_RATIO } from "./notationBoardLayout";
 import { useScrubUs } from "../../studio/StudioContext";
@@ -14,15 +13,9 @@ import { BoardStaffLayer } from "./boardStaffNotation";
 import { fireBurnStrength, fireGlyphOpacity } from "./boardFire";
 import { MeterFire } from "./meterFire";
 import { collectBoardHits, collectBoardRests } from "./boardLattice";
-import {
-  SCORE_TIER_PURPLE,
-  formatRunAccuracyPercent,
-  judgedPlayCount,
-  tierForRunAccuracy,
-} from "./boardAccuracyScore";
+import { SCORE_TIER_PURPLE } from "./boardAccuracyScore";
 import {
   hitAccuracyPercent,
-  runAccuracyPercent,
   playCountInEarlyHitOpen,
   playHitAcceptHalfMs,
   playHitWindowHalfMs,
@@ -31,7 +24,7 @@ import {
   PLAY_BURN_DURATION_MS,
   type PlayHitJudgment,
 } from "./boardPlayTiming";
-import { formatPlayPoints, sumPointsForHitBatch } from "./playPoints";
+import { sumPointsForHitBatch } from "./playPoints";
 import { commitManualPlayLane } from "./playManualTap";
 import {
   displayKeyForLane,
@@ -41,8 +34,8 @@ import {
   notationPlayStore,
   notationPlayRunActive,
   useNotationPlay,
-  type PlayRunHud,
 } from "./notationPlayStore";
+import { FizzNotationPlayHud } from "./FizzNotationPlayHud";
 import { measureIndexAtScrubMs } from "./playMeasureMissRecovery";
 import type { ManualJudgmentFxEvent } from "./playManualJudgment";
 import {
@@ -142,10 +135,6 @@ const HUD = {
   bpmChip: false,
   ideaTags: false,
 } as const;
-
-const HUD_TITLE = "FizzRanked";
-const HUD_SUBTITLE = "ASU Girlfriend";
-const HUD_HANDLE = "@marcograci";
 
 const RECEPTOR_INNER_R = 10;
 const RECEPTOR_RING_R = 14;
@@ -255,13 +244,13 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   const scrubMs = scrubUs / 1000;
   const transportPlaying = useSessionStore((s) => s.transportPlaying);
   const playPhase = useNotationPlay((s) => s.phase);
-  const playRunHud = useNotationPlay((s) => s.runHud);
   useLaneKeyBindings();
   const playPhaseForHit = useNotationPlay((s) => s.phase);
   const manualHitMode =
     playOpen &&
     (playPhaseForHit === "playing" ||
       playPhaseForHit === "failing" ||
+      playPhaseForHit === "finished" ||
       (playPhaseForHit === "countdown" && playCountInEarlyHitOpen(scrubMs)));
   const receptorTapActive =
     playOpen &&
@@ -380,13 +369,11 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   const prevManualRef = useRef(false);
   const prevPlayPhaseRef = useRef(playPhase);
   const prevMeasureIdxRef = useRef(-1);
-  const frozenHudRef = useRef<PlayRunHud | null>(null);
   const applyJudgmentFxEventsRef = useRef<
     (events: ManualJudgmentFxEvent[]) => void
   >(() => {});
 
   const clearBoardPlayVisualState = (scrubAtMs: number) => {
-    frozenHudRef.current = null;
     firedRef.current.clear();
     hitFiredRef.current.clear();
     missStrikeCountedRef.current.clear();
@@ -430,20 +417,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   }, [playPhase, scrubMs, measureTimeline]);
 
   useEffect(() => {
-    if (
-      playPhase === "failing" ||
-      playPhase === "failed" ||
-      playPhase === "finished"
-    ) {
-      frozenHudRef.current = { ...notationPlayStore.getState().runHud };
-    }
-    if (playPhase === "lobby" || playPhase === "countdown") {
-      frozenHudRef.current = null;
-    }
-  }, [playPhase, playRunHud]);
-
-  useEffect(() => {
-    if (playPhase === "failed" || playPhase === "finished") {
+    if (playPhase === "failed") {
       setFeedbackPop(null);
     }
   }, [playPhase]);
@@ -683,7 +657,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
         if (FX.meterFire) {
           const y = noteSquareY(n.lane);
           const at = performance.now();
-          for (let i = 0; i < 5; i++) {
+          for (let i = 0; i < 2; i++) {
             nextParts.push({
               id: `${n.id}-missash${i}-${at}`,
               x: hitPx + (Math.random() - 0.5) * 10,
@@ -758,13 +732,6 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
       setParticles((p) => {
         const max = manualHitMode ? PLAY_PARTICLE_MAX : cap;
         return [...p.slice(-max), ...add].slice(-max);
-      });
-    }
-    if (manualHitMode) {
-      const t = performance.now();
-      setParticles((p) => {
-        const next = p.filter((x) => t - x.born < sizzleLifeMs(x));
-        return next.length === p.length ? p : next;
       });
     }
   }, [
@@ -927,6 +894,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     playRunActive &&
     (playPhase === "playing" ||
       playPhase === "failing" ||
+      playPhase === "finished" ||
       playPhase === "countdown");
 
   useEffect(() => {
@@ -1010,35 +978,6 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     };
   };
 
-  const hudStats = (playRunActive
-    ? (playPhase === "failing" ||
-        playPhase === "failed" ||
-        playPhase === "finished") &&
-      frozenHudRef.current
-      ? frozenHudRef.current
-      : playRunHud
-    : stats) as PlayStats;
-  const comboF = playRunActive ? (playRunHud.comboByLane[0] ?? 0) : 0;
-  const comboJ = playRunActive ? (playRunHud.comboByLane[1] ?? 0) : 0;
-  const runMaxCombo = hudStats.maxCombo ?? 0;
-  const runMisses = hudStats.misses;
-  const accuracy = runAccuracyPercent({
-    hits: hudStats.hits,
-    misses: runMisses,
-    accuracySum: hudStats.accuracySum,
-  });
-  const scoreTier = tierForRunAccuracy(hudStats.hits, runMisses, accuracy);
-  const scoreColor = scoreTier.color;
-  const accuracyPercentText = formatRunAccuracyPercent(
-    hudStats.hits,
-    runMisses,
-    accuracy,
-  );
-  const accuracyJudged = judgedPlayCount(hudStats.hits, runMisses) > 0;
-  const runPoints = hudStats.points;
-  const showRunMissMeta =
-    playRunActive &&
-    (playPhase === "playing" || playPhase === "failing");
   const burnAt = (x: number) => fireGlyphOpacity(x, meterFireOn);
 
   /** Meter eats glyphs at the flame; in manual play only after a real hit. */
@@ -1209,102 +1148,12 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
       data-level-host={isLevelHostMode() ? "1" : "0"}
       aria-hidden
     >
-      {HUD.topBar && (
-        <>
-          <div className="fnb-hud fnb-hud-left">
-            {HUD.logo && (
-              <div className="fnb-brand-stack">
-                <div className="fnb-logo">
-                  <img
-                    src={publicUrl("/brand/fr-solid.png")}
-                    alt=""
-                    width={28}
-                    height={28}
-                  />
-                  <div className="fnb-logo-text">
-                    <span className="fnb-word">{HUD_TITLE}</span>
-                    <span className="fnb-sub">{HUD_SUBTITLE}</span>
-                  </div>
-                </div>
-                {HUD.accuracy && (
-                  <div className="fnb-hud-metrics">
-                    <div className="fnb-acc-under fnb-points-block">
-                      <span className="fnb-label">SCORE</span>
-                      <div className="fnb-score-line fnb-points-line">
-                        <span className="fnb-points-value">
-                          {formatPlayPoints(runPoints)}
-                        </span>
-                        {showRunMissMeta ? (
-                          <>
-                            <span className="fnb-run-dot" aria-hidden>
-                              ·
-                            </span>
-                            {runMisses === 0 ? (
-                              <span className="fnb-run-miss fnb-run-miss--perfect">
-                                perfect
-                              </span>
-                            ) : (
-                              <span className="fnb-run-miss fnb-run-miss--bad">
-                                {runMisses}{" "}
-                                {runMisses === 1 ? "miss" : "misses"}
-                              </span>
-                            )}
-                          </>
-                        ) : null}
-                      </div>
-                    </div>
-                    <div className="fnb-acc-under">
-                      <span className="fnb-label">ACCURACY</span>
-                      <div className="fnb-score-line">
-                        {accuracyJudged ? (
-                          <>
-                            <span
-                              className="fnb-tier"
-                              style={{ color: scoreColor }}
-                            >
-                              {scoreTier.label}
-                            </span>
-                            <span
-                              className="fnb-value"
-                              style={{ color: scoreColor }}
-                            >
-                              {accuracyPercentText}
-                            </span>
-                          </>
-                        ) : (
-                          <span
-                            className="fnb-tier"
-                            style={{ color: scoreColor }}
-                          >
-                            n/a
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-
-          <div className="fnb-hud fnb-hud-right">
-            {playRunActive && (
-              <div className="fnb-acc-under fnb-combo-block">
-                <span className="fnb-label">COMBO</span>
-                <div className="fnb-combo-lanes">
-                  <span className="fnb-combo-lane" style={{ color: TRACK_RING[0] }}>
-                    F <strong>{comboF}x</strong>
-                  </span>
-                  <span className="fnb-combo-lane" style={{ color: TRACK_RING[1] }}>
-                    J <strong>{comboJ}x</strong>
-                  </span>
-                </div>
-                <span className="fnb-combo-best">best {runMaxCombo}</span>
-              </div>
-            )}
-            <span className="fnb-handle">{HUD_HANDLE}</span>
-          </div>
-        </>
+      {HUD.topBar && HUD.accuracy && (
+        <FizzNotationPlayHud
+          playRunActive={playRunActive}
+          playPhase={playPhase}
+          deskStats={stats}
+        />
       )}
 
       {FX.neonBorder && <div className="fnb-frame" />}

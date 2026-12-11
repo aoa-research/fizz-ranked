@@ -9,16 +9,19 @@ export type PlayJudgmentFxHandler = (events: ManualJudgmentFxEvent[]) => void;
 
 let receptorHandler: PlayReceptorTapHandler | null = null;
 let judgmentFxHandler: PlayJudgmentFxHandler | null = null;
+let handlerGeneration = 0;
 
 export function registerPlayTapVisualHandlers(h: {
   onReceptorTap: PlayReceptorTapHandler | null;
   onJudgmentFx: PlayJudgmentFxHandler | null;
 }): () => void {
+  const gen = ++handlerGeneration;
   receptorHandler = h.onReceptorTap;
   judgmentFxHandler = h.onJudgmentFx;
   return () => {
-    if (receptorHandler === h.onReceptorTap) receptorHandler = null;
-    if (judgmentFxHandler === h.onJudgmentFx) judgmentFxHandler = null;
+    if (gen !== handlerGeneration) return;
+    receptorHandler = null;
+    judgmentFxHandler = null;
   };
 }
 

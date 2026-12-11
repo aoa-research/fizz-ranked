@@ -4,7 +4,6 @@ import { preloadMetroClickSamples } from "../session/metroClickSounds";
 import { LevelPlayKeyDeck } from "./LevelPlayKeyDeck";
 import {
   notationPlayStore,
-  PLAY_MAX_BURN_STRIKES,
   useNotationPlay,
 } from "../workbench/play/notationPlayStore";
 import {
@@ -520,7 +519,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
   const open = useNotationPlay((s) => s.open);
   const phase = useNotationPlay((s) => s.phase);
   const runHud = useNotationPlay((s) => s.runHud);
-  const burnStrikes = useNotationPlay((s) => s.burnStrikes);
+  const runMisses = useNotationPlay((s) => s.runHud.misses);
   const [scores, setScores] = useState<LevelLeaderboardRow[]>([]);
   const [submitNote, setSubmitNote] = useState<string | null>(null);
   const [lastSubmit, setLastSubmit] = useState<{
@@ -758,7 +757,9 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
             )}
             {running ? (
               <span className="level-tv__status">
-                miss {burnStrikes}/{PLAY_MAX_BURN_STRIKES}
+                {runMisses === 0
+                  ? "perfect"
+                  : `${runMisses} ${runMisses === 1 ? "miss" : "misses"}`}
               </span>
             ) : submitNote ? (
               <span className="level-tv__status">{submitNote}</span>
