@@ -19,8 +19,14 @@ const TIER_COLOR: Record<string, string> = {
   perfect: "#ff79c6",
 };
 
-export function tierAccent(tier: string): string {
+export function normalizeChallengeTierLabel(tier: string): string {
   const key = tier.trim().toLowerCase();
+  if (key === "rough") return "awful";
+  return tier.trim() || "great";
+}
+
+export function tierAccent(tier: string): string {
+  const key = normalizeChallengeTierLabel(tier).toLowerCase();
   return TIER_COLOR[key] ?? "#49eefc";
 }
 
@@ -57,7 +63,7 @@ export function buildChallengeShareMeta(
   sp: ChallengeQuery,
 ) {
   const from = sp.from?.trim() || "Someone";
-  const tier = sp.ch_tier?.trim() || "great";
+  const tier = normalizeChallengeTierLabel(sp.ch_tier?.trim() || "great");
   const pts = formatPts(sp.ch_pts);
   const pct = formatPct(sp.ch_pct);
   const invitee = sp.useri?.trim();

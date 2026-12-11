@@ -11,7 +11,7 @@ const BASE_BY_TIER: Record<JudgmentTierId, number> = {
   good: 480,
   okay: 320,
   bad: 180,
-  rough: 80,
+  awful: 80,
 };
 
 /** +2% per combo step, capped at +100%. */

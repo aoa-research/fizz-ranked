@@ -7,7 +7,7 @@ export type JudgmentTierId =
   | "good"
   | "okay"
   | "bad"
-  | "rough";
+  | "awful";
 
 export type JudgmentTier = {
   id: JudgmentTierId;
@@ -22,7 +22,7 @@ export const JUDGMENT_TIERS: Record<JudgmentTierId, JudgmentTier> = {
   good: { id: "good", label: "good", color: "#22c55e" },
   okay: { id: "okay", label: "okay", color: "#facc15" },
   bad: { id: "bad", label: "bad", color: "#f97316" },
-  rough: { id: "rough", label: "rough", color: "#ef4444" },
+  awful: { id: "awful", label: "awful", color: "#ef4444" },
 };
 
 /** Cumulative bands on timing ratio t = |Δ| / scoreHalf (0 = dead center). */
@@ -33,7 +33,7 @@ const TIMING_BANDS: ReadonlyArray<{ maxT: number; id: JudgmentTierId }> = [
   { maxT: 0.3, id: "good" },
   { maxT: 0.44, id: "okay" },
   { maxT: 0.62, id: "bad" },
-  { maxT: 1, id: "rough" },
+  { maxT: 1, id: "awful" },
 ];
 
 export type PlayHitJudgment = {
@@ -47,7 +47,7 @@ export function playHitJudgmentFromRatio(
   sloppy = false,
 ): PlayHitJudgment {
   if (sloppy) {
-    const t = JUDGMENT_TIERS.rough;
+    const t = JUDGMENT_TIERS.awful;
     return { label: t.label, color: t.color, tier: t.id };
   }
   const t = Math.max(0, timingRatio);
@@ -75,7 +75,7 @@ const SCORE_BANDS: AccuracyTier[] = [
   { label: "good", min: 58, color: JUDGMENT_TIERS.good.color },
   { label: "okay", min: 45, color: JUDGMENT_TIERS.okay.color },
   { label: "bad", min: 28, color: JUDGMENT_TIERS.bad.color },
-  { label: "rough", min: 0, color: JUDGMENT_TIERS.rough.color },
+  { label: "awful", min: 0, color: JUDGMENT_TIERS.awful.color },
 ];
 
 export function tierForAccuracy(accuracy: number): AccuracyTier {

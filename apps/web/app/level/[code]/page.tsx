@@ -7,6 +7,7 @@ import { BRAND } from "@/lib/brand";
 import {
   buildChallengeShareMeta,
   isChallengeLink,
+  normalizeChallengeTierLabel,
   type ChallengeQuery,
 } from "@/lib/levelShareMeta";
 
@@ -97,7 +98,7 @@ export default async function LevelPage({ params, searchParams }: Props) {
   const challenge = isChallengeLink(sp)
     ? {
         from: sp.from!.trim(),
-        tier: sp.ch_tier?.trim() || "great",
+        tier: normalizeChallengeTierLabel(sp.ch_tier?.trim() || "great"),
         pts: sp.ch_pts!.trim(),
         pct: sp.ch_pct?.trim(),
       }

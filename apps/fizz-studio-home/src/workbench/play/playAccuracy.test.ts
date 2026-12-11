@@ -56,6 +56,6 @@ describe("playRunAccuracyPercent", () => {
     expect(tierForAccuracy(62).label).toBe("good");
     expect(tierForAccuracy(50).label).toBe("okay");
     expect(tierForAccuracy(35).label).toBe("bad");
-    expect(tierForAccuracy(20).label).toBe("rough");
+    expect(tierForAccuracy(20).label).toBe("awful");
   });
 });

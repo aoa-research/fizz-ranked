@@ -6,19 +6,19 @@ const BANDS = [
   { label: "good", min: 58 },
   { label: "okay", min: 45 },
   { label: "bad", min: 28 },
-  { label: "rough", min: 0 },
+  { label: "awful", min: 0 },
 ] as const;
 
 export function accuracyTierLabel(accuracyPct: number | null): string {
-  if (accuracyPct == null || !Number.isFinite(accuracyPct)) return "rough";
+  if (accuracyPct == null || !Number.isFinite(accuracyPct)) return "awful";
   const a = Math.max(0, Math.min(100, accuracyPct));
   for (const t of BANDS) {
     if (a >= t.min) return t.label;
   }
-  return "rough";
+  return "awful";
 }
 
-/** Seed policy: good+ passed, bad/rough failed, okay coin-flip. */
+/** Seed policy: good+ passed, bad/awful failed, okay coin-flip. */
 export function seedRunPassed(
   points: number,
   accuracyPct: number | null,
@@ -26,7 +26,7 @@ export function seedRunPassed(
 ): boolean {
   if (points <= 0) return false;
   const tier = accuracyTierLabel(accuracyPct);
-  if (tier === "rough" || tier === "bad") return false;
+  if (tier === "awful" || tier === "bad") return false;
   if (tier === "okay") return rng() < 0.4;
   return true;
 }
