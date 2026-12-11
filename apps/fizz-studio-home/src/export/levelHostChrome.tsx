@@ -96,7 +96,12 @@ function ShareChallengeModal({
   onClose: () => void;
   levelCode: string;
   challenger: string;
-  row: { points: number; accuracyPct: number | null; tierLabel: string };
+  row: {
+    points: number;
+    accuracyPct: number | null;
+    tierLabel: string;
+    missCount: number;
+  };
 }) {
   const [recipient, setRecipient] = useState("");
   const [copied, setCopied] = useState(false);
@@ -124,6 +129,7 @@ function ShareChallengeModal({
     row.points,
     row.accuracyPct,
     row.tierLabel,
+    row.missCount,
   );
 
   return (
@@ -197,6 +203,7 @@ type LeaderboardShareRow = {
   points: number;
   accuracyPct: number | null;
   tierLabel: string;
+  missCount: number;
   asUser: string;
 };
 
@@ -227,7 +234,7 @@ function LevelLbRunMeta({ row }: { row: LevelLeaderboardRow }) {
       {misses === 0 ? (
         <>
           <LevelLbDot />
-          <span className="level-lb__misses--perfect">no misses</span>
+          <span className="level-lb__misses--perfect">none</span>
         </>
       ) : (
         <>
@@ -309,6 +316,7 @@ function TopRunsList({
                   points: row.points,
                   accuracyPct: row.accuracyPct ?? null,
                   tierLabel: tier?.label ?? "great",
+                  missCount: Math.max(0, row.missCount ?? 0),
                   asUser: row.username,
                 })
               }
@@ -690,6 +698,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
                 points: lastSubmit.points,
                 accuracyPct: lastSubmit.accuracyPct,
                 tierLabel: runTier.label,
+                missCount: runHud.misses,
                 asUser: username,
               })
             }
@@ -712,6 +721,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
               points: shareRow.points,
               accuracyPct: shareRow.accuracyPct,
               tierLabel: shareRow.tierLabel,
+              missCount: shareRow.missCount,
             }}
           />,
           document.body,
@@ -758,7 +768,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
             {running ? (
               <span className="level-tv__status">
                 {runMisses === 0 ? (
-                  <span className="level-tv__status--nomiss">no misses</span>
+                  <span className="level-tv__status--nomiss">none</span>
                 ) : (
                   `${runMisses} ${runMisses === 1 ? "miss" : "misses"}`
                 )}

@@ -8,15 +8,17 @@ export type ChallengeQuery = {
   ch_pts?: string;
   ch_pct?: string;
   ch_tier?: string;
+  ch_miss?: string;
 };
 
+/** Same hex as `playJudgmentTiers` / level host `.level-lb__tier`. */
 const TIER_COLOR: Record<string, string> = {
   flawless: "#b366ff",
   brilliant: "#33ddff",
-  great: "#49eefc",
-  good: "#7ee787",
-  okay: "#ffd166",
-  bad: "#ff6b4a",
+  great: "#3b82f6",
+  good: "#22c55e",
+  okay: "#facc15",
+  bad: "#f97316",
   awful: "#ef4444",
   ok: "#ffb84d",
   decent: "#ffd166",
@@ -55,6 +57,7 @@ function challengeQueryString(sp: ChallengeQuery): string {
   if (sp.ch_pts) q.set("ch_pts", sp.ch_pts);
   if (sp.ch_pct) q.set("ch_pct", sp.ch_pct);
   if (sp.ch_tier) q.set("ch_tier", sp.ch_tier);
+  if (sp.ch_miss != null && sp.ch_miss !== "") q.set("ch_miss", sp.ch_miss);
   return q.toString();
 }
 

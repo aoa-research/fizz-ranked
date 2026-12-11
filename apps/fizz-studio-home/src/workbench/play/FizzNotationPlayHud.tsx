@@ -115,7 +115,7 @@ export const FizzNotationPlayHud = memo(function FizzNotationPlayHud({
                     </span>
                     {runMisses === 0 ? (
                       <span className="fnb-run-miss fnb-run-miss--perfect">
-                        no misses
+                        none
                       </span>
                     ) : (
                       <span className="fnb-run-miss fnb-run-miss--bad">
