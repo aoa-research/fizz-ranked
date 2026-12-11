@@ -1,0 +1,21 @@
+# CLI tarball only (anchor root paths — do not use bare `assets` or `src/assets` is stripped).
+/node_modules
+/.next
+/dist
+/target
+/tmp
+/assets
+/crates
+/apps/daw
+/apps/play
+/apps/dev-studio
+/apps/fizz-studio
+/apps/fizz-inspect
+/apps/fizz-witness
+/apps/fizz-studio-adapter
+/research
+/docs/v0.2
+/docs/v0.1
+/fixtures
+/.cursor
+/apps/fizz-studio-home/public/media/asu

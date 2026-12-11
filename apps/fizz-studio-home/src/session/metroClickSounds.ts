@@ -3,7 +3,7 @@
  * Peak-aligned: sample start is offset so amplitude maxima land at the target time.
  * Plays into the shared studio AudioContext (same DAC path as media).
  */
-import { publicUrl } from "../assets/publicUrl";
+import { publicUrl } from "../lib/publicUrl";
 import {
   ensureStudioAudio,
   resumeStudioAudio,

@@ -5,7 +5,7 @@ import {
   ensureStudioAudio,
   resumeStudioAudio,
 } from "../../media/studioAudioGraph";
-import { publicUrl } from "../../assets/publicUrl";
+import { publicUrl } from "../../lib/publicUrl";
 
 /** mixkit-simple-game-countdown-921 — go tone / first note at 3.0s */
 export const COUNTDOWN_SEQUENCE_URL = publicUrl("play/countdown-sequence.wav");

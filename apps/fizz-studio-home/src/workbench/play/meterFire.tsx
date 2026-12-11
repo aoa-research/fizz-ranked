@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { publicUrl } from "../../assets/publicUrl";
+import { publicUrl } from "../../lib/publicUrl";
 
 const FLAME_SRC = publicUrl("/fx/meter-flame-mid.gif");
 

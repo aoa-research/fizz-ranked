@@ -4,7 +4,7 @@
  */
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { VexFlow } from "vexflow";
-import { publicUrl } from "../../assets/publicUrl";
+import { publicUrl } from "../../lib/publicUrl";
 import { isLevelHostMode } from "../../export/levelHostMode";
 import { NOTATION_STRIP_FRAME_RATIO } from "./notationBoardLayout";
 import { useScrubUs } from "../../studio/StudioContext";
