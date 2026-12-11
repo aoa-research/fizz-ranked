@@ -7,7 +7,17 @@ export type LevelScoreRow = {
   username: string;
   points: number;
   accuracyPct?: number | null;
+  runPassed?: boolean;
+  runDurationMs?: number | null;
   at: string;
+};
+
+export type LevelScoreAppend = {
+  username: string;
+  points: number;
+  accuracyPct: number | null;
+  runPassed: boolean;
+  runDurationMs: number | null;
 };
 
 type BoardFile = {
@@ -45,6 +55,20 @@ function normalizeAccuracy(raw: unknown): number | null {
   return Math.max(0, Math.min(100, Math.round(n * 100) / 100));
 }
 
+function normalizeRunPassed(raw: unknown, points: number): boolean {
+  if (typeof raw === "boolean") return raw;
+  if (raw === "true" || raw === 1) return true;
+  if (raw === "false" || raw === 0) return false;
+  return points > 0;
+}
+
+function normalizeDurationMs(raw: unknown): number | null {
+  if (raw == null || raw === "") return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0) return null;
+  return Math.round(n);
+}
+
 async function readFileBoard(code: string): Promise<BoardFile> {
   const file = fileBoardPath(code);
   try {
@@ -67,12 +91,16 @@ function rowFromDb(run: {
   username: string;
   points: number;
   accuracyPct: number | null;
+  runPassed: boolean;
+  runDurationMs: number | null;
   playedAt: Date;
 }): LevelScoreRow {
   return {
     username: run.username,
     points: run.points,
     accuracyPct: run.accuracyPct,
+    runPassed: run.runPassed,
+    runDurationMs: run.runDurationMs,
     at: run.playedAt.toISOString(),
   };
 }
@@ -99,13 +127,22 @@ export async function listLevelLeaderboard(
 
 export async function appendLevelLeaderboardScore(
   code: string,
-  username: string,
-  points: number,
-  accuracyPct: number | null,
+  entry: LevelScoreAppend,
 ): Promise<LevelScoreRow[]> {
-  const safeUser = username.trim().slice(0, 24) || "dusty";
-  const safePoints = Math.max(0, Math.round(points));
-  const safeAccuracy = normalizeAccuracy(accuracyPct);
+  const safeUser = entry.username.trim().slice(0, 24) || "dusty";
+  const safePoints = Math.max(0, Math.round(entry.points));
+  const safeAccuracy = normalizeAccuracy(entry.accuracyPct);
+  const safePassed = entry.runPassed;
+  const safeDuration = normalizeDurationMs(entry.runDurationMs);
+
+  console.info("[level-leaderboard] save", {
+    levelCode: safeLevelCode(code),
+    username: safeUser,
+    points: safePoints,
+    accuracyPct: safeAccuracy,
+    runPassed: safePassed,
+    runDurationMs: safeDuration,
+  });
 
   if (levelLeaderboardUsesDatabase()) {
     const db = createDb();
@@ -116,6 +153,8 @@ export async function appendLevelLeaderboardScore(
       username: safeUser,
       points: safePoints,
       accuracyPct: safeAccuracy,
+      runPassed: safePassed,
+      runDurationMs: safeDuration,
       playedAt: at,
     });
     return readDatabaseBoard(code);
@@ -126,6 +165,8 @@ export async function appendLevelLeaderboardScore(
     username: safeUser,
     points: safePoints,
     accuracyPct: safeAccuracy,
+    runPassed: safePassed,
+    runDurationMs: safeDuration,
     at: new Date().toISOString(),
   };
   const merged = sortRuns([...board.scores, next]);

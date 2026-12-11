@@ -47,7 +47,13 @@ export async function POST(
   ctx: { params: Promise<{ code: string }> },
 ) {
   const { code } = await ctx.params;
-  let body: { username?: string; points?: number; accuracyPct?: number | null };
+  let body: {
+    username?: string;
+    points?: number;
+    accuracyPct?: number | null;
+    runPassed?: boolean;
+    runDurationMs?: number | null;
+  };
   try {
     body = (await req.json()) as typeof body;
   } catch {
@@ -56,14 +62,24 @@ export async function POST(
   const username = (body.username ?? "dusty").trim().slice(0, 24) || "dusty";
   const points = Math.max(0, Math.round(Number(body.points) || 0));
   const accuracyPct = normalizeAccuracy(body.accuracyPct);
+  const runPassed =
+    typeof body.runPassed === "boolean"
+      ? body.runPassed
+      : points > 0;
+  let runDurationMs: number | null = null;
+  if (body.runDurationMs != null) {
+    const n = Number(body.runDurationMs);
+    if (Number.isFinite(n) && n >= 0) runDurationMs = Math.round(n);
+  }
 
   try {
-    const scores = await appendLevelLeaderboardScore(
-      code,
+    const scores = await appendLevelLeaderboardScore(code, {
       username,
       points,
       accuracyPct,
-    );
+      runPassed,
+      runDurationMs,
+    });
     return NextResponse.json({ scores });
   } catch {
     return NextResponse.json({ error: "save failed" }, { status: 500 });

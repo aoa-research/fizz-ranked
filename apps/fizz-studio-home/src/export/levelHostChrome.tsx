@@ -21,6 +21,8 @@ export type LevelLeaderboardRow = {
   username: string;
   points: number;
   accuracyPct?: number | null;
+  runPassed?: boolean;
+  runDurationMs?: number | null;
   at: string;
 };
 
@@ -51,13 +53,20 @@ export async function submitLevelLeaderboardScore(
   username: string,
   points: number,
   accuracyPct: number | null,
+  opts: { runPassed: boolean; runDurationMs: number | null },
 ): Promise<LevelLeaderboardRow[]> {
   const res = await fetch(
     `${window.location.origin}/api/level/${encodeURIComponent(levelCode)}/leaderboard`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, points, accuracyPct }),
+      body: JSON.stringify({
+        username,
+        points,
+        accuracyPct,
+        runPassed: opts.runPassed,
+        runDurationMs: opts.runDurationMs,
+      }),
     },
   );
   if (!res.ok) throw new Error(`leaderboard ${res.status}`);
@@ -189,6 +198,23 @@ function runRowKey(row: LevelLeaderboardRow): string {
   return `${row.at}|${row.username}|${row.points}`;
 }
 
+function runOutcomePassed(row: LevelLeaderboardRow): boolean {
+  if (typeof row.runPassed === "boolean") return row.runPassed;
+  return row.points > 0;
+}
+
+function LevelLbOutcome({ row }: { row: LevelLeaderboardRow }) {
+  const passed = runOutcomePassed(row);
+  return (
+    <span
+      className={`level-lb__outcome ${passed ? "level-lb__outcome--pass" : "level-lb__outcome--fail"}`}
+    >
+      {" "}
+      · [{passed ? "passed" : "failed"}]
+    </span>
+  );
+}
+
 function TopRunsList({
   scores,
   highlightKey,
@@ -229,8 +255,11 @@ function TopRunsList({
                   <span className="level-lb__pct">
                     {" "}
                     · {formatPlayAccuracyPercent(row.accuracyPct)}
+                    <LevelLbOutcome row={row} />
                   </span>
-                ) : null}
+                ) : (
+                  <LevelLbOutcome row={row} />
+                )}
               </span>
             </div>
             {tier ? (
@@ -394,8 +423,27 @@ function LevelRunEndBoard({
                   <span className="level-lb__pct">
                     {" "}
                     · {formatPlayAccuracyPercent(lastSubmit.accuracyPct)}
+                    <LevelLbOutcome
+                      row={{
+                        username,
+                        points: lastSubmit.points,
+                        accuracyPct: lastSubmit.accuracyPct,
+                        runPassed: !runFailed,
+                        at: lastSubmit.at,
+                      }}
+                    />
                   </span>
-                ) : null}
+                ) : (
+                  <LevelLbOutcome
+                    row={{
+                      username,
+                      points: lastSubmit.points,
+                      accuracyPct: lastSubmit.accuracyPct,
+                      runPassed: !runFailed,
+                      at: lastSubmit.at,
+                    }}
+                  />
+                )}
               </span>
             </div>
             <span
@@ -455,6 +503,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
   const phase = useNotationPlay((s) => s.phase);
   const runHud = useNotationPlay((s) => s.runHud);
   const burnStrikes = useNotationPlay((s) => s.burnStrikes);
+  const playScrubUs = useNotationPlay((s) => s.playScrubUs);
   const [scores, setScores] = useState<LevelLeaderboardRow[]>([]);
   const [submitNote, setSubmitNote] = useState<string | null>(null);
   const [lastSubmit, setLastSubmit] = useState<{
@@ -508,7 +557,23 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
     });
     const judged = runHud.hits + runHud.misses > 0;
     const accuracyPct = judged ? Math.round(accuracy * 100) / 100 : null;
-    void submitLevelLeaderboardScore(levelCode, username, points, accuracyPct)
+    const runFailed =
+      phase === "failed" || (phase === "finished" && judged && points === 0);
+    const runPassed = !runFailed;
+    const runDurationMs = Math.max(0, Math.round(playScrubUs / 1000));
+    console.info("[level-leaderboard] submit", {
+      levelCode,
+      username,
+      points,
+      accuracyPct,
+      runPassed,
+      runDurationMs,
+      phase,
+    });
+    void submitLevelLeaderboardScore(levelCode, username, points, accuracyPct, {
+      runPassed,
+      runDurationMs,
+    })
       .then((next) => {
         setScores(next);
         const mine = next.filter(
@@ -524,12 +589,31 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
         const at = new Date().toISOString();
         setLastSubmit({ points, accuracyPct, at });
         setScores((prev) =>
-          [...prev, { username, points, accuracyPct, at }].sort(
+          [
+            ...prev,
+            {
+              username,
+              points,
+              accuracyPct,
+              runPassed,
+              runDurationMs,
+              at,
+            },
+          ].sort(
             (a, b) => b.points - a.points || b.at.localeCompare(a.at),
           ),
         );
       });
-  }, [phase, levelCode, username, runHud.points, runHud.hits, runHud.misses, runHud.accuracySum]);
+  }, [
+    phase,
+    levelCode,
+    username,
+    playScrubUs,
+    runHud.points,
+    runHud.hits,
+    runHud.misses,
+    runHud.accuracySum,
+  ]);
 
   const runEnded = phase === "finished" || phase === "failed";
   const judged = runHud.hits + runHud.misses > 0;
@@ -1036,6 +1120,16 @@ const LB_PANEL_CSS = `
           font-weight: 700;
           font-size: 0.96em;
           color: rgba(232, 240, 242, 0.78);
+        }
+        .level-lb__outcome {
+          font-weight: 800;
+          letter-spacing: 0.02em;
+        }
+        .level-lb__outcome--pass {
+          color: #22c55e;
+        }
+        .level-lb__outcome--fail {
+          color: #ef4444;
         }
         .level-lb__tier {
           font-size: 0.94em;

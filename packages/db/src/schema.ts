@@ -149,6 +149,10 @@ export const levelLeaderboardRuns = pgTable(
     username: text("username").notNull(),
     points: integer("points").notNull(),
     accuracyPct: real("accuracy_pct"),
+    /** Clear finish vs burn-out fail (HUD strike cap / zero-score end). */
+    runPassed: boolean("run_passed").notNull().default(true),
+    /** Composition-time ms reached when the run ended (fail may be earlier). */
+    runDurationMs: integer("run_duration_ms"),
     playedAt: timestamp("played_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("level_leaderboard_runs_level_code_idx").on(t.levelCode)],

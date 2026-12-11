@@ -19,7 +19,13 @@ async function main() {
   console.log("table_exists", reg === "level_leaderboard_runs");
 
   const code = `neon-smoke-${Date.now()}`;
-  const after = await appendLevelLeaderboardScore(code, "smoke-test", 42, 88.5);
+  const after = await appendLevelLeaderboardScore(code, {
+    username: "smoke-test",
+    points: 42,
+    accuracyPct: 88.5,
+    runPassed: true,
+    runDurationMs: 72_000,
+  });
   const mine = after.filter(
     (r) => r.username === "smoke-test" && r.points === 42,
   );
