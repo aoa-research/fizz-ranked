@@ -41,6 +41,7 @@ function challengeMeta(entryTitle: string, sp: ChallengeQuery, code: string): Me
           width: 1200,
           height: 630,
           alt: meta.ogTitle,
+          type: "image/png",
         },
       ],
     },

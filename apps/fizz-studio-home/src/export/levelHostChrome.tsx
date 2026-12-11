@@ -16,6 +16,7 @@ import {
   tierForAccuracy,
 } from "../workbench/play/playJudgmentTiers";
 import { challengeLevelUrl, runPlacement } from "./levelLeaderboard";
+import { ZERO_MISSES_LABEL } from "./playRunLabels";
 
 export type LevelLeaderboardRow = {
   username: string;
@@ -234,7 +235,7 @@ function LevelLbRunMeta({ row }: { row: LevelLeaderboardRow }) {
       {misses === 0 ? (
         <>
           <LevelLbDot />
-          <span className="level-lb__misses--perfect">no misses</span>
+          <span className="level-lb__misses--nomiss">{ZERO_MISSES_LABEL}</span>
         </>
       ) : (
         <>
@@ -768,7 +769,9 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
             {running ? (
               <span className="level-tv__status">
                 {runMisses === 0 ? (
-                  <span className="level-tv__status--nomiss">no misses</span>
+                  <span className="level-tv__status--nomiss">
+                    {ZERO_MISSES_LABEL}
+                  </span>
                 ) : (
                   `${runMisses} ${runMisses === 1 ? "miss" : "misses"}`
                 )}
@@ -1179,7 +1182,7 @@ const LB_PANEL_CSS = `
           color: #ef4444;
           font-weight: 800;
         }
-        .level-lb__misses--perfect {
+        .level-lb__misses--nomiss {
           color: #b366ff;
           font-weight: 800;
         }

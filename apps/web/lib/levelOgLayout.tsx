@@ -260,29 +260,27 @@ export function OgChallengeCard(stats: OgRunStats) {
                 </span>
               </div>
             ) : null}
-            {stats.missLine ? (
-              <div
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+              }}
+            >
+              <span style={{ display: "flex", ...LABEL, marginBottom: 8 }}>
+                MISSES
+              </span>
+              <span
                 style={{
                   display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
+                  ...textBase,
+                  fontSize: 38,
+                  color: stats.missColor,
                 }}
               >
-                <span style={{ display: "flex", ...LABEL, marginBottom: 8 }}>
-                  MISSES
-                </span>
-                <span
-                  style={{
-                    display: "flex",
-                    ...textBase,
-                    fontSize: 38,
-                    color: stats.missColor,
-                  }}
-                >
-                  {stats.missLine}
-                </span>
-              </div>
-            ) : null}
+                {stats.missLine}
+              </span>
+            </div>
           </div>
         </div>
       </div>

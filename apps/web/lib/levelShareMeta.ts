@@ -9,6 +9,8 @@ export type ChallengeQuery = {
   ch_pct?: string;
   ch_tier?: string;
   ch_miss?: string;
+  /** Cache-bust for crawlers (Discord caches og:image by exact URL). */
+  v?: string;
 };
 
 /** Same hex as `playJudgmentTiers` / level host `.level-lb__tier`. */
@@ -58,6 +60,8 @@ function challengeQueryString(sp: ChallengeQuery): string {
   if (sp.ch_pct) q.set("ch_pct", sp.ch_pct);
   if (sp.ch_tier) q.set("ch_tier", sp.ch_tier);
   if (sp.ch_miss != null && sp.ch_miss !== "") q.set("ch_miss", sp.ch_miss);
+  const bust = sp.v?.trim();
+  if (bust) q.set("v", bust);
   return q.toString();
 }
 

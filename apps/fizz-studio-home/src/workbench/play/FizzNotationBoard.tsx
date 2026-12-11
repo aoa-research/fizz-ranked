@@ -1800,7 +1800,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
           letter-spacing: 0.03em;
           line-height: 1.1;
         }
-        .fnb-run-miss--perfect {
+        .fnb-run-miss--nomiss {
           color: ${SCORE_TIER_PURPLE};
         }
         .fnb-run-miss--bad {

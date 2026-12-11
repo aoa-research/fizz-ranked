@@ -4,7 +4,7 @@ import {
   OgChallengeCard,
   OgDefaultLevelCard,
 } from "@/lib/levelOgLayout";
-import { LB_COLORS } from "@/lib/levelOgPalette";
+import { ogChallengeMissDisplay } from "@/lib/levelOgCopy";
 import { ogImageResponseOptions } from "@/lib/ogFonts";
 import {
   buildChallengeShareMeta,
@@ -23,20 +23,7 @@ function queryFromUrl(url: string): ChallengeQuery {
     ch_pct: sp.get("ch_pct") ?? undefined,
     ch_tier: sp.get("ch_tier") ?? undefined,
     ch_miss: sp.get("ch_miss") ?? undefined,
-  };
-}
-
-function missLineFromQuery(sp: ChallengeQuery): {
-  text: string;
-  color: string;
-} | null {
-  if (sp.ch_miss == null || sp.ch_miss.trim() === "") return null;
-  const n = Math.max(0, Math.floor(Number(sp.ch_miss.trim())));
-  if (!Number.isFinite(n)) return null;
-  if (n === 0) return { text: "none", color: LB_COLORS.noMisses };
-  return {
-    text: `${n} ${n === 1 ? "miss" : "misses"}`,
-    color: LB_COLORS.badMisses,
+    v: sp.get("v") ?? undefined,
   };
 }
 
@@ -55,7 +42,7 @@ export async function GET(
   }
 
   const meta = buildChallengeShareMeta(title, code, sp);
-  const miss = missLineFromQuery(sp);
+  const miss = ogChallengeMissDisplay(sp);
 
   return new ImageResponse(
     OgChallengeCard({
@@ -66,8 +53,8 @@ export async function GET(
       pct: meta.pct,
       tier: meta.tier,
       tierColor: meta.accent,
-      missLine: miss?.text ?? null,
-      missColor: miss?.color ?? LB_COLORS.noMisses,
+      missLine: miss.text,
+      missColor: miss.color,
     }),
     imgOpts,
   );

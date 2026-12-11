@@ -49,8 +49,9 @@ export function challengeLevelUrl(
     u.searchParams.set("ch_pct", String(accuracyPct));
   }
   u.searchParams.set("ch_tier", tierLabel);
-  if (missCount != null && Number.isFinite(missCount)) {
-    u.searchParams.set("ch_miss", String(Math.max(0, Math.floor(missCount))));
-  }
+  u.searchParams.set(
+    "ch_miss",
+    String(Math.max(0, Math.floor(Number(missCount ?? 0)))),
+  );
   return u.toString();
 }

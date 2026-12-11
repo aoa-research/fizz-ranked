@@ -1,4 +1,5 @@
 /** Score/combo HUD — own runHud subscription so the board SVG does not re-render per miss. */
+import { ZERO_MISSES_LABEL } from "../../export/playRunLabels";
 import { memo, useEffect, useRef } from "react";
 import { publicUrl } from "../../lib/publicUrl";
 import { runAccuracyPercent } from "./boardPlayTiming";
@@ -114,8 +115,8 @@ export const FizzNotationPlayHud = memo(function FizzNotationPlayHud({
                       ·
                     </span>
                     {runMisses === 0 ? (
-                      <span className="fnb-run-miss fnb-run-miss--perfect">
-                        no misses
+                      <span className="fnb-run-miss fnb-run-miss--nomiss">
+                        {ZERO_MISSES_LABEL}
                       </span>
                     ) : (
                       <span className="fnb-run-miss fnb-run-miss--bad">
