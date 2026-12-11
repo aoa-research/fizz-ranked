@@ -1,0 +1,98 @@
+import { BRAND } from "@/lib/brand";
+
+export type ChallengeQuery = {
+  user?: string;
+  useri?: string;
+  from?: string;
+  ch_pts?: string;
+  ch_pct?: string;
+  ch_tier?: string;
+};
+
+const TIER_COLOR: Record<string, string> = {
+  bad: "#ff6b4a",
+  ok: "#ffb84d",
+  decent: "#ffd166",
+  good: "#7ee787",
+  great: "#49eefc",
+  excellent: "#b366ff",
+  perfect: "#ff79c6",
+};
+
+export function tierAccent(tier: string): string {
+  const key = tier.trim().toLowerCase();
+  return TIER_COLOR[key] ?? "#49eefc";
+}
+
+function formatPts(raw: string | undefined): string | null {
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return raw?.trim() || null;
+  return Math.max(0, Math.round(n)).toLocaleString("en-US");
+}
+
+function formatPct(raw: string | undefined): string | null {
+  if (!raw?.trim()) return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return `${raw.trim()}%`;
+  return `${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}%`;
+}
+
+function challengeQueryString(sp: ChallengeQuery): string {
+  const q = new URLSearchParams();
+  if (sp.useri) q.set("useri", sp.useri);
+  if (sp.from) q.set("from", sp.from);
+  if (sp.ch_pts) q.set("ch_pts", sp.ch_pts);
+  if (sp.ch_pct) q.set("ch_pct", sp.ch_pct);
+  if (sp.ch_tier) q.set("ch_tier", sp.ch_tier);
+  return q.toString();
+}
+
+export function isChallengeLink(sp: ChallengeQuery): boolean {
+  return Boolean(sp.from?.trim() && sp.ch_pts?.trim());
+}
+
+export function buildChallengeShareMeta(
+  entryTitle: string,
+  code: string,
+  sp: ChallengeQuery,
+) {
+  const from = sp.from?.trim() || "Someone";
+  const tier = sp.ch_tier?.trim() || "great";
+  const pts = formatPts(sp.ch_pts);
+  const pct = formatPct(sp.ch_pct);
+  const invitee = sp.useri?.trim();
+
+  const scoreLine =
+    pts && pct ? `${pts} pts · ${pct}` : pts ? `${pts} pts` : pct ? pct : "high score";
+
+  const ogTitle = invitee
+    ? `${invitee}: beat ${from} on ${entryTitle}`
+    : `Beat ${from} on ${entryTitle}`;
+
+  const description = invitee
+    ? `${from}'s ${tier} run (${scoreLine}) — ${invitee}, you're up on FizzRanked.`
+    : `${from}'s ${tier} run (${scoreLine}) — play on FizzRanked.`;
+
+  const qs = challengeQueryString(sp);
+  const pagePath = qs ? `/level/${code}?${qs}` : `/level/${code}`;
+  const ogImagePath = qs
+    ? `/level/${code}/opengraph-image?${qs}`
+    : `/level/${code}/opengraph-image`;
+
+  const pageUrl = new URL(pagePath, BRAND.site).toString();
+  const imageUrl = new URL(ogImagePath, BRAND.site).toString();
+
+  return {
+    from,
+    tier,
+    pts,
+    pct,
+    invitee,
+    scoreLine,
+    ogTitle,
+    description,
+    pageUrl,
+    imageUrl,
+    accent: tierAccent(tier),
+  };
+}

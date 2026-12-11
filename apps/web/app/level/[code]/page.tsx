@@ -4,56 +4,45 @@ import { LevelRuntime } from "@/components/level/LevelRuntime";
 import { loadFizzProjServer } from "@/lib/fizzproj/loadFizzProjServer";
 import { resolveWebLevel } from "@/lib/levels/registry";
 import { BRAND } from "@/lib/brand";
+import {
+  buildChallengeShareMeta,
+  isChallengeLink,
+  type ChallengeQuery,
+} from "@/lib/levelShareMeta";
+
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: Promise<{ code: string }>;
-  searchParams: Promise<{
-    user?: string;
-    useri?: string;
-    from?: string;
-    ch_pts?: string;
-    ch_pct?: string;
-    ch_tier?: string;
-  }>;
+  searchParams: Promise<ChallengeQuery>;
 };
 
-function challengeMeta(
-  entryTitle: string,
-  sp: Awaited<Props["searchParams"]>,
-  code: string,
-): Metadata {
-  const from = sp.from?.trim() || "Someone";
-  const tier = sp.ch_tier?.trim() || "great";
-  const pct = sp.ch_pct?.trim();
-  const pts = sp.ch_pts?.trim();
-  const invitee = sp.useri?.trim();
-  const pctPart = pct ? `${pct}%` : pts ? `${pts} pts` : "a high score";
-  const description = invitee
-    ? `${from} challenged ${invitee}: see if you can beat their ${tier} score on FizzRanked (${pctPart})!`
-    : `See if you can beat ${from}'s ${tier} score on FizzRanked (${pctPart})!`;
-  const q = new URLSearchParams();
-  if (sp.useri) q.set("useri", sp.useri);
-  if (sp.from) q.set("from", sp.from);
-  if (sp.ch_pts) q.set("ch_pts", sp.ch_pts);
-  if (sp.ch_pct) q.set("ch_pct", sp.ch_pct);
-  if (sp.ch_tier) q.set("ch_tier", sp.ch_tier);
-  const qs = q.toString();
-  const ogPath = qs ? `/level/${code}/opengraph-image?${qs}` : `/level/${code}/opengraph-image`;
+function challengeMeta(entryTitle: string, sp: ChallengeQuery, code: string): Metadata {
+  const meta = buildChallengeShareMeta(entryTitle, code, sp);
   return {
-    title: `${entryTitle} · Challenge`,
-    description,
+    title: `Challenge · ${entryTitle}`,
+    description: meta.description,
     alternates: { canonical: `/level/${code}` },
     openGraph: {
-      title: `${from} · ${tier} · ${entryTitle}`,
-      description,
-      url: `${BRAND.site}/level/${code}${qs ? `?${qs}` : ""}`,
-      images: [{ url: ogPath, width: 1200, height: 630, alt: description }],
+      type: "website",
+      siteName: "FizzRanked",
+      title: meta.ogTitle,
+      description: meta.description,
+      url: meta.pageUrl,
+      images: [
+        {
+          url: meta.imageUrl,
+          width: 1200,
+          height: 630,
+          alt: meta.ogTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${from} · ${tier} · ${entryTitle}`,
-      description,
-      images: [ogPath],
+      title: meta.ogTitle,
+      description: meta.description,
+      images: [meta.imageUrl],
     },
   };
 }
@@ -66,16 +55,28 @@ export async function generateMetadata({
   const sp = await searchParams;
   const entry = resolveWebLevel(code);
   if (!entry) return { title: "Level not found" };
-  if (sp.from && sp.ch_pts) {
+  if (isChallengeLink(sp)) {
     return challengeMeta(entry.title, sp, code);
   }
+  const pageUrl = new URL(`/level/${code}`, BRAND.site).toString();
+  const imageUrl = new URL(`/level/${code}/opengraph-image`, BRAND.site).toString();
   return {
     title: entry.title,
-    description: `Play ${entry.title} on FizzRanked`,
+    description: `Play ${entry.title} on FizzRanked — ranked rhythm from creator charts.`,
     alternates: { canonical: `/level/${code}` },
     openGraph: {
+      type: "website",
+      siteName: "FizzRanked",
       title: entry.title,
-      url: `${BRAND.site}/level/${code}`,
+      description: `Play ${entry.title} on FizzRanked`,
+      url: pageUrl,
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: entry.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: entry.title,
+      description: `Play ${entry.title} on FizzRanked`,
+      images: [imageUrl],
     },
   };
 }
@@ -93,15 +94,14 @@ export default async function LevelPage({ params, searchParams }: Props) {
     notFound();
   }
 
-  const challenge =
-    sp.from && sp.ch_pts
-      ? {
-          from: sp.from.trim(),
-          tier: sp.ch_tier?.trim() || "great",
-          pts: sp.ch_pts.trim(),
-          pct: sp.ch_pct?.trim(),
-        }
-      : undefined;
+  const challenge = isChallengeLink(sp)
+    ? {
+        from: sp.from!.trim(),
+        tier: sp.ch_tier?.trim() || "great",
+        pts: sp.ch_pts!.trim(),
+        pct: sp.ch_pct?.trim(),
+      }
+    : undefined;
 
   return (
     <LevelRuntime
