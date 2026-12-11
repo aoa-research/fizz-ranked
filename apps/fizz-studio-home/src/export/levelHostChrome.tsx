@@ -224,21 +224,26 @@ function LevelLbRunMeta({ row }: { row: LevelLeaderboardRow }) {
           {formatPlayAccuracyPercent(row.accuracyPct)}
         </>
       ) : null}
-      <LevelLbDot />
-      <span
-        className={
-          passed ? "level-lb__outcome--pass" : "level-lb__outcome--fail"
-        }
-      >
-        {passed ? "passed" : "failed"}
-      </span>
-      <LevelLbDot />
       {misses === 0 ? (
-        <span className="level-lb__misses--perfect">perfect</span>
+        <>
+          <LevelLbDot />
+          <span className="level-lb__misses--perfect">perfect</span>
+        </>
       ) : (
-        <span className="level-lb__misses--bad">
-          {misses} {misses === 1 ? "miss" : "misses"}
-        </span>
+        <>
+          <LevelLbDot />
+          <span
+            className={
+              passed ? "level-lb__outcome--pass" : "level-lb__outcome--fail"
+            }
+          >
+            {passed ? "passed" : "failed"}
+          </span>
+          <LevelLbDot />
+          <span className="level-lb__misses--bad">
+            {misses} {misses === 1 ? "miss" : "misses"}
+          </span>
+        </>
       )}
     </span>
   );
