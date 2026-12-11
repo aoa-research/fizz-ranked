@@ -68,8 +68,8 @@ const shellStyle = {
 };
 
 /** <50% width — larger mark, more room for stats. */
-const LOGO_COL_WIDTH = "40%";
-const LOGO_IMG_PX = 430;
+const LOGO_COL_WIDTH = "42%";
+const LOGO_IMG_PX = 480;
 
 function OgLogoColumn({ invitee }: { invitee?: string | null }) {
   const challengeTo =
@@ -85,7 +85,7 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: "24px 14px 24px 36px",
+        padding: "18px 10px 18px 32px",
         borderRight: "1px solid rgba(61,240,255,0.12)",
       }}
     >
