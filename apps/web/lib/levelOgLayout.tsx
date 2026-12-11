@@ -99,7 +99,11 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
       {challengeTo ? (
         <div
           style={{
-            textAlign: "center",
+            display: "flex",
+            flexDirection: "row",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            alignItems: "baseline",
             marginTop: 16,
             maxWidth: "100%",
             lineHeight: 1.25,
@@ -107,9 +111,15 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
             fontSize: 24,
           }}
         >
-          <span style={{ color: LB_COLORS.rank }}>{challengeTo}</span>
-          <span style={{ color: LB_COLORS.invitee }}>
-            {" are you up for the challenge?"}
+          <span style={{ display: "flex", color: LB_COLORS.rank }}>{challengeTo}</span>
+          <span
+            style={{
+              display: "flex",
+              color: LB_COLORS.invitee,
+              marginLeft: 8,
+            }}
+          >
+            are you up for the challenge?
           </span>
         </div>
       ) : null}
@@ -161,13 +171,18 @@ function OgChallengeTitle({
   const rankColor =
     leaderboardRank === 1 ? LB_COLORS.rankFirst : LB_COLORS.rankOther;
 
-  /** Satori rejects `textDecoration` / `textUnderlineOffset` — use border instead. */
+  /** Satori rejects `textDecoration`; multi-child rows need `display: flex`. */
   const tierHeroStyle = {
-    display: "inline-block" as const,
+    display: "flex" as const,
     color: tierColor,
     textTransform: "lowercase" as const,
     borderBottom: `4px solid ${tierColor}`,
     paddingBottom: 2,
+  };
+  const heroGap = { marginLeft: 12 };
+  const heroPlain = {
+    display: "flex" as const,
+    color: LB_COLORS.title,
   };
 
   return (
@@ -192,25 +207,28 @@ function OgChallengeTitle({
       </div>
       <div
         style={{
-          textAlign: "center",
+          display: "flex",
+          flexDirection: "row",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          alignItems: "baseline",
           marginTop: 6,
           lineHeight: 1.1,
           ...textBase,
           fontSize: 52,
         }}
       >
+        <span style={tierHeroStyle}>{tier}</span>
         {leaderboardRank != null ? (
           <>
-            <span style={tierHeroStyle}>{tier}</span>
-            <span style={{ color: LB_COLORS.title }}> top </span>
-            <span style={{ color: rankColor }}>{`#${leaderboardRank}`}</span>
-            <span style={{ color: LB_COLORS.title }}> run</span>
+            <span style={{ ...heroPlain, ...heroGap }}>top</span>
+            <span style={{ display: "flex", color: rankColor, ...heroGap }}>
+              {`#${leaderboardRank}`}
+            </span>
+            <span style={{ ...heroPlain, ...heroGap }}>run</span>
           </>
         ) : (
-          <>
-            <span style={tierHeroStyle}>{tier}</span>
-            <span style={{ color: LB_COLORS.title }}> run</span>
-          </>
+          <span style={{ ...heroPlain, ...heroGap }}>run</span>
         )}
       </div>
     </div>
