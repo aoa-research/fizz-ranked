@@ -69,9 +69,10 @@ const shellStyle = {
 
 /** Match stats column vertical inset (see `OgChallengeCard` right pane). */
 const OG_SIDE_PADDING_Y = 36;
-const LOGO_COL_WIDTH = "45%";
-/** Intrinsic size — flex area clamps via maxWidth/maxHeight 100%. */
-const LOGO_IMG_PX = 620;
+const LOGO_COL_WIDTH = "47%";
+/** Intrinsic size — clamped by column width + stack height above footer. */
+const LOGO_IMG_PX = 700;
+const LOGO_MAX_HEIGHT = 520;
 
 function OgLogoColumn({ invitee }: { invitee?: string | null }) {
   const challengeTo =
@@ -86,28 +87,22 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        padding: `${OG_SIDE_PADDING_Y}px 8px ${OG_SIDE_PADDING_Y}px 28px`,
+        justifyContent: "flex-end",
+        padding: `${OG_SIDE_PADDING_Y}px 6px ${OG_SIDE_PADDING_Y}px 28px`,
         borderRight: "1px solid rgba(61,240,255,0.12)",
       }}
     >
-      <div
+      <img
+        src={LOGO_URL}
+        alt=""
+        width={LOGO_IMG_PX}
+        height={LOGO_IMG_PX}
         style={{
-          display: "flex",
-          flex: 1,
-          alignItems: "center",
-          justifyContent: "center",
-          width: "100%",
-          minHeight: 0,
+          objectFit: "contain",
+          maxWidth: "100%",
+          maxHeight: LOGO_MAX_HEIGHT,
         }}
-      >
-        <img
-          src={LOGO_URL}
-          alt=""
-          width={LOGO_IMG_PX}
-          height={LOGO_IMG_PX}
-          style={{ objectFit: "contain", maxWidth: "100%", maxHeight: "100%" }}
-        />
-      </div>
+      />
       <div
         style={{
           display: "flex",
@@ -115,6 +110,7 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
           alignItems: "center",
           flexShrink: 0,
           width: "100%",
+          marginTop: 8,
         }}
       >
         {challengeTo ? (
@@ -124,9 +120,9 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
               justifyContent: "center",
               textAlign: "center",
               maxWidth: "100%",
-              lineHeight: 1.2,
+              lineHeight: 1.1,
               ...textBase,
-              fontSize: 22,
+              fontSize: 20,
               color: LB_COLORS.invitee,
             }}
           >
@@ -137,8 +133,8 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
           style={{
             display: "flex",
             ...textBase,
-            marginTop: challengeTo ? 10 : 0,
-            fontSize: 26,
+            marginTop: challengeTo ? 4 : 0,
+            fontSize: 24,
             letterSpacing: "0.06em",
             color: LB_COLORS.rank,
           }}
