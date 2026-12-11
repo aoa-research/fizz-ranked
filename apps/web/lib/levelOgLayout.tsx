@@ -67,9 +67,11 @@ const shellStyle = {
     "radial-gradient(ellipse at 12% 92%, rgba(61,240,255,0.22), transparent 52%), radial-gradient(ellipse at 88% 8%, rgba(179,102,255,0.16), transparent 48%)",
 };
 
-/** <50% width — larger mark, more room for stats. */
-const LOGO_COL_WIDTH = "44%";
-const LOGO_IMG_PX = 510;
+/** Match stats column vertical inset (see `OgChallengeCard` right pane). */
+const OG_SIDE_PADDING_Y = 36;
+const LOGO_COL_WIDTH = "45%";
+/** Intrinsic size — flex area clamps via maxWidth/maxHeight 100%. */
+const LOGO_IMG_PX = 620;
 
 function OgLogoColumn({ invitee }: { invitee?: string | null }) {
   const challengeTo =
@@ -84,46 +86,65 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "center",
-        padding: "12px 8px 12px 28px",
+        padding: `${OG_SIDE_PADDING_Y}px 8px ${OG_SIDE_PADDING_Y}px 28px`,
         borderRight: "1px solid rgba(61,240,255,0.12)",
       }}
     >
-      <img
-        src={LOGO_URL}
-        alt=""
-        width={LOGO_IMG_PX}
-        height={LOGO_IMG_PX}
-        style={{ objectFit: "contain", maxWidth: "100%" }}
-      />
-      {challengeTo ? (
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            textAlign: "center",
-            marginTop: 16,
-            maxWidth: "100%",
-            lineHeight: 1.25,
-            ...textBase,
-            fontSize: 24,
-            color: LB_COLORS.invitee,
-          }}
-        >
-          Are you up for the challenge?
-        </div>
-      ) : null}
       <div
         style={{
           display: "flex",
-          ...textBase,
-          marginTop: challengeTo ? 12 : 14,
-          fontSize: 26,
-          letterSpacing: "0.06em",
-          color: LB_COLORS.rank,
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          width: "100%",
+          minHeight: 0,
         }}
       >
-        fizzranked.com
+        <img
+          src={LOGO_URL}
+          alt=""
+          width={LOGO_IMG_PX}
+          height={LOGO_IMG_PX}
+          style={{ objectFit: "contain", maxWidth: "100%", maxHeight: "100%" }}
+        />
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          flexShrink: 0,
+          width: "100%",
+        }}
+      >
+        {challengeTo ? (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              textAlign: "center",
+              maxWidth: "100%",
+              lineHeight: 1.2,
+              ...textBase,
+              fontSize: 22,
+              color: LB_COLORS.invitee,
+            }}
+          >
+            Are you up for the challenge?
+          </div>
+        ) : null}
+        <div
+          style={{
+            display: "flex",
+            ...textBase,
+            marginTop: challengeTo ? 10 : 0,
+            fontSize: 26,
+            letterSpacing: "0.06em",
+            color: LB_COLORS.rank,
+          }}
+        >
+          fizzranked.com
+        </div>
       </div>
     </div>
   );
@@ -252,7 +273,7 @@ export function OgChallengeCard(stats: OgRunStats) {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: "36px 44px 36px 28px",
+          padding: `${OG_SIDE_PADDING_Y}px 44px ${OG_SIDE_PADDING_Y}px 28px`,
         }}
       >
         <div
@@ -399,7 +420,7 @@ export function OgDefaultLevelCard(levelTitle: string) {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: "36px 44px 36px 28px",
+          padding: `${OG_SIDE_PADDING_Y}px 44px ${OG_SIDE_PADDING_Y}px 28px`,
         }}
       >
         <div
