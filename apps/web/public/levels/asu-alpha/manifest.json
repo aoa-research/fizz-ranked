@@ -1,0 +1,10 @@
+{
+  "schema": "fizz-web-level-bundle-0",
+  "code": "asu-alpha",
+  "title": "ASU Alpha",
+  "project": "project.fizzproj",
+  "sha256": {
+    "project": "d344a4d141c5504dab375ec5730f3f54d2593d82d6da2e468eae6d866defc32a",
+    "video": "54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2"
+  }
+}

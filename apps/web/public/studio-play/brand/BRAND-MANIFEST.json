@@ -1,0 +1,30 @@
+{
+  "schema": "fizz-brand-manifest-1",
+  "canonicalRoot": "assets/brand",
+  "generatedNote": "PRD 1.3.2b — cyan sampled from fr-solid.png logo raster (dominant saturated cyan pixels).",
+  "brandCyan": {
+    "hex": "#49EEFC",
+    "rgb": [73, 238, 252],
+    "sampling": "Mode of opaque non-white pixels where g>150, b>180, r<120 on fr-solid.png"
+  },
+  "assets": [
+    {
+      "file": "fr-solid.png",
+      "sha256": "606A51A30363094418AEB06B32D86017CC514514C9574A16CC1E4C9E2903AC54",
+      "pixels": { "width": 500, "height": 500 },
+      "intendedUse": "Dark canvas identity: white FR wordmark with cyan offset; top bar 20–24px; empty states; Dev Studio embed via include_bytes!"
+    },
+    {
+      "file": "fr-bubble.png",
+      "sha256": "28967FD1756D2F4164F31F1C16282BE4A8F4FA9BBC983A183FC6A19FBA4EAF8A",
+      "pixels": { "width": 500, "height": 500 },
+      "intendedUse": "Window and taskbar icon (ViewportBuilder::with_icon, wave 2); splash and About. Never ≤24px inside dark chrome."
+    }
+  ],
+  "verifiedCopies": [
+    {
+      "path": "apps/web/public/brand",
+      "policy": "Byte-identical to canonical; enforced by scripts/check-brand-assets.mjs"
+    }
+  ]
+}

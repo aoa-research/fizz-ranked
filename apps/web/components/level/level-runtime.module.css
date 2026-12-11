@@ -1,0 +1,167 @@
+.shell {
+  min-height: 100vh;
+  background: #07090d;
+  color: #e8f0f2;
+  padding: 1rem 1.25rem 2rem;
+  font-family: system-ui, sans-serif;
+}
+
+.shell[data-embed="1"] {
+  min-height: 100dvh;
+  padding: 0.5rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.head h1 {
+  font-size: 1.35rem;
+  margin: 0 0 0.35rem;
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.meta code {
+  font-size: 0.8rem;
+  color: #49eefc;
+}
+
+.homeLink {
+  color: #49eefc;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .stage {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+}
+
+.videoPane {
+  background: #0c1016;
+  border: 1px solid rgba(73, 238, 252, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
+
+.videoMissing {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  opacity: 0.6;
+}
+
+.tapePane {
+  background: #0c1016;
+  border: 1px solid rgba(73, 238, 252, 0.2);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem 0.75rem;
+}
+
+.tapeHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  opacity: 0.8;
+  margin-bottom: 0.35rem;
+}
+
+.tapeViewport {
+  position: relative;
+  height: 88px;
+  background: linear-gradient(180deg, #0a0e14, #06080c);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.hitLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(73, 238, 252, 0.7);
+  z-index: 2;
+}
+
+.note {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 3px;
+  background: #49eefc;
+  border: 2px solid #0b1a20;
+  z-index: 1;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.playBtn {
+  background: #49eefc;
+  color: #041014;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seek {
+  flex: 1;
+  min-width: 160px;
+}
+
+.midiLink {
+  font-size: 0.8rem;
+  color: #49eefc;
+}
+
+.hud {
+  margin-top: 0.75rem;
+  font-size: 0.72rem;
+  opacity: 0.65;
+  max-width: 52rem;
+}
+
+.muted {
+  opacity: 0.7;
+}
+
+.error {
+  color: #ffb380;
+}

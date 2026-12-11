@@ -1,0 +1,31 @@
+{
+  "name": "@fizzranked/studio-home",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "build:play-shell": "tsc --noEmit && vite build --base /studio-play/",
+    "preview": "vite preview --host 127.0.0.1 --port 5173",
+    "test": "vitest run",
+    "check": "node ./scripts/check-studio-home.mjs",
+    "check:build": "node ./scripts/check-studio-home.mjs --build"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.90.12",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.6",
+    "vexflow": "^5.11.0",
+    "wavesurfer.js": "^8.1.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1",
+    "vitest": "^3.2.4"
+  }
+}

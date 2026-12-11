@@ -27,3 +27,11 @@ dist/
 spend-policy-token.txt
 .bootstrap-admin.txt
 .env*
+
+# Rust local runtimes (fizz-daw / fizz-play)
+/target/
+**/*.rs.bk
+
+# Level leaderboard API dev writes (keep .gitkeep)
+apps/web/data/level-leaderboards/*.json
+

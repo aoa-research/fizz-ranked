@@ -1,0 +1,41 @@
+.host {
+  height: 100dvh;
+  min-height: 100dvh;
+  background: #07090d;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+}
+
+.host[data-embed="1"] {
+  min-height: 100dvh;
+}
+
+.frame {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  display: block;
+  background: #07090d;
+}
+
+.challenge {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: rgba(232, 240, 242, 0.88);
+  background: linear-gradient(
+    90deg,
+    rgba(73, 238, 252, 0.14),
+    rgba(6, 8, 12, 0.95)
+  );
+  border-bottom: 1px solid rgba(73, 238, 252, 0.25);
+}
+
+.challenge strong {
+  color: #49eefc;
+}

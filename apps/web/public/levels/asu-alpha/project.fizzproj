@@ -1,0 +1,2435 @@
+{
+  "schema": "fizz-devstudio-project-2",
+  "media": {
+    "video": {
+      "path": "media/video.mov",
+      "sha256": "54961554c0b61957b7b2e38b678e1c04f658ae8dd5c01ceb9e7f403f12bba5b2",
+      "size_bytes": 16758696
+    }
+  },
+  "project": {
+    "notes": [],
+    "groups": [],
+    "markers": [],
+    "meters": [
+      {
+        "atBar": 0,
+        "num": 4,
+        "den": 4
+      }
+    ],
+    "tempo": {
+      "firstBeatMs": 0,
+      "segments": [
+        {
+          "at": {
+            "num": 0,
+            "den": 1
+          },
+          "usPerQuarter": 600000
+        }
+      ]
+    },
+    "voices": [
+      {
+        "id": 0,
+        "name": "Track 1"
+      }
+    ],
+    "subdivisionDefault": {
+      "kind": "straight",
+      "n": 16
+    },
+    "tapeVoice": 0,
+    "idCounter": 1
+  },
+  "takes": [],
+  "view": {
+    "layoutPreset": "play",
+    "chips": {
+      "video": "linked",
+      "tempoSync": "exported"
+    },
+    "studioHome": {
+      "makerDraft": {
+        "tracks": [
+          {
+            "id": "track-1",
+            "label": "Track 1",
+            "measures": [
+              {
+                "measure_id": "m01",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0,
+                "spanEnd": 0.022727272727272728,
+                "subdivisionSlots": 32,
+                "noteSlots": [
+                  1,
+                  6,
+                  8,
+                  10,
+                  12,
+                  17,
+                  20,
+                  24,
+                  27,
+                  29
+                ]
+              },
+              {
+                "measure_id": "m02",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.022727272727272728,
+                "spanEnd": 0.045454545454545456,
+                "subdivisionSlots": 32,
+                "noteSlots": [
+                  1,
+                  4,
+                  6,
+                  8,
+                  10,
+                  14,
+                  17,
+                  20,
+                  23,
+                  26,
+                  28,
+                  30
+                ]
+              },
+              {
+                "measure_id": "m03",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.045454545454545456,
+                "spanEnd": 0.06818181818181818,
+                "subdivisionSlots": 32,
+                "noteSlots": [
+                  6,
+                  9,
+                  11,
+                  13,
+                  15,
+                  17,
+                  21,
+                  23,
+                  25,
+                  27,
+                  29
+                ]
+              },
+              {
+                "measure_id": "m04",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.06818181818181818,
+                "spanEnd": 0.09090909090909091,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  8,
+                  12,
+                  13,
+                  14
+                ]
+              },
+              {
+                "measure_id": "m05",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.09090909090909091,
+                "spanEnd": 0.11363636363636363,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  12,
+                  13,
+                  14
+                ]
+              },
+              {
+                "measure_id": "m06",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.11363636363636363,
+                "spanEnd": 0.13636363636363635,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  1,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  11,
+                  14
+                ]
+              },
+              {
+                "measure_id": "m07",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.13636363636363635,
+                "spanEnd": 0.1590909090909091,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "measure_id": "m08",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.1590909090909091,
+                "spanEnd": 0.18181818181818182,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  0,
+                  2,
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "measure_id": "m09",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.18181818181818182,
+                "spanEnd": 0.20454545454545456,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  1
+                ]
+              },
+              {
+                "measure_id": "m10",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.20454545454545456,
+                "spanEnd": 0.22727272727272727,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  9,
+                  10,
+                  11,
+                  12
+                ]
+              },
+              {
+                "measure_id": "m11",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.22727272727272727,
+                "spanEnd": 0.25,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  2,
+                  5,
+                  8
+                ]
+              },
+              {
+                "measure_id": "m12",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.25,
+                "spanEnd": 0.2727272727272727,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m13",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.2727272727272727,
+                "spanEnd": 0.29545454545454547,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  8
+                ]
+              },
+              {
+                "measure_id": "m14",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.29545454545454547,
+                "spanEnd": 0.3181818181818182,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  11
+                ]
+              },
+              {
+                "measure_id": "m15",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.3181818181818182,
+                "spanEnd": 0.3409090909090909,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  2,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13
+                ]
+              },
+              {
+                "measure_id": "m16",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.3409090909090909,
+                "spanEnd": 0.36363636363636365,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  1,
+                  4,
+                  10,
+                  13
+                ]
+              },
+              {
+                "measure_id": "m17",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.36363636363636365,
+                "spanEnd": 0.38636363636363635,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  1,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "measure_id": "m18",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.38636363636363635,
+                "spanEnd": 0.4090909090909091,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  1,
+                  10,
+                  12,
+                  14,
+                  15
+                ]
+              },
+              {
+                "measure_id": "m19",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.4090909090909091,
+                "spanEnd": 0.4318181818181818,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  1,
+                  10,
+                  12,
+                  14,
+                  15
+                ]
+              },
+              {
+                "measure_id": "m20",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.4318181818181818,
+                "spanEnd": 0.45454545454545453,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "measure_id": "m21",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.45454545454545453,
+                "spanEnd": 0.4772727272727273,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m22",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.4772727272727273,
+                "spanEnd": 0.5,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m23",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5,
+                "spanEnd": 0.5227272727272727,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m24",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5227272727272727,
+                "spanEnd": 0.5454545454545454,
+                "subdivisionSlots": 16,
+                "noteSlots": [
+                  1
+                ]
+              },
+              {
+                "measure_id": "m25",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5454545454545454,
+                "spanEnd": 0.5681818181818182,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m26",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5681818181818182,
+                "spanEnd": 0.5909090909090909,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m27",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5909090909090909,
+                "spanEnd": 0.6136363636363636,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m28",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.6136363636363636,
+                "spanEnd": 0.6363636363636364,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m29",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.6363636363636364,
+                "spanEnd": 0.6590909090909091,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m30",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.6590909090909091,
+                "spanEnd": 0.6818181818181818,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m31",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.6818181818181818,
+                "spanEnd": 0.7045454545454546,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m32",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.7045454545454546,
+                "spanEnd": 0.7272727272727273,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m33",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.7272727272727273,
+                "spanEnd": 0.75,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m34",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.75,
+                "spanEnd": 0.7727272727272727,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m35",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.7727272727272727,
+                "spanEnd": 0.7954545454545454,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m36",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.7954545454545454,
+                "spanEnd": 0.8181818181818182,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m37",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.8181818181818182,
+                "spanEnd": 0.8409090909090909,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m38",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.8409090909090909,
+                "spanEnd": 0.8636363636363636,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m39",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.8636363636363636,
+                "spanEnd": 0.8863636363636364,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m40",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.8863636363636364,
+                "spanEnd": 0.9090909090909091,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m41",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.9090909090909091,
+                "spanEnd": 0.9318181818181818,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m42",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.9318181818181818,
+                "spanEnd": 0.9545454545454546,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m43",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.9545454545454546,
+                "spanEnd": 0.9772727272727273,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "m44",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.9772727272727273,
+                "spanEnd": 1,
+                "subdivisionSlots": 16,
+                "noteSlots": []
+              }
+            ],
+            "selectedMeasureId": "m01",
+            "subdivisionSlots": 16
+          },
+          {
+            "id": "track-2",
+            "label": "Track 2",
+            "measures": [
+              {
+                "measure_id": "n01",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0,
+                "spanEnd": 0.022727272727272728,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n02",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.022727272727272728,
+                "spanEnd": 0.045454545454545456,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n03",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.045454545454545456,
+                "spanEnd": 0.06818181818181818,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n04",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.06818181818181818,
+                "spanEnd": 0.09090909090909091,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n05",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.09090909090909091,
+                "spanEnd": 0.11363636363636363,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n06",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.11363636363636363,
+                "spanEnd": 0.13636363636363635,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n07",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.13636363636363635,
+                "spanEnd": 0.1590909090909091,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n08",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.1590909090909091,
+                "spanEnd": 0.18181818181818182,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n09",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.18181818181818182,
+                "spanEnd": 0.20454545454545456,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n10",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.20454545454545456,
+                "spanEnd": 0.22727272727272727,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n11",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.22727272727272727,
+                "spanEnd": 0.25,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n12",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.25,
+                "spanEnd": 0.2727272727272727,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n13",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.2727272727272727,
+                "spanEnd": 0.29545454545454547,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n14",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.29545454545454547,
+                "spanEnd": 0.3181818181818182,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n15",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.3181818181818182,
+                "spanEnd": 0.3409090909090909,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n16",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.3409090909090909,
+                "spanEnd": 0.36363636363636365,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n17",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.36363636363636365,
+                "spanEnd": 0.38636363636363635,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n18",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.38636363636363635,
+                "spanEnd": 0.4090909090909091,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n19",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.4090909090909091,
+                "spanEnd": 0.4318181818181818,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n20",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.4318181818181818,
+                "spanEnd": 0.45454545454545453,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n21",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.45454545454545453,
+                "spanEnd": 0.4772727272727273,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n22",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.4772727272727273,
+                "spanEnd": 0.5,
+                "subdivisionSlots": 4,
+                "noteSlots": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "measure_id": "n23",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5,
+                "spanEnd": 0.5227272727272727,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n24",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5227272727272727,
+                "spanEnd": 0.5454545454545454,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n25",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5454545454545454,
+                "spanEnd": 0.5681818181818182,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n26",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5681818181818182,
+                "spanEnd": 0.5909090909090909,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n27",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.5909090909090909,
+                "spanEnd": 0.6136363636363636,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n28",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.6136363636363636,
+                "spanEnd": 0.6363636363636364,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n29",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.6363636363636364,
+                "spanEnd": 0.6590909090909091,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n30",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.6590909090909091,
+                "spanEnd": 0.6818181818181818,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n31",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.6818181818181818,
+                "spanEnd": 0.7045454545454546,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n32",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.7045454545454546,
+                "spanEnd": 0.7272727272727273,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n33",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.7272727272727273,
+                "spanEnd": 0.75,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n34",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.75,
+                "spanEnd": 0.7727272727272727,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n35",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.7727272727272727,
+                "spanEnd": 0.7954545454545454,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n36",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.7954545454545454,
+                "spanEnd": 0.8181818181818182,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n37",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.8181818181818182,
+                "spanEnd": 0.8409090909090909,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n38",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.8409090909090909,
+                "spanEnd": 0.8636363636363636,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n39",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.8636363636363636,
+                "spanEnd": 0.8863636363636364,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n40",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.8863636363636364,
+                "spanEnd": 0.9090909090909091,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n41",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.9090909090909091,
+                "spanEnd": 0.9318181818181818,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n42",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.9318181818181818,
+                "spanEnd": 0.9545454545454546,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n43",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.9545454545454546,
+                "spanEnd": 0.9772727272727273,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              },
+              {
+                "measure_id": "n44",
+                "local_meter": {
+                  "num": 4,
+                  "den": 4
+                },
+                "spanStart": 0.9772727272727273,
+                "spanEnd": 1,
+                "subdivisionSlots": 4,
+                "noteSlots": []
+              }
+            ],
+            "selectedMeasureId": "n03",
+            "subdivisionSlots": 4
+          }
+        ],
+        "selectedTrackId": "track-1",
+        "bpmSeed": 100,
+        "meterSeed": {
+          "num": 4,
+          "den": 4
+        },
+        "links": [],
+        "transientSlots": [],
+        "converterNoteRange": null
+      },
+      "measureMarkers": {
+        "track-1::m01": {
+          "markers": [
+            {
+              "id": "mk-mxi4epoo-0ktp",
+              "relMs": 78
+            },
+            {
+              "id": "mk-mxi5t2au-qe8c",
+              "relMs": 452,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi5y16n-2jxp",
+              "relMs": 608,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi5ujr4-vqgb",
+              "relMs": 757,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi5udry-9pec",
+              "relMs": 900,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi5v39e-mdt8",
+              "relMs": 1278,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi4epoo-fzs3",
+              "relMs": 1505
+            },
+            {
+              "id": "mk-mxi4epoo-rjgm",
+              "relMs": 1800
+            },
+            {
+              "id": "mk-mxi5vism-49sl",
+              "relMs": 2022,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6xfif-w7n2",
+              "relMs": 2175,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m02": {
+          "markers": [
+            {
+              "id": "mk-mxi4epoo-lmjv",
+              "relMs": 80
+            },
+            {
+              "id": "mk-mxi6xqep-q5og",
+              "relMs": 300,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6eaxv-zgcz",
+              "relMs": 450,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6ev47-xply",
+              "relMs": 600,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6e4n9-hol8",
+              "relMs": 750,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6eg2e-abvp",
+              "relMs": 1050,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6en0f-7otn",
+              "relMs": 1275,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6e5xz-7ocd",
+              "relMs": 1500,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6e6h3-zij6",
+              "relMs": 1725,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6e6v6-ujfz",
+              "relMs": 1950,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6ej3r-w7nr",
+              "relMs": 2100,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6e7k6-umjr",
+              "relMs": 2250,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m03": {
+          "markers": [
+            {
+              "id": "mk-mxi74h1b-nhxc",
+              "relMs": 450,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6vv09-93qv",
+              "relMs": 675,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi74pkg-khry",
+              "relMs": 825,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6t9vo-wm1q",
+              "relMs": 975,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6ta2f-1qli",
+              "relMs": 1125,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6vgtt-jyu7",
+              "relMs": 1275,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6vhmt-m0w7",
+              "relMs": 1575,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6vik6-ztgd",
+              "relMs": 1725,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6vj8m-o7q9",
+              "relMs": 1875,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6vjlj-86r9",
+              "relMs": 2025,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6vk66-iv5a",
+              "relMs": 2175,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m04": {
+          "markers": [
+            {
+              "id": "mk-mxi6yq7r-kh3j",
+              "relMs": 1200,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6yusw-uigv",
+              "relMs": 1800,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6yrf7-6nl9",
+              "relMs": 1950,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi6yrkd-zcm3",
+              "relMs": 2100,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m05": {
+          "markers": [
+            {
+              "id": "mk-mxi78w3l-s6is",
+              "relMs": 300,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi78vyk-7ffm",
+              "relMs": 450,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi78uqy-chhe",
+              "relMs": 600,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi78ukl-iwir",
+              "relMs": 750,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi79360-u0ay",
+              "relMs": 1800,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi78tam-j60o",
+              "relMs": 1950,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi78tkr-37pv",
+              "relMs": 2100,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m06": {
+          "markers": [
+            {
+              "id": "mk-mxi79n8b-0yue",
+              "relMs": 150,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi79mhl-y788",
+              "relMs": 450,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi79leh-e38h",
+              "relMs": 750,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi79llc-8epv",
+              "relMs": 900,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi79kvz-u7io",
+              "relMs": 1050,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi70zsg-qamh",
+              "relMs": 1200,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi79t8a-23lr",
+              "relMs": 1650,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi79x31-1xrh",
+              "relMs": 2100,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m07": {
+          "markers": [
+            {
+              "id": "mk-mxi73gp8-deog",
+              "relMs": 150,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7ex6e-c51s",
+              "relMs": 300,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi73r85-eact",
+              "relMs": 450,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7ewyi-o763",
+              "relMs": 600,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi73cyy-rm45",
+              "relMs": 750,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7ewnp-11bl",
+              "relMs": 900,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7agv1-4zrz",
+              "relMs": 1050,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7alnr-qei1",
+              "relMs": 1200,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi73yob-i8sj",
+              "relMs": 1650,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7f2qe-a1p1",
+              "relMs": 1800,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi73w0q-wcf9",
+              "relMs": 1950,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7f2wl-313b",
+              "relMs": 2100,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi73wjc-cwpd",
+              "relMs": 2250,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m08": {
+          "markers": [
+            {
+              "id": "mk-mxi755f6-dp67",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi755yi-s19d",
+              "relMs": 300,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi75fw0-u2nl",
+              "relMs": 1800,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi75g34-dr7h",
+              "relMs": 1950,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi75g9z-wlap",
+              "relMs": 2100,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi75gg7-4w88",
+              "relMs": 2250,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m09": {
+          "markers": [
+            {
+              "id": "mk-mxi75q2t-picn",
+              "relMs": 150,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m10": {
+          "markers": [
+            {
+              "id": "mk-mxi76fnk-4k81",
+              "relMs": 1350,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi76cbj-i6c9",
+              "relMs": 1500,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7b0k5-nor8",
+              "relMs": 1650,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi76gl1-quue",
+              "relMs": 1800,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m11": {
+          "markers": [
+            {
+              "id": "mk-mxi762gd-2jw7",
+              "relMs": 300,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7637q-luvj",
+              "relMs": 750,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi763qu-pypw",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m12": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m13": {
+          "markers": [
+            {
+              "id": "mk-mxi7b8fg-10bh",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m14": {
+          "markers": [
+            {
+              "id": "mk-mxi7bjed-3fk9",
+              "relMs": 600,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7bhs6-nagm",
+              "relMs": 750,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7bi46-5kgi",
+              "relMs": 900,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7fncv-8dpz",
+              "relMs": 1050,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7fxiv-6pcs",
+              "relMs": 1350,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7fyou-y0js",
+              "relMs": 1650,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m15": {
+          "markers": [
+            {
+              "id": "mk-mxi7ganb-msja",
+              "relMs": 300,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7gcn5-pzk4",
+              "relMs": 600,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7gmuw-036c",
+              "relMs": 750,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7gv3s-8n9u",
+              "relMs": 900,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7gp9n-8r01",
+              "relMs": 1050,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7gfzv-rh1l",
+              "relMs": 1200,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7ggbl-3lsd",
+              "relMs": 1350,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7gilr-f378",
+              "relMs": 1500,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7gipy-adzk",
+              "relMs": 1650,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7gkul-roa2",
+              "relMs": 1800,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7gkza-spjx",
+              "relMs": 1950,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m16": {
+          "markers": [
+            {
+              "id": "mk-mxi7h63q-9ys2",
+              "relMs": 150,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7h529-rtkq",
+              "relMs": 600,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7h8vh-kx9n",
+              "relMs": 1500,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hckr-q044",
+              "relMs": 1950,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m17": {
+          "markers": [
+            {
+              "id": "mk-mxi7hhif-iw1j",
+              "relMs": 150,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hs3y-0plz",
+              "relMs": 600,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hiwn-3wnl",
+              "relMs": 750,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hj3a-y8sa",
+              "relMs": 900,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hsyr-4as9",
+              "relMs": 1050,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hjlp-d7ay",
+              "relMs": 1200,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hm5z-3z7g",
+              "relMs": 1500,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hmgs-foun",
+              "relMs": 1650,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hmlt-18jl",
+              "relMs": 1800,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hwgc-rowy",
+              "relMs": 1950,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hn36-0ggh",
+              "relMs": 2100,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7hna6-jyer",
+              "relMs": 2250,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m18": {
+          "markers": [
+            {
+              "id": "mk-mxi7i06f-bece",
+              "relMs": 150,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7i4gu-1yax",
+              "relMs": 1500,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7i5zb-07ny",
+              "relMs": 1800,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7i7v4-2fc6",
+              "relMs": 2100,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7ia4d-xe1n",
+              "relMs": 2250,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m19": {
+          "markers": [
+            {
+              "id": "mk-mxi7id2b-ue4m",
+              "relMs": 150,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7igp6-o6by",
+              "relMs": 1500,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7ihc6-7ihn",
+              "relMs": 1800,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7ihpt-ozm9",
+              "relMs": 2100,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7ii0z-m8l6",
+              "relMs": 2250,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m20": {
+          "markers": [
+            {
+              "id": "mk-mxi7imbk-2d0h",
+              "relMs": 150,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7qy7z-dfe2",
+              "relMs": 600,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m21": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m22": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m23": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m24": {
+          "markers": [
+            {
+              "id": "mk-mxia8x7s-z443",
+              "relMs": 150,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-1::m25": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m26": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m27": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m28": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m29": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m30": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m31": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m32": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m33": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m34": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m35": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m36": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m37": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m38": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m39": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m40": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m41": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m42": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m43": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-1::m44": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-2::n01": {
+          "markers": [
+            {
+              "id": "mk-mxi60kmi-j6a1",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi60l0q-k36r",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n02": {
+          "markers": [
+            {
+              "id": "mk-mxi61dct-pea5",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61dnr-aplu",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n03": {
+          "markers": [
+            {
+              "id": "mk-mxi61em1-ansa",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61eu8-rk57",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n05": {
+          "markers": [
+            {
+              "id": "mk-mxi61g36-n5vr",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61gc7-ru83",
+              "relMs": 1203,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n06": {
+          "markers": [
+            {
+              "id": "mk-mxi61hm6-zynz",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61hvm-uyqt",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n07": {
+          "markers": [
+            {
+              "id": "mk-mxi61ivw-z6el",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61j6k-blki",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n08": {
+          "markers": [
+            {
+              "id": "mk-mxi61k4a-xv3r",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61keq-gz4m",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n09": {
+          "markers": [
+            {
+              "id": "mk-mxi61mlr-4p7t",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61mv8-vo3v",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n10": {
+          "markers": [
+            {
+              "id": "mk-mxi61one-z7fo",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61ozh-0fqy",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n11": {
+          "markers": [
+            {
+              "id": "mk-mxi61rg0-wx81",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61rps-jjal",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n12": {
+          "markers": [
+            {
+              "id": "mk-mxi61tsh-6a6o",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61u2q-4s2r",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n13": {
+          "markers": [
+            {
+              "id": "mk-mxi61vvr-wuam",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61wl6-vzce",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n14": {
+          "markers": [
+            {
+              "id": "mk-mxi61y5b-jhlb",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi61yf5-jsxj",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n04": {
+          "markers": [
+            {
+              "id": "mk-mxi63mnk-0n2i",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi63n59-rq1h",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n15": {
+          "markers": [
+            {
+              "id": "mk-mxi64kbj-qtmz",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi64kqu-iw8r",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n16": {
+          "markers": [
+            {
+              "id": "mk-mxi64lj4-h4d8",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi64lsa-ki1q",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n17": {
+          "markers": [
+            {
+              "id": "mk-mxi64mk9-ynov",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi64nb8-268o",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n18": {
+          "markers": [
+            {
+              "id": "mk-mxi64od5-ayag",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi77iyi-992a",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n19": {
+          "markers": [
+            {
+              "id": "mk-mxi7j56i-5j6f",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7j5n5-h2fy",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n20": {
+          "markers": [
+            {
+              "id": "mk-mxi7j6eu-u5uv",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7j6pb-f25u",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n21": {
+          "markers": [
+            {
+              "id": "mk-mxi7j7gl-ch1g",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7j7pw-0qtr",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n22": {
+          "markers": [
+            {
+              "id": "mk-mxi7jlnt-86xt",
+              "relMs": 0,
+              "fromNote": true
+            },
+            {
+              "id": "mk-mxi7jl17-3sv0",
+              "relMs": 1200,
+              "fromNote": true
+            }
+          ],
+          "seeded": true
+        },
+        "track-2::n23": {
+          "markers": [],
+          "seeded": true
+        },
+        "track-2::n24": {
+          "markers": [],
+          "seeded": true
+        }
+      },
+      "videoFrame": {
+        "mode": "width",
+        "scalePct": 100
+      },
+      "playRun": {
+        "endMeasureId": "m20"
+      },
+      "exportedAt": "2026-12-11T03:28:14.007Z"
+    }
+  }
+}
