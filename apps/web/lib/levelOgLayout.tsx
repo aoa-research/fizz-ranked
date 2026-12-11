@@ -19,6 +19,44 @@ const LABEL = {
   color: LB_COLORS.label,
 };
 
+function OgStatColumn({
+  label,
+  value,
+  valueColor,
+  valueSize = 40,
+}: {
+  label: string;
+  value: string;
+  valueColor: string;
+  valueSize?: number;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flex: 1,
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "flex-start",
+        padding: "0 28px",
+      }}
+    >
+      <span style={{ display: "flex", ...LABEL, marginBottom: 10 }}>{label}</span>
+      <span
+        style={{
+          display: "flex",
+          ...textBase,
+          fontSize: valueSize,
+          color: valueColor,
+          textAlign: "center",
+        }}
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
 const shellStyle = {
   width: "100%",
   height: "100%",
@@ -269,10 +307,11 @@ export function OgChallengeCard(stats: OgRunStats) {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  marginBottom: 20,
+                  marginBottom: 28,
+                  width: "100%",
                 }}
               >
-                <span style={{ display: "flex", ...LABEL, marginBottom: 8 }}>
+                <span style={{ display: "flex", ...LABEL, marginBottom: 10 }}>
                   SCORE
                 </span>
                 <span
@@ -287,50 +326,42 @@ export function OgChallengeCard(stats: OgRunStats) {
                 </span>
               </div>
             ) : null}
-            {stats.pct ? (
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  marginBottom: 20,
-                }}
-              >
-                <span style={{ display: "flex", ...LABEL, marginBottom: 8 }}>
-                  ACCURACY
-                </span>
-                <span
-                  style={{
-                    display: "flex",
-                    ...textBase,
-                    fontSize: 44,
-                    color: LB_COLORS.meta,
-                  }}
-                >
-                  {stats.pct}
-                </span>
-              </div>
-            ) : null}
             <div
               style={{
                 display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
+                flexDirection: "row",
+                alignItems: "flex-start",
+                justifyContent: "center",
+                width: "100%",
+                maxWidth: 560,
               }}
             >
-              <span style={{ display: "flex", ...LABEL, marginBottom: 8 }}>
-                MISSES
-              </span>
-              <span
-                style={{
-                  display: "flex",
-                  ...textBase,
-                  fontSize: 38,
-                  color: stats.missColor,
-                }}
-              >
-                {stats.missLine}
-              </span>
+              {stats.pct ? (
+                <OgStatColumn
+                  label="ACCURACY"
+                  value={stats.pct}
+                  valueColor={LB_COLORS.meta}
+                  valueSize={42}
+                />
+              ) : null}
+              {stats.pct ? (
+                <div
+                  style={{
+                    display: "flex",
+                    width: 1,
+                    alignSelf: "stretch",
+                    minHeight: 72,
+                    backgroundColor: "rgba(61,240,255,0.2)",
+                    margin: "4px 0",
+                  }}
+                />
+              ) : null}
+              <OgStatColumn
+                label="MISSES"
+                value={stats.missLine}
+                valueColor={stats.missColor}
+                valueSize={42}
+              />
             </div>
           </div>
         </div>
