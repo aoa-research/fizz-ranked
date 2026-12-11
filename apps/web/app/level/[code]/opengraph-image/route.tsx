@@ -9,6 +9,7 @@ import { ogImageResponseOptions } from "@/lib/ogFonts";
 import {
   buildChallengeShareMeta,
   isChallengeLink,
+  parseChallengeLeaderboardRank,
   type ChallengeQuery,
 } from "@/lib/levelShareMeta";
 
@@ -23,6 +24,7 @@ function queryFromUrl(url: string): ChallengeQuery {
     ch_pct: sp.get("ch_pct") ?? undefined,
     ch_tier: sp.get("ch_tier") ?? undefined,
     ch_miss: sp.get("ch_miss") ?? undefined,
+    ch_rank: sp.get("ch_rank") ?? undefined,
     v: sp.get("v") ?? undefined,
   };
 }
@@ -53,6 +55,7 @@ export async function GET(
       pct: meta.pct,
       tier: meta.tier,
       tierColor: meta.accent,
+      leaderboardRank: parseChallengeLeaderboardRank(sp),
       missLine: miss.text,
       missColor: miss.color,
     }),

@@ -9,6 +9,7 @@ export type ChallengeQuery = {
   ch_pct?: string;
   ch_tier?: string;
   ch_miss?: string;
+  ch_rank?: string;
   /** Cache-bust for crawlers (Discord caches og:image by exact URL). */
   v?: string;
 };
@@ -60,6 +61,7 @@ function challengeQueryString(sp: ChallengeQuery): string {
   if (sp.ch_pct) q.set("ch_pct", sp.ch_pct);
   if (sp.ch_tier) q.set("ch_tier", sp.ch_tier);
   if (sp.ch_miss != null && sp.ch_miss !== "") q.set("ch_miss", sp.ch_miss);
+  if (sp.ch_rank != null && sp.ch_rank !== "") q.set("ch_rank", sp.ch_rank);
   const bust = sp.v?.trim();
   if (bust) q.set("v", bust);
   return q.toString();
@@ -67,6 +69,15 @@ function challengeQueryString(sp: ChallengeQuery): string {
 
 export function isChallengeLink(sp: ChallengeQuery | undefined): boolean {
   return Boolean(sp?.from?.trim() && sp?.ch_pts?.trim());
+}
+
+export function parseChallengeLeaderboardRank(
+  sp: ChallengeQuery,
+): number | null {
+  if (sp.ch_rank == null || sp.ch_rank.trim() === "") return null;
+  const n = Math.floor(Number(sp.ch_rank.trim()));
+  if (!Number.isFinite(n) || n < 1) return null;
+  return n;
 }
 
 export function buildChallengeShareMeta(

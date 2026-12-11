@@ -102,6 +102,7 @@ function ShareChallengeModal({
     accuracyPct: number | null;
     tierLabel: string;
     missCount: number;
+    leaderboardRank: number | null;
   };
 }) {
   const [recipient, setRecipient] = useState("");
@@ -131,6 +132,7 @@ function ShareChallengeModal({
     row.accuracyPct,
     row.tierLabel,
     row.missCount,
+    row.leaderboardRank,
   );
 
   return (
@@ -205,6 +207,7 @@ type LeaderboardShareRow = {
   accuracyPct: number | null;
   tierLabel: string;
   missCount: number;
+  leaderboardRank: number | null;
   asUser: string;
 };
 
@@ -318,6 +321,7 @@ function TopRunsList({
                   accuracyPct: row.accuracyPct ?? null,
                   tierLabel: tier?.label ?? "great",
                   missCount: Math.max(0, row.missCount ?? 0),
+                  leaderboardRank: rank,
                   asUser: row.username,
                 })
               }
@@ -700,6 +704,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
                 accuracyPct: lastSubmit.accuracyPct,
                 tierLabel: runTier.label,
                 missCount: runHud.misses,
+                leaderboardRank: placement?.rank ?? null,
                 asUser: username,
               })
             }
@@ -723,6 +728,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
               accuracyPct: shareRow.accuracyPct,
               tierLabel: shareRow.tierLabel,
               missCount: shareRow.missCount,
+              leaderboardRank: shareRow.leaderboardRank,
             }}
           />,
           document.body,

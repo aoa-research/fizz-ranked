@@ -66,16 +66,43 @@ function OgLogoColumn() {
   );
 }
 
+const heroLine2 = {
+  display: "flex",
+  flexDirection: "row" as const,
+  alignItems: "baseline",
+  flexWrap: "wrap" as const,
+  justifyContent: "center",
+  marginTop: 6,
+  gap: 12,
+};
+
+const heroTier = (tierColor: string) => ({
+  display: "flex",
+  ...textBase,
+  fontSize: 52,
+  color: tierColor,
+  textTransform: "lowercase" as const,
+});
+
+const heroWhite = {
+  display: "flex",
+  ...textBase,
+  fontSize: 52,
+  color: LB_COLORS.title,
+};
+
 function OgChallengeTitle({
   from,
   tier,
   tierColor,
   tierRun,
+  leaderboardRank,
 }: {
   from: string;
   tier: string;
   tierColor: string;
   tierRun: boolean;
+  leaderboardRank: number | null;
 }) {
   if (!tierRun) {
     return (
@@ -93,6 +120,9 @@ function OgChallengeTitle({
       </div>
     );
   }
+  const rankColor =
+    leaderboardRank === 1 ? LB_COLORS.rankFirst : LB_COLORS.rankOther;
+
   return (
     <div
       style={{
@@ -113,36 +143,24 @@ function OgChallengeTitle({
       >
         {`Beat ${from}'s`}
       </div>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "baseline",
-          marginTop: 6,
-        }}
-      >
-        <span
-          style={{
-            display: "flex",
-            ...textBase,
-            fontSize: 52,
-            color: tierColor,
-            textTransform: "lowercase",
-          }}
-        >
-          {tier}
-        </span>
-        <span
-          style={{
-            display: "flex",
-            ...textBase,
-            fontSize: 52,
-            color: LB_COLORS.title,
-            marginLeft: 12,
-          }}
-        >
-          run
-        </span>
+      <div style={heroLine2}>
+        <span style={heroTier(tierColor)}>{tier}</span>
+        {leaderboardRank != null ? (
+          <>
+            <span style={heroWhite}>top</span>
+            <span
+              style={{
+                ...heroWhite,
+                color: rankColor,
+              }}
+            >
+              {`#${leaderboardRank}`}
+            </span>
+            <span style={heroWhite}>run</span>
+          </>
+        ) : (
+          <span style={heroWhite}>run</span>
+        )}
       </div>
     </div>
   );
@@ -156,6 +174,7 @@ export type OgRunStats = {
   pct: string | null;
   tier: string;
   tierColor: string;
+  leaderboardRank: number | null;
   missLine: string | null;
   missColor: string;
 };
@@ -203,6 +222,7 @@ export function OgChallengeCard(stats: OgRunStats) {
             tier={stats.tier}
             tierColor={stats.tierColor}
             tierRun={stats.tierRun}
+            leaderboardRank={stats.leaderboardRank}
           />
           <div
             style={{

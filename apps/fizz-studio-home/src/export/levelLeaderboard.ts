@@ -39,6 +39,7 @@ export function challengeLevelUrl(
   accuracyPct: number | null,
   tierLabel: string,
   missCount?: number,
+  leaderboardRank?: number | null,
 ): string {
   const base = origin.replace(/\/$/, "");
   const u = new URL(`${base}/level/${encodeURIComponent(levelCode)}`);
@@ -53,5 +54,9 @@ export function challengeLevelUrl(
     "ch_miss",
     String(Math.max(0, Math.floor(Number(missCount ?? 0)))),
   );
+  if (leaderboardRank != null && Number.isFinite(leaderboardRank)) {
+    const rank = Math.max(1, Math.floor(leaderboardRank));
+    u.searchParams.set("ch_rank", String(rank));
+  }
   return u.toString();
 }
