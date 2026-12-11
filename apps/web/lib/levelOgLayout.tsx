@@ -232,7 +232,6 @@ function OgChallengeTitle({
         <span style={tierHeroStyle}>{tier}</span>
         {leaderboardRank != null ? (
           <>
-            <span style={{ ...heroPlain, ...heroGap }}>top</span>
             <span style={{ display: "flex", color: rankColor, ...heroGap }}>
               {`#${leaderboardRank}`}
             </span>
