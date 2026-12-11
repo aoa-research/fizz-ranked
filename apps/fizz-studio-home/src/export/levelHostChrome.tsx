@@ -234,7 +234,7 @@ function LevelLbRunMeta({ row }: { row: LevelLeaderboardRow }) {
       {misses === 0 ? (
         <>
           <LevelLbDot />
-          <span className="level-lb__misses--perfect">none</span>
+          <span className="level-lb__misses--perfect">no misses</span>
         </>
       ) : (
         <>
@@ -768,7 +768,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
             {running ? (
               <span className="level-tv__status">
                 {runMisses === 0 ? (
-                  <span className="level-tv__status--nomiss">none</span>
+                  <span className="level-tv__status--nomiss">no misses</span>
                 ) : (
                   `${runMisses} ${runMisses === 1 ? "miss" : "misses"}`
                 )}
