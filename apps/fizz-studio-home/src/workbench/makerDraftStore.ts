@@ -8,6 +8,7 @@ import {
   loadCompositionPadsBlob,
   persistCompositionPads,
   registerCompositionPadsPersist,
+  type CompositionPadsBlob,
 } from "../session/compositionPadsPersist";
 import { projectMetronomeStore } from "../session/projectMetronomeStore";
 import {
@@ -1304,6 +1305,57 @@ export const makerDraftStore = {
       bpm: state.bpmSeed,
       meter: state.meterSeed,
     });
+  },
+  /** Swap live desk to another composition's autosaved pads. */
+  restoreCompositionPadsBlob(
+    blob: CompositionPadsBlob | null,
+    clock: { bpm: number; meter: { num: number; den: number } },
+  ) {
+    lastAdapterSnapshot = undefined;
+    if (!blob) {
+      this.beginFreshComposition(clock);
+      return;
+    }
+    let parsed: MakerDraft;
+    try {
+      parsed = structuredClone(blob.draft) as MakerDraft;
+    } catch {
+      this.beginFreshComposition(clock);
+      return;
+    }
+    parsed.tracks = (parsed.tracks ?? []).map((t) => ({
+      ...t,
+      selectedMeasureId: (t.selectedMeasureId ?? "").toLowerCase(),
+      measures: (t.measures ?? []).map((m) => ({
+        ...m,
+        measure_id: (m.measure_id ?? "").toLowerCase(),
+      })),
+    }));
+    const sanitized = sanitizeDraftObject(parsed);
+    if (!sanitized) {
+      this.beginFreshComposition(clock);
+      return;
+    }
+    withMarkerPersistSuppressed(() => {
+      replaceMarkersFromPersist(blob.markers);
+      measureMarkerEditStore.remapTrackIds(
+        sanitized.trackIdMap,
+        sanitized.measureMapsByOldTrack,
+        { silent: true },
+      );
+    });
+    state = sanitized.draft;
+    syncSessionMeasureSelection(state.selectedTrackId);
+    this.setCompositionClock(clock.bpm, clock.meter);
+    withMarkerPersistSuppressed(() => {
+      reconcileNotesAndMarkers();
+    });
+    if (blob.playRun) {
+      projectMetronomeStore.replacePlayRun(blob.playRun, {
+        persistMetro: false,
+      });
+    }
+    emit();
   },
   /**
    * New composition / wipe sanitize: clock only, **zero tracks**, markers

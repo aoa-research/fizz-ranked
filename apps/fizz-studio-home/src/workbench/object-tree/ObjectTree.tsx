@@ -8,6 +8,7 @@ import {
   stashProjectMedia,
   useAuthorMedia,
 } from "../../media/authorMediaStore";
+import { removeCompositionWorkbench } from "../../session/compositionScopedPads";
 import { measureMarkerEditStore } from "../../session/measureMarkerEditStore";
 import { sessionStore, useSessionStore } from "../../session/sessionStore";
 import { useStudio } from "../../studio/StudioContext";
@@ -128,6 +129,7 @@ export const ObjectTree = memo(function ObjectTree({
   };
 
   const commitRemoveDraftComp = (altId: string) => {
+    removeCompositionWorkbench(activeProjectId, altId);
     authorMediaStore.removeComp(altId);
     // Session workbench is composition-scoped today — wipe tracks / markers / tape.
     makerDraftStore.wipeCompositionWorkbench();

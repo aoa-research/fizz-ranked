@@ -75,6 +75,25 @@ export function loadCompositionPadsBlob(): CompositionPadsBlob | null {
   }
 }
 
+/** In-memory snapshot for per-composition stash (no LS write). */
+export function snapshotCompositionPads(): CompositionPadsBlob | null {
+  if (!draftReader || !markersReader) return null;
+  const draft = draftReader();
+  if (!draft || typeof draft !== "object") return null;
+  const markers = markersReader();
+  let playRun = playRunReader?.() ?? null;
+  if (!playRun) {
+    const prev = loadCompositionPadsBlob()?.playRun;
+    playRun = prev ?? { endMeasureId: null };
+  }
+  return {
+    v: 1,
+    draft,
+    markers,
+    playRun: { endMeasureId: playRun.endMeasureId },
+  };
+}
+
 /** Write draft + markers as one JSON value (one setItem). */
 export function persistCompositionPads(): boolean {
   if (!draftReader || !markersReader) return false;
