@@ -161,12 +161,13 @@ function OgChallengeTitle({
   const rankColor =
     leaderboardRank === 1 ? LB_COLORS.rankFirst : LB_COLORS.rankOther;
 
+  /** Satori rejects `textDecoration` / `textUnderlineOffset` — use border instead. */
   const tierHeroStyle = {
+    display: "inline-block" as const,
     color: tierColor,
     textTransform: "lowercase" as const,
-    textDecoration: "underline",
-    textDecorationColor: tierColor,
-    textUnderlineOffset: 6,
+    borderBottom: `4px solid ${tierColor}`,
+    paddingBottom: 2,
   };
 
   return (
