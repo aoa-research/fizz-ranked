@@ -100,27 +100,17 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
         <div
           style={{
             display: "flex",
-            flexDirection: "row",
-            flexWrap: "wrap",
             justifyContent: "center",
-            alignItems: "baseline",
+            textAlign: "center",
             marginTop: 16,
             maxWidth: "100%",
             lineHeight: 1.25,
             ...textBase,
             fontSize: 24,
+            color: LB_COLORS.invitee,
           }}
         >
-          <span style={{ display: "flex", color: LB_COLORS.rank }}>{challengeTo}</span>
-          <span
-            style={{
-              display: "flex",
-              color: LB_COLORS.invitee,
-              marginLeft: 8,
-            }}
-          >
-            are you up for the challenge?
-          </span>
+          Are you up for the challenge?
         </div>
       ) : null}
       <div
