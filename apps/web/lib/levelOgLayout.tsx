@@ -69,10 +69,22 @@ const shellStyle = {
 
 /** Match stats column vertical inset (see `OgChallengeCard` right pane). */
 const OG_SIDE_PADDING_Y = 36;
-const LOGO_COL_WIDTH = "52%";
-/** Intrinsic size — clamped by column width + stack height above footer. */
+/** Left pane width (stats card gets the rest). */
+const LOGO_COL_WIDTH = "38%";
+const LOGO_SIDE_PAD_X = 0;
+/** Intrinsic + display size (unchanged when tightening side gutters). */
 const LOGO_IMG_PX = 860;
 const LOGO_MAX_HEIGHT = 568;
+/** Larger than 38% pane (456px); position overrides keep column width fixed. */
+const LOGO_DISPLAY_WIDTH = 528;
+const LOGO_DISPLAY_HEIGHT = 568;
+/** Extra inset from card bottom — pulls challenge + domain copy up. */
+const LOGO_FOOTER_LIFT_PX = 88;
+const LOGO_FOOTER_OVERLAP_PX = -22;
+/** Absolute offsets inside logo pane (px). */
+/** (paneWidth − displayWidth) / 2 + small right bias for cyan ghost in asset */
+const LOGO_POS_LEFT = -26;
+const LOGO_POS_TOP = -28;
 
 function OgLogoColumn({ invitee }: { invitee?: string | null }) {
   const challengeTo =
@@ -87,22 +99,39 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        justifyContent: "flex-end",
-        padding: `${OG_SIDE_PADDING_Y}px 4px 28px 20px`,
+        justifyContent: "flex-start",
+        padding: `${OG_SIDE_PADDING_Y}px ${LOGO_SIDE_PAD_X}px ${LOGO_FOOTER_LIFT_PX}px ${LOGO_SIDE_PAD_X}px`,
         borderRight: "1px solid rgba(61,240,255,0.12)",
       }}
     >
-      <img
-        src={LOGO_URL}
-        alt=""
-        width={LOGO_IMG_PX}
-        height={LOGO_IMG_PX}
+      <div
         style={{
-          objectFit: "contain",
-          maxWidth: "100%",
-          maxHeight: LOGO_MAX_HEIGHT,
+          display: "flex",
+          position: "relative",
+          flex: 1,
+          width: "100%",
+          marginBottom: LOGO_FOOTER_OVERLAP_PX,
         }}
-      />
+      >
+        <img
+          src={LOGO_URL}
+          alt=""
+          width={LOGO_IMG_PX}
+          height={LOGO_IMG_PX}
+          style={{
+            display: "flex",
+            position: "absolute",
+            left: LOGO_POS_LEFT,
+            top: LOGO_POS_TOP,
+            objectFit: "contain",
+            objectPosition: "center",
+            width: LOGO_DISPLAY_WIDTH,
+            height: LOGO_DISPLAY_HEIGHT,
+            maxWidth: LOGO_DISPLAY_WIDTH,
+            maxHeight: LOGO_MAX_HEIGHT,
+          }}
+        />
+      </div>
       <div
         style={{
           display: "flex",
@@ -110,7 +139,7 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
           alignItems: "center",
           flexShrink: 0,
           width: "100%",
-          marginTop: 0,
+          marginTop: LOGO_FOOTER_OVERLAP_PX,
         }}
       >
         {challengeTo ? (
