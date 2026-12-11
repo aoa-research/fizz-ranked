@@ -3,6 +3,7 @@ import { BRAND } from "@/lib/brand";
 export type ChallengeQuery = {
   user?: string;
   useri?: string;
+  userid?: string;
   from?: string;
   ch_pts?: string;
   ch_pct?: string;

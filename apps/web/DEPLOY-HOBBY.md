@@ -33,6 +33,6 @@ Hobby cannot add collaborators. Use a **public** GitHub repo and deploy from the
 
 ## 3. Verify
 
-- `https://<your-domain>/level/asu-alpha`
+- `https://<your-domain>/level/asu-girlfriend`
 
 Secrets stay in Vercel env; public repo only ships static level assets and app code.

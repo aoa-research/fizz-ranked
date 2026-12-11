@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Demo sync for asu-alpha when a Studio export is checked in under fixtures/web-levels/.
+ * Demo sync for asu-girlfriend when a Studio export is checked in under fixtures/web-levels/.
  * Does not use IJ MIDI. Without project.fizzproj + studioHome, prints instructions and exits 1.
  */
 import { spawnSync } from "node:child_process";
@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const code = "asu-alpha";
+const code = "asu-girlfriend";
 const exportPath = path.join(
   root,
   "fixtures/web-levels/asu-alpha/project.fizzproj",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { LevelRuntime } from "@/components/level/LevelRuntime";
 import { loadFizzProjServer } from "@/lib/fizzproj/loadFizzProjServer";
@@ -10,6 +11,10 @@ import {
   normalizeChallengeTierLabel,
   type ChallengeQuery,
 } from "@/lib/levelShareMeta";
+import {
+  LEVEL_PLAYER_COOKIE,
+  resolvePlayerName,
+} from "@/lib/levelPlayerName";
 
 export const dynamic = "force-dynamic";
 
@@ -85,7 +90,15 @@ export async function generateMetadata({
 export default async function LevelPage({ params, searchParams }: Props) {
   const { code } = await params;
   const sp = await searchParams;
-  const playerName = sp.useri?.trim() || sp.user?.trim() || "dusty";
+  const cookieStore = await cookies();
+  const playerName = resolvePlayerName({
+    query: {
+      useri: sp.useri,
+      user: sp.user,
+      userid: sp.userid,
+    },
+    cookieValue: cookieStore.get(LEVEL_PLAYER_COOKIE)?.value,
+  });
   const entry = resolveWebLevel(code);
   if (!entry) notFound();
 

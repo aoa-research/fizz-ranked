@@ -124,5 +124,9 @@ if (!fs.existsSync(videoPath)) {
 }
 
 const title =
-  code === "asu-alpha" ? "ASU Alpha" : code.replace(/-/g, " ");
+  code === "asu-girlfriend"
+    ? "ASU Girlfriend"
+    : code === "asu-alpha"
+      ? "ASU Girlfriend"
+      : code.replace(/-/g, " ");
 publishLevel(code, fizzprojPath, videoPath, { title });

@@ -94,10 +94,10 @@ describe("collectBoardTupletLabels (tape-aligned)", () => {
     expect(collectBoardTupletLabels(d, hits)).toHaveLength(0);
   });
 
-  it("matches published asu-alpha m01 tuplets at 32-slot lattice", () => {
+  it("matches published asu-girlfriend m01 tuplets at 32-slot lattice", () => {
     const raw = JSON.parse(
       readFileSync(
-        resolve(REPO, "apps/web/public/levels/asu-alpha/project.fizzproj"),
+        resolve(REPO, "apps/web/public/levels/asu-girlfriend/project.fizzproj"),
         "utf8",
       ),
     ) as {

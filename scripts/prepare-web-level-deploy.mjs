@@ -5,7 +5,7 @@
  * Env (optional):
  *   FIZZ_LEVEL_FIZZPROJ  — Studio export with view.studioHome
  *   FIZZ_LEVEL_VIDEO     — MP4/MOV for the level
- *   FIZZ_LEVEL_CODE      — default asu-alpha
+ *   FIZZ_LEVEL_CODE      — default asu-girlfriend
  */
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -31,7 +31,7 @@ run("node", ["scripts/verify-studio-play-public.mjs"], "verify play assets");
 
 const fizzproj = process.env.FIZZ_LEVEL_FIZZPROJ;
 const video = process.env.FIZZ_LEVEL_VIDEO;
-const code = process.env.FIZZ_LEVEL_CODE || "asu-alpha";
+const code = process.env.FIZZ_LEVEL_CODE || "asu-girlfriend";
 
 if (fizzproj && video) {
   const fp = path.resolve(fizzproj);

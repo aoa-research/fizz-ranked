@@ -9,7 +9,6 @@ import { pausePlayback, seekToUs } from "../../media/mediaAudioLane";
 import {
   bindPlayMediaElement,
   primePlayMediaForRun,
-  readPlayMediaPositionUs,
   setPlayPlaybackRate,
   startPlayAudible,
   startPlayClock,
@@ -38,7 +37,7 @@ import {
 } from "../video/deskVideoFrameBridge";
 import { playLaneIndexForKey } from "../../session/projectMetronomeStore";
 import { useMakerDraft } from "../makerDraftStore";
-import { playPlayKeyClick } from "./playKeyClicks";
+import { commitManualPlayKey } from "./playManualTap";
 import { preloadMetroClickSamples } from "../../session/metroClickSounds";
 import {
   fadeOutFailSuspense,
@@ -64,9 +63,6 @@ import {
   useNotationPlay,
 } from "./notationPlayStore";
 import { playRunEndSourceUs } from "./playRunEnd";
-import {
-  playCountInEarlyHitOpen,
-} from "./boardPlayTiming";
 import { resetPlaySyncDebugPeaks } from "./playSyncDebug";
 import { isLevelHostMode, isLevelHostPath } from "../../export/levelHostMode";
 import { shouldSuspendGlobalPlayKeys } from "./playKeyCapture";
@@ -401,21 +397,11 @@ export function NotationPlayModal() {
       const k = e.key.toLowerCase();
       if (k !== "f" && k !== "j") return;
       if (shouldSuspendGlobalPlayKeys(e)) return;
-      const ph = notationPlayStore.getState().phase;
       const key = k as "f" | "j";
       e.preventDefault();
       e.stopPropagation();
       const lane = playLaneIndexForKey(key);
-      const trackId = tracks[lane]?.id;
-      playPlayKeyClick(key, trackId);
-      const scrubMs =
-        ph === "playing" || ph === "failing"
-          ? readPlayMediaPositionUs() / 1000
-          : notationPlayStore.getState().playScrubUs / 1000;
-      const earlyGo = ph === "countdown" && playCountInEarlyHitOpen(scrubMs);
-      if (ph === "playing" || ph === "failing" || earlyGo) {
-        notationPlayStore.pushKeyHit(key, lane, scrubMs);
-      }
+      commitManualPlayKey(key, tracks[lane]?.id);
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);

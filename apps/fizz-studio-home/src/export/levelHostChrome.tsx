@@ -1493,7 +1493,7 @@ const SHARE_MODAL_CSS = `
         }
 `;
 
-/** `/levels/asu-alpha` → `asu-alpha` */
+/** `/levels/asu-girlfriend` → `asu-girlfriend` */
 export function levelCodeFromBundle(bundleBase: string): string {
   const seg = bundleBase.replace(/\/$/, "").split("/").filter(Boolean);
   return seg[seg.length - 1] ?? "level";

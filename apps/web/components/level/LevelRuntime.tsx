@@ -1,6 +1,10 @@
 "use client";
 
+import { useEffect } from "react";
 import type { WebLevelEntry } from "@/lib/levels/registry";
+import {
+  resolveLevelPlayerNameClient,
+} from "@/lib/levelPlayerName";
 import styles from "./level-host.module.css";
 
 type Props = {
@@ -40,6 +44,15 @@ export function LevelRuntime({
   playerName = "dusty",
   challenge,
 }: Props) {
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    resolveLevelPlayerNameClient({
+      useri: q.get("useri"),
+      user: q.get("user"),
+      userid: q.get("userid"),
+    });
+  }, []);
+
   return (
     <div className={styles.host} data-embed={embed ? "1" : "0"}>
       {challenge ? (

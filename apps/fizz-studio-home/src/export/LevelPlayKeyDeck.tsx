@@ -12,7 +12,7 @@ import {
   type MetroClickSoundId,
   type PlayKeyId,
 } from "../session/projectMetronomeStore";
-import { playPlayKeyClick } from "../workbench/play/playKeyClicks";
+import { commitManualPlayKey } from "../workbench/play/playManualTap";
 import { useMakerDraft } from "../workbench/makerDraftStore";
 
 const KEY_STYLE: Record<
@@ -80,9 +80,9 @@ const KeyColumn = memo(function KeyColumn({
     ["--lpk-dim"]: style.dim,
   } as CSSProperties;
 
-  const preview = useCallback(() => {
+  const onCapPress = useCallback(() => {
     void preloadMetroClickSamples();
-    playPlayKeyClick(keyId, trackId);
+    commitManualPlayKey(keyId, trackId);
   }, [keyId, trackId]);
 
   const previewSound = useCallback(
@@ -109,8 +109,8 @@ const KeyColumn = memo(function KeyColumn({
         type="button"
         className="lpk-cap"
         data-testid={`level-play-key-${keyId}-cap`}
-        onClick={preview}
-        title={`Preview ${style.label}`}
+        onClick={onCapPress}
+        title={`Tap ${style.label}`}
       >
         <kbd>{style.label}</kbd>
         <span className="lpk-lane">{style.lane}</span>

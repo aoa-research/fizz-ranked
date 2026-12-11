@@ -8,6 +8,7 @@ import {
 import { LevelHostTapePlay } from "../export/LevelHostTapePlay";
 import { useLevelHostPlayKeyboard } from "../export/useLevelHostPlayKeyboard";
 import { hydrateLevelBundle } from "../export/loadLevelBundle";
+import { resolveLevelPlayerNameFromSearchParams } from "../export/levelPlayerNameCookie";
 import { setLevelHostMode } from "../export/levelHostMode";
 import { NotationPlayModal } from "../workbench/play/NotationPlayModal";
 import { notationPlayStore } from "../workbench/play/notationPlayStore";
@@ -64,10 +65,9 @@ export function LevelRunPage() {
   }, []);
 
   const [params] = useSearchParams();
-  const bundle = params.get("bundle") ?? "/levels/asu-alpha";
+  const bundle = params.get("bundle") ?? "/levels/asu-girlfriend";
   const levelCode = levelCodeFromBundle(bundle);
-  const username =
-    params.get("useri")?.trim() || params.get("user")?.trim() || "dusty";
+  const username = resolveLevelPlayerNameFromSearchParams(params);
   const challengeFrom = params.get("from")?.trim();
   const challengePts = params.get("ch_pts")?.trim();
   const challengeTier = params.get("ch_tier")?.trim();

@@ -35,6 +35,8 @@ import {
 } from "./boardPlayTiming";
 import { formatPlayPoints, sumPointsForHitBatch } from "./playPoints";
 import { playPlayGhostClick } from "./playKeyClicks";
+import { commitManualPlayKey } from "./playManualTap";
+import type { PlayKeyId } from "../../session/projectMetronomeStore";
 import { playInputLatencyAdjustMs } from "../../session/projectMetronomeStore";
 import {
   notationPlayStore,
@@ -610,13 +612,15 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
           });
         } else {
           playPlayGhostClick();
+          const tapAt = performance.now();
+          flashes[keyHit.lane] = tapAt;
           missCount += 1;
           missLanes.push(keyHit.lane);
           lastHitTrack = keyHit.lane;
           setFeedbackPop({
             kind: "miss",
             trackIndex: keyHit.lane,
-            born: performance.now(),
+            born: tapAt,
           });
         }
       }
@@ -1491,11 +1495,22 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
               const accent = TRACK_RING[lane] ?? BLUE;
               const { scale, glow, pop, expand } = ringHitFx(lane);
               const glowR = RECEPTOR_RING_R + 3 + expand * 7;
+              const laneKey: PlayKeyId | null = lane === 0 ? "f" : lane === 1 ? "j" : null;
+              const laneTrackId = draft.tracks[lane]?.id;
               return (
                 <g
                   key={`receptor-${lane}`}
                   transform={`translate(${hitPx}, ${y})`}
                   data-receptor-lane={lane}
+                  style={manualHitMode && laneKey ? { cursor: "pointer" } : undefined}
+                  onPointerDown={
+                    manualHitMode && laneKey
+                      ? (e) => {
+                          e.preventDefault();
+                          commitManualPlayKey(laneKey, laneTrackId);
+                        }
+                      : undefined
+                  }
                 >
                   {glow > 0.05 && (
                     <circle
