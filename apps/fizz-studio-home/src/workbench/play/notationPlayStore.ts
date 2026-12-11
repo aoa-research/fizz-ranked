@@ -90,6 +90,8 @@ let state: NotationPlayState = {
 };
 
 let keyHitQueue: KeyHit[] = [];
+type ReceptorTap = { lane: number; born: number };
+let receptorTapQueue: ReceptorTap[] = [];
 let scrubEmitMs = 0;
 /** One health chip back per measure entered (if burnStrikes ≥ 1). */
 let measureRecoveryGranted = new Set<string>();
@@ -138,6 +140,7 @@ export const notationPlayStore = {
       runHud: EMPTY_RUN_HUD(),
     };
     keyHitQueue = [];
+    receptorTapQueue = [];
     clearMeasureRecovery();
     emit();
   },
@@ -154,6 +157,7 @@ export const notationPlayStore = {
       runHud: EMPTY_RUN_HUD(),
     };
     keyHitQueue = [];
+    receptorTapQueue = [];
     clearMeasureRecovery();
     emit();
   },
@@ -172,6 +176,7 @@ export const notationPlayStore = {
       runHud: EMPTY_RUN_HUD(),
     };
     keyHitQueue = [];
+    receptorTapQueue = [];
     clearMeasureRecovery();
     emit();
   },
@@ -314,6 +319,17 @@ export const notationPlayStore = {
   pushKeyHit(key: PlayKeyId, lane: number, scrubMs: number) {
     keyHitQueue.push({ key, lane, scrubMs });
     emit();
+  },
+  /** Visual-only receptor pulse (e.g. count-in before scoring opens). */
+  pushReceptorTap(lane: number, born = performance.now()) {
+    receptorTapQueue.push({ lane, born });
+    emit();
+  },
+  drainReceptorTaps(): ReceptorTap[] {
+    if (!receptorTapQueue.length) return [];
+    const batch = receptorTapQueue;
+    receptorTapQueue = [];
+    return batch;
   },
   /** Kill desk metro/markers for entire isolated play (count-in + run). */
   blocksMetroClicks(): boolean {

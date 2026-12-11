@@ -260,6 +260,9 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     playOpen &&
     (playPhaseForHit === "playing" ||
       (playPhaseForHit === "countdown" && playCountInEarlyHitOpen(scrubMs)));
+  const receptorTapActive =
+    playOpen &&
+    (manualHitMode || playPhase === "countdown");
   const playLiteFxRaw = useNotationPlay(
     (s) => s.open && (s.phase === "playing" || s.phase === "countdown"),
   );
@@ -430,6 +433,21 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
       setFeedbackPop(null);
     }
   }, [playPhase]);
+
+  useEffect(() => {
+    const unsub = notationPlayStore.subscribe(() => {
+      const taps = notationPlayStore.drainReceptorTaps();
+      if (!taps.length) return;
+      setLaneFlashes((m) => {
+        const next = { ...m };
+        for (const tap of taps) next[tap.lane] = tap.born;
+        return next;
+      });
+    });
+    return () => {
+      unsub();
+    };
+  }, []);
 
   useEffect(() => {
     const enteredCountdown =
@@ -1502,9 +1520,11 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
                   key={`receptor-${lane}`}
                   transform={`translate(${hitPx}, ${y})`}
                   data-receptor-lane={lane}
-                  style={manualHitMode && laneKey ? { cursor: "pointer" } : undefined}
+                  style={
+                    receptorTapActive && laneKey ? { cursor: "pointer" } : undefined
+                  }
                   onPointerDown={
-                    manualHitMode && laneKey
+                    receptorTapActive && laneKey
                       ? (e) => {
                           e.preventDefault();
                           commitManualPlayKey(laneKey, laneTrackId);

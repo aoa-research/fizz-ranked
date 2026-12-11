@@ -24,6 +24,9 @@ export function commitManualPlayKey(
       ? readPlayMediaPositionUs() / 1000
       : notationPlayStore.getState().playScrubUs / 1000;
   const earlyGo = ph === "countdown" && playCountInEarlyHitOpen(scrubMs);
+  if (ph === "countdown") {
+    notationPlayStore.pushReceptorTap(lane);
+  }
   if (ph === "playing" || ph === "failing" || earlyGo) {
     notationPlayStore.pushKeyHit(key, lane, scrubMs);
   }
