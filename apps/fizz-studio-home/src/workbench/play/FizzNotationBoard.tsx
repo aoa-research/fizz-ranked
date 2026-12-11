@@ -383,9 +383,9 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   const lastJudgmentFxEpochRef = useRef(0);
   const applyJudgmentFxDrainRef = useRef<() => void>(() => {});
 
-  const resetManualRunTracking = (scrubAtMs: number) => {
-    lastJudgmentFxEpochRef.current = 0;
-    notationPlayStore.resetBurnStrikes();
+  const clearBoardPlayVisualState = (scrubAtMs: number) => {
+    lastJudgmentFxEpochRef.current =
+      notationPlayStore.getState().judgmentEpoch;
     frozenHudRef.current = null;
     firedRef.current.clear();
     hitFiredRef.current.clear();
@@ -393,6 +393,8 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     burnMissSoundedRef.current.clear();
     fizzedRef.current.clear();
     burnSpawnRef.current.clear();
+    setFretFlashes({});
+    setRingFlashes({});
     setParticles([]);
     setStats({
       hits: 0,
@@ -405,7 +407,14 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     setFeedbackPop(null);
     setHitPulse(null);
     prevScrubRef.current = scrubAtMs;
+    prevFizzScrubRef.current = scrubAtMs;
     prevMeasureIdxRef.current = -1;
+  };
+
+  const resetManualRunTracking = (scrubAtMs: number) => {
+    lastJudgmentFxEpochRef.current = 0;
+    notationPlayStore.resetBurnStrikes();
+    clearBoardPlayVisualState(scrubAtMs);
   };
 
   useEffect(() => {
@@ -517,8 +526,20 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   }, []);
 
   useEffect(() => {
+    const prev = prevPlayPhaseRef.current;
+    if (playPhase === "lobby" && prev !== "lobby") {
+      const endedRun =
+        prev === "playing" ||
+        prev === "failing" ||
+        prev === "failed" ||
+        prev === "finished" ||
+        prev === "countdown";
+      if (endedRun) {
+        clearBoardPlayVisualState(scrubMs);
+      }
+    }
     const enteredCountdown =
-      playPhase === "countdown" && prevPlayPhaseRef.current !== "countdown";
+      playPhase === "countdown" && prev !== "countdown";
     if (enteredCountdown) {
       resetManualRunTracking(scrubMs);
     }

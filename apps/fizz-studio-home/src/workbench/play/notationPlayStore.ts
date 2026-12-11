@@ -112,6 +112,22 @@ function clearMeasureRecovery() {
   measureRecoveryGranted = new Set();
 }
 
+/** Scrub throttle + stale tap queues (not cleared on every throttled scrub emit). */
+function resetPlayScrubThrottleAndQueues(): void {
+  scrubEmitMs = 0;
+  lastMirroredDeskMs = -1;
+  keyHitQueue = [];
+  receptorTapQueue = [];
+}
+
+/** Module judgment sets, diag accumulators, measure recovery, scrub throttle. */
+function resetPlayRunCaches(): void {
+  clearMeasureRecovery();
+  resetManualJudgmentRegistry();
+  resetPlayInputDiag();
+  resetPlayScrubThrottleAndQueues();
+}
+
 function emit() {
   for (const l of listeners) l();
 }
@@ -163,11 +179,7 @@ export const notationPlayStore = {
       runHud: EMPTY_RUN_HUD(),
       judgmentEpoch: 0,
     };
-    keyHitQueue = [];
-    receptorTapQueue = [];
-    clearMeasureRecovery();
-    resetManualJudgmentRegistry();
-    resetPlayInputDiag();
+    resetPlayRunCaches();
     parkLevelHostLobbyScrub();
     emit();
   },
@@ -184,11 +196,7 @@ export const notationPlayStore = {
       runHud: EMPTY_RUN_HUD(),
       judgmentEpoch: 0,
     };
-    keyHitQueue = [];
-    receptorTapQueue = [];
-    clearMeasureRecovery();
-    resetManualJudgmentRegistry();
-    resetPlayInputDiag();
+    resetPlayRunCaches();
     emit();
   },
   /** Level host (and in-run cancel): stay open, cancel timers/hud for a fresh lobby start. */
@@ -206,11 +214,7 @@ export const notationPlayStore = {
       runHud: EMPTY_RUN_HUD(),
       judgmentEpoch: 0,
     };
-    keyHitQueue = [];
-    receptorTapQueue = [];
-    clearMeasureRecovery();
-    resetManualJudgmentRegistry();
-    resetPlayInputDiag();
+    resetPlayRunCaches();
     parkLevelHostLobbyScrub();
     emit();
   },
@@ -224,7 +228,7 @@ export const notationPlayStore = {
     emit();
   },
   beginIsolation(deskScrubUs: number, deskTransportPlaying: boolean) {
-    lastMirroredDeskMs = -1;
+    resetPlayScrubThrottleAndQueues();
     state = {
       ...state,
       isolated: true,
@@ -252,9 +256,7 @@ export const notationPlayStore = {
     emit();
   },
   resetBurnStrikes() {
-    clearMeasureRecovery();
-    resetManualJudgmentRegistry();
-    resetPlayInputDiag();
+    resetPlayRunCaches();
     state = {
       ...state,
       burnStrikes: 0,

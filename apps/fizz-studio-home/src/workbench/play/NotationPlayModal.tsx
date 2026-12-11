@@ -18,6 +18,7 @@ import {
   stopPlayCountInClock,
   pausePlayPlayback,
   stopPlayClock,
+  rewindPlayMediaForLobby,
 } from "../../media/playMediaLane";
 import { cancelPendingMetroClicks } from "../../session/metroClickSounds";
 import { resetProjectMetroBeatIndex } from "../../session/projectMetroPlayback";
@@ -168,9 +169,7 @@ export function NotationPlayModal() {
     clearCountInTimers();
     stopCountdownSequence();
     stopFailSuspense();
-    stopPlayCountInClock();
-    stopPlayBridge();
-    stopPlayClock();
+    rewindPlayMediaForLobby();
     pausePlayPlayback();
     setPlayPlaybackRate(1);
     cancelPendingMetroClicks();
@@ -188,6 +187,7 @@ export function NotationPlayModal() {
 
   const abortActiveRun = useCallback(() => {
     runIdRef.current += 1;
+    resetPlaySyncDebugPeaks();
     stopRunClocksAndAudio();
     restoreDeskFromSnapshot();
     sessionStore.setState({ notationPlayOwnsClock: false });

@@ -228,6 +228,19 @@ async function startPlayDownbeatBridge(
   bridgeRaf = requestAnimationFrame(tick);
 }
 
+/** Pause and rewind author video so the next Space/play start is not stuck at end-of-run. */
+export function rewindPlayMediaForLobby(): void {
+  stopPlayCountInClock();
+  stopPlayBridge();
+  stopPlayClock();
+  try {
+    playEl?.pause();
+  } catch {
+    /* */
+  }
+  if (playEl) setMediaTime(playEl, 0);
+}
+
 /** Tear down isolated play AV; desk scrub/transport restored separately. */
 export function releasePlaySession(): void {
   stopPlayCountInClock();
