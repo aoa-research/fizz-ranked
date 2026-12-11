@@ -56,6 +56,7 @@ export async function GET(
       tier: meta.tier,
       tierColor: meta.accent,
       leaderboardRank: parseChallengeLeaderboardRank(sp),
+      invitee: meta.invitee ?? null,
       missLine: miss.text,
       missColor: miss.color,
     }),

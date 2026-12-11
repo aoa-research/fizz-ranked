@@ -1,4 +1,4 @@
-/** Shared 1200×630 OG layouts — logo left (~25%+ area), stats right. */
+/** Shared 1200×630 OG layouts — logo left (<50% width), stats right. */
 import { BRAND } from "@/lib/brand";
 import { LB_COLORS, OG_FONT_FAMILY } from "@/lib/levelOgPalette";
 
@@ -29,33 +29,60 @@ const shellStyle = {
     "radial-gradient(ellipse at 12% 92%, rgba(61,240,255,0.22), transparent 52%), radial-gradient(ellipse at 88% 8%, rgba(179,102,255,0.16), transparent 48%)",
 };
 
-function OgLogoColumn() {
+/** <50% width — larger mark, more room for stats. */
+const LOGO_COL_WIDTH = "40%";
+const LOGO_IMG_PX = 430;
+
+function OgLogoColumn({ invitee }: { invitee?: string | null }) {
+  const challengeTo =
+    invitee != null && invitee.trim() !== "" ? invitee.trim().slice(0, 24) : null;
+
   return (
     <div
       style={{
-        width: "42%",
+        width: LOGO_COL_WIDTH,
+        flexShrink: 0,
         height: "100%",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: "40px 36px 40px 56px",
+        padding: "24px 14px 24px 36px",
         borderRight: "1px solid rgba(61,240,255,0.12)",
       }}
     >
       <img
         src={LOGO_URL}
         alt=""
-        width={420}
-        height={420}
-        style={{ objectFit: "contain" }}
+        width={LOGO_IMG_PX}
+        height={LOGO_IMG_PX}
+        style={{ objectFit: "contain", maxWidth: "100%" }}
       />
+      {challengeTo ? (
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            textAlign: "center",
+            marginTop: 16,
+            maxWidth: "100%",
+            lineHeight: 1.25,
+            ...textBase,
+            fontSize: 24,
+            color: LB_COLORS.invitee,
+          }}
+        >
+          <span style={{ display: "flex", color: LB_COLORS.rank }}>{`${challengeTo} `}</span>
+          <span style={{ display: "flex" }}>are you up for the challenge?</span>
+        </div>
+      ) : null}
       <div
         style={{
           display: "flex",
           ...textBase,
-          marginTop: 20,
-          fontSize: 28,
+          marginTop: challengeTo ? 12 : 14,
+          fontSize: 26,
           letterSpacing: "0.06em",
           color: LB_COLORS.rank,
         }}
@@ -73,7 +100,6 @@ const heroLine2 = {
   flexWrap: "wrap" as const,
   justifyContent: "center",
   marginTop: 6,
-  gap: 12,
 };
 
 const heroTier = (tierColor: string) => ({
@@ -144,22 +170,25 @@ function OgChallengeTitle({
         {`Beat ${from}'s`}
       </div>
       <div style={heroLine2}>
-        <span style={heroTier(tierColor)}>{tier}</span>
         {leaderboardRank != null ? (
           <>
-            <span style={heroWhite}>top</span>
+            <span style={heroTier(tierColor)}>{`${tier} `}</span>
+            <span style={heroWhite}>top </span>
             <span
               style={{
                 ...heroWhite,
                 color: rankColor,
               }}
             >
-              {`#${leaderboardRank}`}
+              {`#${leaderboardRank} `}
             </span>
             <span style={heroWhite}>run</span>
           </>
         ) : (
-          <span style={heroWhite}>run</span>
+          <>
+            <span style={heroTier(tierColor)}>{`${tier} `}</span>
+            <span style={heroWhite}>run</span>
+          </>
         )}
       </div>
     </div>
@@ -175,6 +204,7 @@ export type OgRunStats = {
   tier: string;
   tierColor: string;
   leaderboardRank: number | null;
+  invitee: string | null;
   missLine: string | null;
   missColor: string;
 };
@@ -182,16 +212,17 @@ export type OgRunStats = {
 export function OgChallengeCard(stats: OgRunStats) {
   return (
     <div style={shellStyle}>
-      <OgLogoColumn />
+      <OgLogoColumn invitee={stats.invitee} />
       <div
         style={{
           flex: 1,
+          minWidth: 0,
           height: "100%",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: "40px 48px 40px 32px",
+          padding: "36px 44px 36px 28px",
         }}
       >
         <div
@@ -201,8 +232,8 @@ export function OgChallengeCard(stats: OgRunStats) {
             alignItems: "center",
             justifyContent: "center",
             width: "100%",
-            maxWidth: 620,
-            padding: "36px 40px",
+            maxWidth: 720,
+            padding: "34px 48px",
             borderRadius: 20,
             border: "2px solid rgba(61,240,255,0.35)",
             backgroundColor: "rgba(8,12,18,0.72)",
@@ -315,12 +346,13 @@ export function OgDefaultLevelCard(levelTitle: string) {
       <div
         style={{
           flex: 1,
+          minWidth: 0,
           height: "100%",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: "40px 48px 40px 32px",
+          padding: "36px 44px 36px 28px",
         }}
       >
         <div
@@ -330,8 +362,8 @@ export function OgDefaultLevelCard(levelTitle: string) {
             alignItems: "center",
             justifyContent: "center",
             width: "100%",
-            maxWidth: 620,
-            padding: "40px 44px",
+            maxWidth: 720,
+            padding: "40px 48px",
             borderRadius: 20,
             border: "2px solid rgba(61,240,255,0.35)",
             backgroundColor: "rgba(8,12,18,0.72)",
