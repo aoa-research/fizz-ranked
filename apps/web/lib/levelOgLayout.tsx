@@ -358,7 +358,7 @@ export function OgChallengeCard(stats: OgRunStats) {
               ) : null}
               <OgStatColumn
                 label="MISSES"
-                value={stats.missLine}
+                value={stats.missLine ?? "—"}
                 valueColor={stats.missColor}
                 valueSize={42}
               />
