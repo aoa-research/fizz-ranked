@@ -2,7 +2,7 @@
  * Fizz notation board — Guitar Hero–style overlay + HUD.
  * Palette: black / white / light blue. Flip FX_* / HUD_* to keep/kill.
  */
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { VexFlow } from "vexflow";
 import { publicUrl } from "../../lib/publicUrl";
 import { isLevelHostMode } from "../../export/levelHostMode";
@@ -260,6 +260,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   const manualHitMode =
     playOpen &&
     (playPhaseForHit === "playing" ||
+      playPhaseForHit === "failing" ||
       (playPhaseForHit === "countdown" && playCountInEarlyHitOpen(scrubMs)));
   const receptorTapActive =
     playOpen &&
@@ -379,10 +380,11 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   const prevPlayPhaseRef = useRef(playPhase);
   const prevMeasureIdxRef = useRef(-1);
   const frozenHudRef = useRef<PlayRunHud | null>(null);
-  const handledFxEpochRef = useRef(0);
+  const lastJudgmentFxEpochRef = useRef(0);
+  const applyJudgmentFxDrainRef = useRef<() => void>(() => {});
 
   const resetManualRunTracking = (scrubAtMs: number) => {
-    handledFxEpochRef.current = 0;
+    lastJudgmentFxEpochRef.current = 0;
     notationPlayStore.resetBurnStrikes();
     frozenHudRef.current = null;
     firedRef.current.clear();
@@ -433,32 +435,12 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   }, [playPhase, playRunHud]);
 
   useEffect(() => {
-    if (playPhase === "failing" || playPhase === "failed") {
+    if (playPhase === "failed" || playPhase === "finished") {
       setFeedbackPop(null);
     }
   }, [playPhase]);
 
-  const judgmentEpoch = useNotationPlay((s) => s.judgmentEpoch);
-
-  useEffect(() => {
-    const unsub = notationPlayStore.subscribe(() => {
-      const taps = notationPlayStore.drainReceptorTaps();
-      for (const tap of taps) {
-        setFretFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
-        setRingFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
-      }
-    });
-    return () => {
-      unsub();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (judgmentEpoch < handledFxEpochRef.current) {
-      handledFxEpochRef.current = judgmentEpoch;
-    }
-    if (judgmentEpoch <= handledFxEpochRef.current) return;
-    handledFxEpochRef.current = judgmentEpoch;
+  const drainJudgmentFxQueue = useCallback(() => {
     const events = drainManualJudgmentFx();
     if (!events.length) return;
     const noteById = new Map<string, BoardHit>();
@@ -506,7 +488,33 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
         ),
       );
     }
-  }, [judgmentEpoch, draft, hitPx]);
+  }, [draft, hitPx]);
+
+  applyJudgmentFxDrainRef.current = drainJudgmentFxQueue;
+
+  useEffect(() => {
+    lastJudgmentFxEpochRef.current =
+      notationPlayStore.getState().judgmentEpoch;
+    const unsub = notationPlayStore.subscribe(() => {
+      const taps = notationPlayStore.drainReceptorTaps();
+      for (const tap of taps) {
+        setFretFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
+        setRingFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
+      }
+      const epoch = notationPlayStore.getState().judgmentEpoch;
+      const prev = lastJudgmentFxEpochRef.current;
+      if (epoch < prev) {
+        lastJudgmentFxEpochRef.current = epoch;
+        return;
+      }
+      if (epoch <= prev) return;
+      lastJudgmentFxEpochRef.current = epoch;
+      applyJudgmentFxDrainRef.current();
+    });
+    return () => {
+      unsub();
+    };
+  }, []);
 
   useEffect(() => {
     const enteredCountdown =
@@ -914,6 +922,11 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     Object.keys(ringFlashes).length > 0 ||
     feedbackPopLive ||
     hitPulseLive;
+  const runFxClock =
+    playRunActive &&
+    (playPhase === "playing" ||
+      playPhase === "failing" ||
+      playPhase === "countdown");
 
   useEffect(() => {
     if (!feedbackPop || !manualHitMode) return;
@@ -927,7 +940,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   }, [feedbackPop, manualHitMode]);
 
   useEffect(() => {
-    if (!hasJuice) return;
+    if (!hasJuice && !runFxClock) return;
     let raf = 0;
     let lastFrame = 0;
     const frameMs = 24;
@@ -968,7 +981,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [hasJuice, feedbackPop, hitPulse]);
+  }, [hasJuice, runFxClock, feedbackPop, hitPulse]);
 
   const bobY =
     FX.beatBob && beatMs > 0
@@ -1840,15 +1853,16 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
           flex-direction: column;
           gap: 1.8cqh;
           z-index: 6;
-          max-width: 28cqw;
         }
         .fnb-hud-left {
           left: 2.6cqw;
           align-items: flex-start;
+          max-width: min(44cqw, 92%);
         }
         .fnb-hud-right {
           right: 2.6cqw;
           align-items: flex-end;
+          max-width: 28cqw;
         }
         .fnb-brand-stack {
           display: flex;
@@ -1921,6 +1935,8 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
         .fnb-points-line {
           align-items: baseline;
           gap: 6px;
+          flex-wrap: nowrap;
+          white-space: nowrap;
         }
         .fnb-run-dot {
           font-size: 3.2cqh;
@@ -2040,7 +2056,10 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
           font-size: 4.4cqh;
         }
         .fnb-root[data-level-host="1"] .fnb-points-value {
-          font-size: 7.2cqh;
+          font-size: clamp(5.6cqh, 6.8cqw, 7.2cqh);
+        }
+        .fnb-root[data-level-host="1"] .fnb-hud-left {
+          max-width: min(52cqw, 94%);
         }
         .fnb-root[data-level-host="1"] .fnb-run-dot {
           font-size: 4.2cqh;
