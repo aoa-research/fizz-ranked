@@ -303,7 +303,31 @@ export function OgChallengeCard(stats: OgRunStats) {
               width: "100%",
             }}
           >
-            {stats.pts ? (
+            {stats.pct ? (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  marginBottom: 28,
+                  width: "100%",
+                }}
+              >
+                <span style={{ display: "flex", ...LABEL, marginBottom: 10 }}>
+                  ACCURACY
+                </span>
+                <span
+                  style={{
+                    display: "flex",
+                    ...textBase,
+                    fontSize: 64,
+                    color: LB_COLORS.pts,
+                  }}
+                >
+                  {stats.pct}
+                </span>
+              </div>
+            ) : stats.pts ? (
               <div
                 style={{
                   display: "flex",
@@ -338,15 +362,15 @@ export function OgChallengeCard(stats: OgRunStats) {
                 maxWidth: 560,
               }}
             >
-              {stats.pct ? (
+              {stats.pct && stats.pts ? (
                 <OgStatColumn
-                  label="ACCURACY"
-                  value={stats.pct}
+                  label="SCORE"
+                  value={stats.pts}
                   valueColor={LB_COLORS.meta}
                   valueSize={42}
                 />
               ) : null}
-              {stats.pct ? (
+              {stats.pct && stats.pts ? (
                 <div
                   style={{
                     display: "flex",
