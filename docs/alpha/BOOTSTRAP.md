@@ -9,7 +9,7 @@
 
 | System | Resource | Status |
 |---|---|---|
-| Neon | Project `fizz-ranked` (``), PG 16, `aws-us-west-2` | ready |
+| Neon | Project `fizz-ranked` (IDs in Neon dashboard / local `.env.local` only) | ready |
 | Neon schema | `auth_*`, `profiles`, `operator_access`, `assets` migrated | ready |
 | Cloudflare R2 | `fizz-ranked-alpha-media`, `fizz-ranked-alpha-exports` private; `r2.dev` off; CORS allowlisted | ready |
 | Cloudflare Email | Domain `fizzranked.com` onboarded; transactional from `notifications@fizzranked.com` (auth stays `login@`); SPF/DKIM/DMARC applied | ready |
