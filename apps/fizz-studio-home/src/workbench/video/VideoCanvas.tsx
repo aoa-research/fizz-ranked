@@ -18,7 +18,11 @@ import { hasAuthorMedia } from "../hasMedia";
 import { FizzNotationBoard } from "../play/FizzNotationBoard";
 import { PlayFrameOverlays } from "../play/PlayFrameOverlays";
 import { PlaySyncDebugOverlay } from "../play/PlaySyncDebugOverlay";
-import { useNotationPlay, notationPlayRunActive } from "../play/notationPlayStore";
+import {
+  notationPlayRunActive,
+  notationPlayStore,
+  useNotationPlay,
+} from "../play/notationPlayStore";
 import {
   registerDeskAuthorVideo,
   registerDeskBlurVideo,
@@ -150,6 +154,10 @@ export const VideoCanvas = memo(function VideoCanvas({
     if (!fg || !bg) return;
 
     const onPlay = () => {
+      if (notationPlayRunActive(notationPlayStore.getState())) {
+        bg.pause();
+        return;
+      }
       try {
         bg.currentTime = fg.currentTime;
       } catch {

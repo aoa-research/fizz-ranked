@@ -24,6 +24,15 @@ function sleep(ms: number): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+async function waitMediaRolling(el: HTMLMediaElement, maxMs = 480): Promise<boolean> {
+  const t0 = performance.now();
+  while (performance.now() - t0 < maxMs) {
+    if (!el.paused && el.readyState >= 2) return true;
+    await sleep(16);
+  }
+  return !el.paused;
+}
+
 function setMediaTime(el: HTMLMediaElement, sec: number) {
   const t = Math.max(0, sec);
   try {
@@ -109,7 +118,7 @@ export function startPlayCountInClock(
   const wallApproachMs = Math.max(1, totalWallMs - bridge);
   const bridgeUs = Math.round(bridge * 1000);
   const t0 = performance.now();
-  notationPlayStore.setPlayScrubUs(startUs);
+  notationPlayStore.setPlayScrubUsThrottled(startUs, true);
 
   const tick = () => {
     if (notationPlayStore.getState().phase !== "countdown") {
@@ -120,7 +129,7 @@ export function startPlayCountInClock(
     if (elapsed < wallApproachMs) {
       const us = Math.floor(startUs + elapsed * 1000);
       const cap = bridgeUs > 0 ? -bridgeUs : -1;
-      notationPlayStore.setPlayScrubUs(Math.min(cap, us));
+      notationPlayStore.setPlayScrubUsThrottled(Math.min(cap, us));
       countInRaf = requestAnimationFrame(tick);
       return;
     }
@@ -160,8 +169,12 @@ async function startPlayDownbeatBridge(
     el.muted = true;
     await resumeStudioAudio();
     setStudioPlayGain(1);
-    await Promise.race([el.play(), sleep(900)]);
-    playing = !el.paused;
+    try {
+      await el.play();
+    } catch {
+      /* */
+    }
+    playing = await waitMediaRolling(el, 480);
   } catch {
   // fall through — downbeat via wall timeout
   }
@@ -200,7 +213,7 @@ async function startPlayDownbeatBridge(
 
     if (playing && !cur.paused && Number.isFinite(cur.currentTime)) {
       const us = Math.floor(cur.currentTime * 1_000_000) - bridgeUs;
-      notationPlayStore.setPlayScrubUs(us);
+      notationPlayStore.setPlayScrubUsThrottled(us);
       if (cur.currentTime * 1000 >= bridgeMs - 1) {
         finishDownbeat();
         return;
@@ -293,8 +306,12 @@ export async function startPlayAudible(): Promise<boolean> {
     await resumeStudioAudio();
     setStudioPlayGain(1);
     el.muted = false;
-    await Promise.race([el.play(), sleep(900)]);
-    return !el.paused;
+    try {
+      await el.play();
+    } catch {
+      return false;
+    }
+    return waitMediaRolling(el);
   } catch {
     return false;
   }
@@ -337,7 +354,7 @@ function tickPlayClock(maxUs: number): void {
     return;
   }
 
-  notationPlayStore.setPlayScrubUs(us);
+  notationPlayStore.setPlayScrubUsThrottled(us);
   clockRaf = requestAnimationFrame(() => tickPlayClock(maxUs));
 }
 

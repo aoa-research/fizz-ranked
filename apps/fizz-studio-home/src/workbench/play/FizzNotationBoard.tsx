@@ -21,12 +21,10 @@ import {
   tierForRunAccuracy,
 } from "./boardAccuracyScore";
 import {
-  playAcceptEndMs,
   hitAccuracyPercent,
   runAccuracyPercent,
   playCountInEarlyHitOpen,
   playHitAcceptHalfMs,
-  playHitJudgment,
   playHitWindowHalfMs,
   playMissAfterMs,
   playNoteBurnStartOffsetMs,
@@ -34,21 +32,25 @@ import {
   type PlayHitJudgment,
 } from "./boardPlayTiming";
 import { formatPlayPoints, sumPointsForHitBatch } from "./playPoints";
-import { playPlayGhostClick } from "./playKeyClicks";
 import { commitManualPlayLane } from "./playManualTap";
 import {
   displayKeyForLane,
   useLaneKeyBindings,
 } from "../../export/levelLaneKeyBindings";
-import { playInputLatencyAdjustMs } from "../../session/projectMetronomeStore";
 import {
   notationPlayStore,
   notationPlayRunActive,
-  PLAY_MAX_BURN_STRIKES,
   useNotationPlay,
   type PlayRunHud,
 } from "./notationPlayStore";
 import { measureIndexAtScrubMs } from "./playMeasureMissRecovery";
+import {
+  drainManualJudgmentFx,
+  manualHitFired,
+  manualMissCounted,
+  processAutoMissesForScrub,
+} from "./playManualJudgment";
+import { buildManualHitBurstParticles } from "./playHitBurstFx";
 import { VideoFrameHealthBar } from "./VideoFrameHealthBar";
 import type { BoardHit } from "./boardLattice";
 
@@ -434,20 +436,71 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     }
   }, [playPhase]);
 
+  const judgmentEpoch = useNotationPlay((s) => s.judgmentEpoch);
+
   useEffect(() => {
     const unsub = notationPlayStore.subscribe(() => {
       const taps = notationPlayStore.drainReceptorTaps();
-      if (!taps.length) return;
-      const applyTapFlashes = (tap: { lane: number; born: number }) => {
+      for (const tap of taps) {
         setFretFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
         setRingFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
-      };
-      for (const tap of taps) applyTapFlashes(tap);
+      }
     });
     return () => {
       unsub();
     };
   }, []);
+
+  useEffect(() => {
+    if (!judgmentEpoch) return;
+    const events = drainManualJudgmentFx();
+    if (!events.length) return;
+    const noteById = new Map<string, BoardHit>();
+    for (const n of notes) noteById.set(n.id, n);
+    const burstParts: Particle[] = [];
+    for (const ev of events) {
+      if (ev.kind === "hit") {
+        const note = noteById.get(ev.noteId);
+        if (note && FX.hitParticles) {
+          burstParts.push(
+            ...(buildManualHitBurstParticles(
+              note,
+              hitPx,
+              noteSquareY(note.lane),
+              ev.judgment,
+              TRACK_RING[note.trackIndex] ?? BLUE,
+              ev.born,
+            ) as Particle[]),
+          );
+        }
+        setHitPulse({
+          born: ev.born,
+          color: ev.judgment.color,
+          trackIndex: ev.trackIndex,
+        });
+        setFeedbackPop({
+          kind: "hit",
+          judgment: ev.judgment,
+          combo: notationPlayStore.comboForLane(ev.trackIndex),
+          trackIndex: ev.trackIndex,
+          born: ev.born,
+        });
+      } else {
+        setFeedbackPop({
+          kind: "miss",
+          trackIndex: ev.trackIndex,
+          born: ev.born,
+        });
+      }
+    }
+    if (burstParts.length) {
+      setParticles((p) =>
+        [...p.slice(-(PLAY_PARTICLE_MAX - burstParts.length)), ...burstParts].slice(
+          -PLAY_PARTICLE_MAX,
+        ),
+      );
+    }
+  }, [judgmentEpoch, notes, hitPx, draft.bpmSeed]);
 
   useEffect(() => {
     const enteredCountdown =
@@ -497,8 +550,6 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     const nextRingFlashes: Record<number, number> = {};
     let hitCount = 0;
     let missCount = 0;
-    const hitLanes: number[] = [];
-    const missLanes: number[] = [];
     let lastHitTrack = 0;
     let lastHitJudgment: PlayHitJudgment | null = null;
     let accuracyAdd = 0;
@@ -599,75 +650,17 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     };
 
     if (manualHitMode) {
-      for (const keyHit of notationPlayStore.drainKeyHits()) {
-        let best: BoardHit | null = null;
-        let bestDt = Infinity;
-        const atMs = keyHit.scrubMs - playInputLatencyAdjustMs();
-        for (const n of notes) {
-          if (n.lane !== keyHit.lane) continue;
-          if (hitFiredRef.current.has(n.id)) continue;
-          if (missStrikeCountedRef.current.has(n.id)) continue;
-          const delta = atMs - n.absMs;
-          if (delta > hitAcceptHalfMs) continue;
-          const dt = Math.abs(delta);
-          if (dt <= hitAcceptHalfMs && dt < bestDt) {
-            bestDt = dt;
-            best = n;
-          }
-        }
-        if (best) {
-          hitFiredRef.current.add(best.id);
-          hitCount += 1;
-          hitLanes.push(best.lane);
-          const delta = atMs - best.absMs;
-          const acc = hitAccuracyPercent(delta, draft.bpmSeed);
-          accuracyAdd += acc;
-          lastHitJudgment = playHitJudgment(delta, draft.bpmSeed);
-          const hitAt = performance.now();
-          applySuccessfulHit(best, hitAt, lastHitJudgment);
-          setHitPulse({
-            born: hitAt,
-            color: lastHitJudgment.color,
-            trackIndex: best.trackIndex,
-          });
-        } else {
-          playPlayGhostClick();
-          const tapAt = performance.now();
-          missCount += 1;
-          missLanes.push(keyHit.lane);
-          lastHitTrack = keyHit.lane;
-          setFeedbackPop({
-            kind: "miss",
-            trackIndex: keyHit.lane,
-            born: tapAt,
-          });
-        }
-      }
+      const autoMissed = processAutoMissesForScrub(scrubMs);
+      if (autoMissed.length) notationPlayStore.emitJudgmentFx();
       for (const n of notes) {
-        if (hitFiredRef.current.has(n.id)) continue;
-        if (missStrikeCountedRef.current.has(n.id)) continue;
-        const acceptEndMs = playAcceptEndMs(n.absMs, draft.bpmSeed);
-        if (scrubMs < acceptEndMs) continue;
-        missStrikeCountedRef.current.add(n.id);
-        missCount += 1;
-        missLanes.push(n.lane);
-        setFeedbackPop({
-          kind: "miss",
-          trackIndex: n.trackIndex,
-          born: performance.now(),
-        });
-      }
-      for (const n of notes) {
-        if (hitFiredRef.current.has(n.id)) continue;
-        if (!missStrikeCountedRef.current.has(n.id)) continue;
+        if (!manualMissCounted(n.id)) continue;
         const burnStartMs = n.absMs + burnStartOffsetMs;
         if (scrubMs < burnStartMs) continue;
-        // No auto SFX on missed notes — only F/J presses make click sounds.
         burnMissSoundedRef.current.add(n.id);
       }
       for (const n of notes) {
-        if (hitFiredRef.current.has(n.id)) continue;
-        if (!missStrikeCountedRef.current.has(n.id)) continue;
+        if (manualHitFired(n.id)) continue;
+        if (!manualMissCounted(n.id)) continue;
         if (scrubMs <= n.absMs + missAfterMs) continue;
         firedRef.current.add(n.id);
         if (FX.meterFire) {
@@ -702,23 +695,9 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
       }
     }
 
-    if (hitCount > 0 || missCount > 0) {
-      let popCombo = 0;
+    if (!manualHitMode && (hitCount > 0 || missCount > 0)) {
       const popAt = performance.now();
-      if (manualHitMode) {
-        const burnStrikes = notationPlayStore.applyRunJudgmentBatch({
-          hitLanes,
-          missLanes,
-          accuracyAdd,
-          judgment: lastHitJudgment,
-        });
-        if (hitCount > 0) {
-          popCombo = notationPlayStore.comboForLane(lastHitTrack);
-        }
-        if (burnStrikes >= PLAY_MAX_BURN_STRIKES) {
-          notationPlayStore.beginFailSequence();
-        }
-      } else if (!playOpen) {
+      if (!playOpen) {
         setStats((s) => {
           const comboBroken = missCount > 0;
           const combo = (comboBroken ? 0 : s.combo) + hitCount;
@@ -742,7 +721,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
         setFeedbackPop({
           kind: "hit",
           judgment: lastHitJudgment,
-          combo: popCombo,
+          combo: 0,
           trackIndex: lastHitTrack,
           born: popAt,
         });
@@ -790,7 +769,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   useEffect(() => {
     if (!FX.meterFire || (playLiteFx && !manualHitMode)) return;
     /** Play run — ash/spawn on every scrub tick freezes the tab; hits use judgment sparks only. */
-    if (manualHitMode && !isLevelHostMode()) return;
+    if (manualHitMode) return;
     const prev = prevFizzScrubRef.current;
     prevFizzScrubRef.current = scrubMs;
     const discontinuousScrub =
@@ -1035,17 +1014,23 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   );
   const accuracyJudged = judgedPlayCount(hudStats.hits, runMisses) > 0;
   const runPoints = hudStats.points;
+  const showRunMissMeta =
+    playRunActive &&
+    (playPhase === "playing" || playPhase === "failing");
   const burnAt = (x: number) => fireGlyphOpacity(x, meterFireOn);
 
   /** Meter eats glyphs at the flame; in manual play only after a real hit. */
+  const noteWasHit = (noteId: string) =>
+    manualHitMode ? manualHitFired(noteId) : hitFiredRef.current.has(noteId);
+
   const noteMeterOpacity = (x: number, noteId: string) => {
     if (!meterFireOn) return 1;
-    if (manualHitMode && !hitFiredRef.current.has(noteId)) return 1;
+    if (manualHitMode && !manualHitFired(noteId)) return 1;
     return fireGlyphOpacity(x, true);
   };
 
   const playNoteTimeBurn = (absMs: number, noteId: string) => {
-    if (hitFiredRef.current.has(noteId)) {
+    if (noteWasHit(noteId)) {
       return { hide: true, mul: 0 };
     }
     if (!manualHitMode) {
@@ -1223,9 +1208,28 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
                   <div className="fnb-hud-metrics">
                     <div className="fnb-acc-under fnb-points-block">
                       <span className="fnb-label">SCORE</span>
-                      <span className="fnb-points-value">
-                        {formatPlayPoints(runPoints)}
-                      </span>
+                      <div className="fnb-score-line fnb-points-line">
+                        <span className="fnb-points-value">
+                          {formatPlayPoints(runPoints)}
+                        </span>
+                        {showRunMissMeta ? (
+                          <>
+                            <span className="fnb-run-dot" aria-hidden>
+                              ·
+                            </span>
+                            {runMisses === 0 ? (
+                              <span className="fnb-run-miss fnb-run-miss--perfect">
+                                perfect
+                              </span>
+                            ) : (
+                              <span className="fnb-run-miss fnb-run-miss--bad">
+                                {runMisses}{" "}
+                                {runMisses === 1 ? "miss" : "misses"}
+                              </span>
+                            )}
+                          </>
+                        ) : null}
+                      </div>
                     </div>
                     <div className="fnb-acc-under">
                       <span className="fnb-label">ACCURACY</span>
@@ -1339,6 +1343,27 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
             <clipPath id="fnb-highway-clip">
               <polygon points={highwayPoly} />
             </clipPath>
+            {Object.entries(TRACK_RING).map(([track, accent]) => {
+              const trackN = Number(track);
+              const strip = boardFretStripForTrack(trackN);
+              if (strip.height < 1) return null;
+              const gradId = `fnb-gap-flash-${trackN}`;
+              return (
+                <linearGradient
+                  key={gradId}
+                  id={gradId}
+                  x1="0"
+                  y1={strip.top}
+                  x2="0"
+                  y2={strip.bottom}
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor={accent} stopOpacity={0.22} />
+                  <stop offset="50%" stopColor={accent} stopOpacity={0.88} />
+                  <stop offset="100%" stopColor={accent} stopOpacity={0.22} />
+                </linearGradient>
+              );
+            })}
           </defs>
 
           <g clipPath={FX.trapezoid ? "url(#fnb-highway-clip)" : undefined}>
@@ -1377,40 +1402,14 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
                 if (strip.height < 1) return null;
                 const gradId = `fnb-gap-flash-${trackN}`;
                 return (
-                  <g key={`flash-${track}-${born}`}>
-                    <defs>
-                      <linearGradient
-                        id={gradId}
-                        x1="0"
-                        y1={strip.top}
-                        x2="0"
-                        y2={strip.bottom}
-                        gradientUnits="userSpaceOnUse"
-                      >
-                        <stop
-                          offset="0%"
-                          stopColor={accent}
-                          stopOpacity={0.22 * a}
-                        />
-                        <stop
-                          offset="50%"
-                          stopColor={accent}
-                          stopOpacity={0.88 * a}
-                        />
-                        <stop
-                          offset="100%"
-                          stopColor={accent}
-                          stopOpacity={0.22 * a}
-                        />
-                      </linearGradient>
-                    </defs>
+                  <g key={`flash-${track}-${born}`} opacity={a}>
                     <rect
                       x={0}
                       y={strip.top}
                       width={W}
                       height={strip.height}
                       fill={accent}
-                      opacity={0.14 * a}
+                      opacity={0.14}
                     />
                     <rect
                       x={0}
@@ -1911,6 +1910,28 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
           line-height: 1.1;
           font-variant-numeric: tabular-nums;
         }
+        .fnb-points-line {
+          align-items: baseline;
+          gap: 6px;
+        }
+        .fnb-run-dot {
+          font-size: 3.2cqh;
+          font-weight: 700;
+          color: rgba(255, 255, 255, 0.35);
+          line-height: 1;
+        }
+        .fnb-run-miss {
+          font-size: 2.35cqh;
+          font-weight: 800;
+          letter-spacing: 0.03em;
+          line-height: 1.1;
+        }
+        .fnb-run-miss--perfect {
+          color: ${SCORE_TIER_PURPLE};
+        }
+        .fnb-run-miss--bad {
+          color: #ef4444;
+        }
         .fnb-score-line {
           display: flex;
           align-items: baseline;
@@ -2012,6 +2033,12 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
         }
         .fnb-root[data-level-host="1"] .fnb-points-value {
           font-size: 7.2cqh;
+        }
+        .fnb-root[data-level-host="1"] .fnb-run-dot {
+          font-size: 4.2cqh;
+        }
+        .fnb-root[data-level-host="1"] .fnb-run-miss {
+          font-size: 3.1cqh;
         }
         .fnb-root[data-level-host="1"] .fnb-combo-lanes {
           font-size: 5cqh;

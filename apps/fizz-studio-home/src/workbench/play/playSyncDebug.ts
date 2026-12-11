@@ -1,6 +1,9 @@
 /** Dev overlay: tape (playScrubUs) vs desk author video currentTime. */
 import { getDeskAuthorVideo } from "../video/deskVideoFrameBridge";
+import { studioOutputLatencyMs } from "./compositionClock";
 import { notationPlayStore } from "./notationPlayStore";
+
+export { studioOutputLatencyMs };
 
 export function playSyncDebugEnabled(): boolean {
   if (typeof window === "undefined") return false;

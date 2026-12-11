@@ -1,9 +1,10 @@
-import { readPlayMediaPositionUs } from "../../media/playMediaLane";
 import { playKeyIdForLane } from "../../export/levelLaneKeyBindings";
 import type { PlayKeyId } from "../../session/projectMetronomeStore";
 import { playCountInEarlyHitOpen } from "./boardPlayTiming";
+import { compositionMsNowForTap } from "./compositionClock";
 import { notationPlayStore } from "./notationPlayStore";
 import { playPlayKeyClick } from "./playKeyClicks";
+import { processManualKeyHit } from "./playManualJudgment";
 
 /** F/J or deck cap — sound + hit queue when a manual play run is active. */
 export function commitManualPlayKey(
@@ -27,15 +28,14 @@ export function commitManualPlayLane(
   if (snap.open) {
     notationPlayStore.pushReceptorTap(lane);
   }
-  const scrubMs =
-    ph === "playing" || ph === "failing"
-      ? readPlayMediaPositionUs() / 1000
-      : snap.playScrubUs / 1000;
-  const earlyGo = ph === "countdown" && playCountInEarlyHitOpen(scrubMs);
+  const compositionMs = compositionMsNowForTap();
+  const earlyGo =
+    ph === "countdown" && playCountInEarlyHitOpen(compositionMs);
   if (ph === "lobby") {
     return;
   }
   if (ph === "playing" || ph === "failing" || earlyGo) {
-    notationPlayStore.pushKeyHit(key, lane, scrubMs);
+    processManualKeyHit(lane, compositionMs);
+    notationPlayStore.emitJudgmentFx();
   }
 }

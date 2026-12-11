@@ -3,8 +3,10 @@ import {
   playSyncDebugEnabled,
   playSyncMaxLeadMs,
   readPlaySyncSample,
+  studioOutputLatencyMs,
   type PlaySyncSample,
 } from "./playSyncDebug";
+import { playInputDiagSnapshot } from "./playInputDiag";
 import { useNotationPlay } from "./notationPlayStore";
 
 export const PlaySyncDebugOverlay = memo(function PlaySyncDebugOverlay() {
@@ -33,7 +35,11 @@ export const PlaySyncDebugOverlay = memo(function PlaySyncDebugOverlay() {
   if (!on || !open || !sample) return null;
 
   const lead = sample.leadMs;
-  const warn = Math.abs(lead) > 35 || (sample.phase === "countdown" && lead < -1);
+  const inputDiag = playInputDiagSnapshot();
+  const warn =
+    Math.abs(lead) > 35 ||
+    (sample.phase === "countdown" && lead < -1) ||
+    (inputDiag != null && inputDiag.maxJudgeMs > 20);
 
   return (
     <div className="psd-root" data-warn={warn ? "1" : "0"}>
@@ -53,9 +59,14 @@ export const PlaySyncDebugOverlay = memo(function PlaySyncDebugOverlay() {
         </strong>{" "}
         · peak +{peak.toFixed(1)} ms
       </div>
+      <div>
+        DAC +{studioOutputLatencyMs()} ms · judge last{" "}
+        {inputDiag ? `${inputDiag.lastJudgeDeltaMs.toFixed(2)} ms` : "—"} (max{" "}
+        {inputDiag ? inputDiag.maxJudgeMs.toFixed(1) : "—"})
+      </div>
       <div className="psd-hint">
         Approach: video frozen at 0. Bridge: muted roll, tape tied to media. Playing:
-        lead ≈0. Residual feel → marker↔note offset on the wave.
+        lead ≈0. enable with ?playSyncDebug=1
       </div>
       <style>{`
         .psd-root {

@@ -37,19 +37,27 @@ export const VideoFrameHealthBar = memo(function VideoFrameHealthBar() {
     (PLAY_MAX_BURN_STRIKES - Math.min(burnStrikes, PLAY_MAX_BURN_STRIKES)) /
     PLAY_MAX_BURN_STRIKES;
 
-  const [display, setDisplay] = useState(1);
+  const fillRef = useRef<HTMLDivElement>(null);
   const displayRef = useRef(1);
   const velRef = useRef(0);
   const targetRef = useRef(target);
   const rafRef = useRef(0);
+  const [, setSpringDone] = useState(0);
 
   targetRef.current = target;
+
+  const applyFillScale = (x: number) => {
+    const el = fillRef.current;
+    if (!el) return;
+    const pct = Math.max(0, Math.min(1, x));
+    el.style.transform = `scaleX(${pct})`;
+  };
 
   useEffect(() => {
     if (!visible) {
       displayRef.current = 1;
       velRef.current = 0;
-      setDisplay(1);
+      applyFillScale(1);
       return;
     }
     cancelAnimationFrame(rafRef.current);
@@ -64,12 +72,14 @@ export const VideoFrameHealthBar = memo(function VideoFrameHealthBar() {
         x = t;
         v = 0;
         displayRef.current = x;
-        setDisplay(x);
+        velRef.current = v;
+        applyFillScale(x);
+        setSpringDone((n) => n + 1);
         return;
       }
       displayRef.current = x;
       velRef.current = v;
-      setDisplay(x);
+      applyFillScale(x);
       rafRef.current = requestAnimationFrame(tick);
     };
     rafRef.current = requestAnimationFrame(tick);
@@ -78,9 +88,9 @@ export const VideoFrameHealthBar = memo(function VideoFrameHealthBar() {
 
   if (!visible) return null;
 
-  const pct = Math.max(0, Math.min(100, display * 100));
-  const low = display < 0.35;
-  const critical = display < 0.18;
+  const low = target < 0.35;
+  const critical = target < 0.18;
+  const pct = Math.max(0, Math.min(100, target * 100));
   const levelHost = isLevelHostMode() || isLevelHostPath();
 
   return (
@@ -109,10 +119,7 @@ export const VideoFrameHealthBar = memo(function VideoFrameHealthBar() {
         ))}
       </div>
       <div className="vf-health-track">
-        <div
-          className="vf-health-fill"
-          style={{ width: `${pct}%` }}
-        />
+        <div ref={fillRef} className="vf-health-fill" />
         {pct > 4 && (
           <>
             <div
@@ -257,7 +264,10 @@ export const VideoFrameHealthBar = memo(function VideoFrameHealthBar() {
         }
         .vf-health-fill {
           position: relative;
+          width: 100%;
           height: 100%;
+          transform-origin: left center;
+          transform: scaleX(1);
           border-radius: 0;
           overflow: hidden;
           background: linear-gradient(

@@ -6,6 +6,8 @@ import { isLevelHostMode, isLevelHostPath } from "../../export/levelHostMode";
 import { sessionStore } from "../../session/sessionStore";
 import { makerDraftStore } from "../makerDraftStore";
 import { playRunApproachPrerollUs } from "./playRunCountIn";
+import { resetManualJudgmentRegistry } from "./playManualJudgment";
+import { resetPlayInputDiag } from "./playInputDiag";
 import type { PlayKeyId } from "../../session/projectMetronomeStore";
 import {
   emptyComboByLane,
@@ -49,6 +51,8 @@ export type NotationPlayState = {
   /** Notes that burned without a hit this run. */
   burnStrikes: number;
   runHud: PlayRunHud;
+  /** Bumps when synchronous manual judgment queues FX. */
+  judgmentEpoch: number;
 };
 
 /** Modal open and a run is armed or in progress (not lobby). */
@@ -73,7 +77,10 @@ function mirrorPlayScrubToDesk(us: number): void {
   if (!state.isolated) return;
   if (!sessionStore.getState().notationPlayOwnsClock) return;
   // Desk tape stays ≥0; board uses playScrubUs (may be negative in count-in).
-  const next = Math.max(0, Math.floor(us));
+  const nextMs = Math.floor(Math.max(0, Math.floor(us)) / 1000);
+  if (nextMs === lastMirroredDeskMs) return;
+  lastMirroredDeskMs = nextMs;
+  const next = nextMs * 1000;
   if (sessionStore.getState().scrubUs !== next) {
     sessionStore.setState({ scrubUs: next });
   }
@@ -89,12 +96,14 @@ let state: NotationPlayState = {
   deskTransportSnapshot: false,
   burnStrikes: 0,
   runHud: EMPTY_RUN_HUD(),
+  judgmentEpoch: 0,
 };
 
 let keyHitQueue: KeyHit[] = [];
 type ReceptorTap = { lane: number; born: number };
 let receptorTapQueue: ReceptorTap[] = [];
 let scrubEmitMs = 0;
+let lastMirroredDeskMs = -1;
 /** One health chip back per measure entered (if burnStrikes ≥ 1). */
 let measureRecoveryGranted = new Set<string>();
 const listeners = new Set<() => void>();
@@ -152,10 +161,13 @@ export const notationPlayStore = {
       deskTransportSnapshot: false,
       burnStrikes: 0,
       runHud: EMPTY_RUN_HUD(),
+      judgmentEpoch: 0,
     };
     keyHitQueue = [];
     receptorTapQueue = [];
     clearMeasureRecovery();
+    resetManualJudgmentRegistry();
+    resetPlayInputDiag();
     parkLevelHostLobbyScrub();
     emit();
   },
@@ -170,10 +182,13 @@ export const notationPlayStore = {
       deskTransportSnapshot: false,
       burnStrikes: 0,
       runHud: EMPTY_RUN_HUD(),
+      judgmentEpoch: 0,
     };
     keyHitQueue = [];
     receptorTapQueue = [];
     clearMeasureRecovery();
+    resetManualJudgmentRegistry();
+    resetPlayInputDiag();
     emit();
   },
   /** Level host (and in-run cancel): stay open, cancel timers/hud for a fresh lobby start. */
@@ -189,10 +204,13 @@ export const notationPlayStore = {
       deskTransportSnapshot: false,
       burnStrikes: 0,
       runHud: EMPTY_RUN_HUD(),
+      judgmentEpoch: 0,
     };
     keyHitQueue = [];
     receptorTapQueue = [];
     clearMeasureRecovery();
+    resetManualJudgmentRegistry();
+    resetPlayInputDiag();
     parkLevelHostLobbyScrub();
     emit();
   },
@@ -206,6 +224,7 @@ export const notationPlayStore = {
     emit();
   },
   beginIsolation(deskScrubUs: number, deskTransportPlaying: boolean) {
+    lastMirroredDeskMs = -1;
     state = {
       ...state,
       isolated: true,
@@ -234,7 +253,14 @@ export const notationPlayStore = {
   },
   resetBurnStrikes() {
     clearMeasureRecovery();
+    resetManualJudgmentRegistry();
+    resetPlayInputDiag();
     state = { ...state, burnStrikes: 0, runHud: EMPTY_RUN_HUD() };
+    emit();
+  },
+  /** After synchronous manual judgment — wake FX subscribers without enqueueing hits. */
+  emitJudgmentFx() {
+    state = { ...state, judgmentEpoch: state.judgmentEpoch + 1 };
     emit();
   },
   /**

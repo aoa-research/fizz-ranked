@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { preloadMetroClickSamples } from "../session/metroClickSounds";
 import { LevelPlayKeyDeck } from "./LevelPlayKeyDeck";
 import {
+  notationPlayStore,
   PLAY_MAX_BURN_STRIKES,
   useNotationPlay,
 } from "../workbench/play/notationPlayStore";
@@ -520,7 +521,6 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
   const phase = useNotationPlay((s) => s.phase);
   const runHud = useNotationPlay((s) => s.runHud);
   const burnStrikes = useNotationPlay((s) => s.burnStrikes);
-  const playScrubUs = useNotationPlay((s) => s.playScrubUs);
   const [scores, setScores] = useState<LevelLeaderboardRow[]>([]);
   const [submitNote, setSubmitNote] = useState<string | null>(null);
   const [lastSubmit, setLastSubmit] = useState<{
@@ -577,7 +577,10 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
     const runFailed =
       phase === "failed" || (phase === "finished" && judged && points === 0);
     const runPassed = !runFailed;
-    const runDurationMs = Math.max(0, Math.round(playScrubUs / 1000));
+    const runDurationMs = Math.max(
+      0,
+      Math.round(notationPlayStore.getState().playScrubUs / 1000),
+    );
     const missCount = Math.max(0, runHud.misses);
     console.info("[level-leaderboard] submit", {
       levelCode,
@@ -629,7 +632,6 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
     phase,
     levelCode,
     username,
-    playScrubUs,
     runHud.points,
     runHud.hits,
     runHud.misses,

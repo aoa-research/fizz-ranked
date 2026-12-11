@@ -38,9 +38,14 @@ import { digestMatchesPin } from "../constants";
 import { isLevelHostMode, isLevelHostPath } from "../export/levelHostMode";
 import { authorMediaStore } from "../media/authorMediaStore";
 import { modeToWireId, type WorkMode } from "../modes";
+import {
+  activateCompositionWorkbench,
+  stashCompositionWorkbench,
+} from "../session/compositionScopedPads";
 import { sessionStore, useSessionStore } from "../session/sessionStore";
 import { useNotationPlay } from "../workbench/play/notationPlayStore";
 import { makerDraftStore } from "../workbench/makerDraftStore";
+import { displayCompositionUs } from "../workbench/play/compositionClock";
 import { sessionProjectGuidFromOpen } from "./studioSession";
 
 type StudioContextValue = {
@@ -133,34 +138,34 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     async (projectGuid: string) => {
       if (isLevelHostMode() || isLevelHostPath()) return;
       const { bindProjectMedia } = await import("../media/authorMediaStore");
+      const leavingGuid = activeProjectId;
+      const leavingComp = sessionStore.getState().focusedCompositionAltId;
+      if (leavingGuid && leavingComp && leavingGuid !== projectGuid) {
+        stashCompositionWorkbench(leavingGuid, leavingComp);
+      }
+      const bindAndFocus = async (guid: string) => {
+        setActiveProjectId(guid);
+        persistActiveProjectGuid(guid);
+        await bindProjectMedia(guid);
+        const { comps } = authorMediaStore.getState();
+        const midiComp = comps.find((c) => c.from === "midi") ?? comps[0];
+        if (midiComp) {
+          sessionStore.setState({ focusedCompositionAltId: midiComp.altId });
+          activateCompositionWorkbench(guid, midiComp.altId);
+        }
+      };
       try {
         const data = await mutateOpenProject(projectGuid);
         replaceSnapshot(data.snapshot);
         const guid = sessionProjectGuidFromOpen(data) ?? projectGuid;
-        setActiveProjectId(guid);
-        persistActiveProjectGuid(guid);
-        await bindProjectMedia(guid);
-        const { comps } = (await import("../media/authorMediaStore"))
-          .authorMediaStore.getState();
-        const midiComp = comps.find((c) => c.from === "midi") ?? comps[0];
-        if (midiComp) {
-          sessionStore.setState({ focusedCompositionAltId: midiComp.altId });
-        }
+        await bindAndFocus(guid);
         void refetchReadiness();
       } catch {
         /* Session-local guid (no adapter row) — still activate for desk media. */
-        setActiveProjectId(projectGuid);
-        persistActiveProjectGuid(projectGuid);
-        await bindProjectMedia(projectGuid);
-        const { comps } = (await import("../media/authorMediaStore"))
-          .authorMediaStore.getState();
-        const midiComp = comps.find((c) => c.from === "midi") ?? comps[0];
-        if (midiComp) {
-          sessionStore.setState({ focusedCompositionAltId: midiComp.altId });
-        }
+        await bindAndFocus(projectGuid);
       }
     },
-    [mutateOpenProject, refetchReadiness, replaceSnapshot],
+    [activeProjectId, mutateOpenProject, refetchReadiness, replaceSnapshot],
   );
 
   useEffect(() => {
@@ -243,16 +248,12 @@ export function StudioProvider({ children }: { children: ReactNode }) {
     ) => {
       if (!altId) return;
       if (kind === "composition") {
-        sessionStore.setState({ focusedCompositionAltId: altId });
-        const row = authorMediaStore
-          .getState()
-          .comps.find((c) => c.altId === altId);
-        if (row?.bpm) {
-          makerDraftStore.setCompositionClock(
-            row.bpm,
-            row.meter ?? { num: 4, den: 4 },
-          );
+        const prev = sessionStore.getState().focusedCompositionAltId;
+        if (prev && prev !== altId) {
+          stashCompositionWorkbench(activeProjectId, prev);
         }
+        sessionStore.setState({ focusedCompositionAltId: altId });
+        activateCompositionWorkbench(activeProjectId, altId);
       } else if (kind === "alignment") {
         sessionStore.setState({ focusedAlignmentAltId: altId });
       } else {
@@ -336,7 +337,7 @@ export function StudioProvider({ children }: { children: ReactNode }) {
           );
       }
     },
-    [qc, replaceSnapshot, snapshot],
+    [activeProjectId, qc, replaceSnapshot, snapshot],
   );
 
   const sendCommand = useCallback(
@@ -589,6 +590,6 @@ export function useScrubUs(): number {
   const playOwns = useSessionStore((s) => s.notationPlayOwnsClock);
   const playOpen = useNotationPlay((s) => s.open);
   const playUs = useNotationPlay((s) => s.playScrubUs);
-  if (playOpen && playOwns) return playUs;
+  if (playOpen && playOwns) return displayCompositionUs(playUs);
   return deskUs;
 }
