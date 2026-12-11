@@ -161,6 +161,14 @@ function OgChallengeTitle({
   const rankColor =
     leaderboardRank === 1 ? LB_COLORS.rankFirst : LB_COLORS.rankOther;
 
+  const tierHeroStyle = {
+    color: tierColor,
+    textTransform: "lowercase" as const,
+    textDecoration: "underline",
+    textDecorationColor: tierColor,
+    textUnderlineOffset: 6,
+  };
+
   return (
     <div
       style={{
@@ -192,18 +200,14 @@ function OgChallengeTitle({
       >
         {leaderboardRank != null ? (
           <>
-            <span style={{ color: tierColor, textTransform: "lowercase" }}>
-              {tier}
-            </span>
+            <span style={tierHeroStyle}>{tier}</span>
             <span style={{ color: LB_COLORS.title }}> top </span>
             <span style={{ color: rankColor }}>{`#${leaderboardRank}`}</span>
             <span style={{ color: LB_COLORS.title }}> run</span>
           </>
         ) : (
           <>
-            <span style={{ color: tierColor, textTransform: "lowercase" }}>
-              {tier}
-            </span>
+            <span style={tierHeroStyle}>{tier}</span>
             <span style={{ color: LB_COLORS.title }}> run</span>
           </>
         )}
