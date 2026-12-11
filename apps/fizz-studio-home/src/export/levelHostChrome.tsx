@@ -227,7 +227,7 @@ function LevelLbRunMeta({ row }: { row: LevelLeaderboardRow }) {
       {misses === 0 ? (
         <>
           <LevelLbDot />
-          <span className="level-lb__misses--perfect">perfect</span>
+          <span className="level-lb__misses--perfect">no misses</span>
         </>
       ) : (
         <>
@@ -757,9 +757,11 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
             )}
             {running ? (
               <span className="level-tv__status">
-                {runMisses === 0
-                  ? "perfect"
-                  : `${runMisses} ${runMisses === 1 ? "miss" : "misses"}`}
+                {runMisses === 0 ? (
+                  <span className="level-tv__status--nomiss">no misses</span>
+                ) : (
+                  `${runMisses} ${runMisses === 1 ? "miss" : "misses"}`
+                )}
               </span>
             ) : submitNote ? (
               <span className="level-tv__status">{submitNote}</span>
@@ -899,6 +901,10 @@ const TV_DOCK_CSS = `
         }
         .level-tv__status--muted {
           color: rgba(232, 240, 242, 0.45);
+        }
+        .level-tv__status--nomiss {
+          color: #b366ff;
+          font-weight: 800;
         }
         .level-tv__label {
           font-size: 0.72em;
