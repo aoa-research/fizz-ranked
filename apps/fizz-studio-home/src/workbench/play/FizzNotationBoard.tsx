@@ -379,8 +379,10 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   const prevPlayPhaseRef = useRef(playPhase);
   const prevMeasureIdxRef = useRef(-1);
   const frozenHudRef = useRef<PlayRunHud | null>(null);
+  const handledFxEpochRef = useRef(0);
 
   const resetManualRunTracking = (scrubAtMs: number) => {
+    handledFxEpochRef.current = 0;
     notationPlayStore.resetBurnStrikes();
     frozenHudRef.current = null;
     firedRef.current.clear();
@@ -437,7 +439,6 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   }, [playPhase]);
 
   const judgmentEpoch = useNotationPlay((s) => s.judgmentEpoch);
-  const handledFxEpochRef = useRef(0);
 
   useEffect(() => {
     const unsub = notationPlayStore.subscribe(() => {
@@ -453,6 +454,9 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   }, []);
 
   useEffect(() => {
+    if (judgmentEpoch < handledFxEpochRef.current) {
+      handledFxEpochRef.current = judgmentEpoch;
+    }
     if (judgmentEpoch <= handledFxEpochRef.current) return;
     handledFxEpochRef.current = judgmentEpoch;
     const events = drainManualJudgmentFx();

@@ -255,7 +255,12 @@ export const notationPlayStore = {
     clearMeasureRecovery();
     resetManualJudgmentRegistry();
     resetPlayInputDiag();
-    state = { ...state, burnStrikes: 0, runHud: EMPTY_RUN_HUD() };
+    state = {
+      ...state,
+      burnStrikes: 0,
+      runHud: EMPTY_RUN_HUD(),
+      judgmentEpoch: 0,
+    };
     emit();
   },
   /** After synchronous manual judgment — wake FX subscribers without enqueueing hits. */
