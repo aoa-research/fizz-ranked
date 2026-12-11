@@ -99,20 +99,18 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
       {challengeTo ? (
         <div
           style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
             textAlign: "center",
             marginTop: 16,
             maxWidth: "100%",
             lineHeight: 1.25,
             ...textBase,
             fontSize: 24,
-            color: LB_COLORS.invitee,
           }}
         >
-          <span style={{ display: "flex", color: LB_COLORS.rank }}>{`${challengeTo} `}</span>
-          <span style={{ display: "flex" }}>are you up for the challenge?</span>
+          <span style={{ color: LB_COLORS.rank }}>{challengeTo}</span>
+          <span style={{ color: LB_COLORS.invitee }}>
+            {" are you up for the challenge?"}
+          </span>
         </div>
       ) : null}
       <div
@@ -130,30 +128,6 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
     </div>
   );
 }
-
-const heroLine2 = {
-  display: "flex",
-  flexDirection: "row" as const,
-  alignItems: "baseline",
-  flexWrap: "wrap" as const,
-  justifyContent: "center",
-  marginTop: 6,
-};
-
-const heroTier = (tierColor: string) => ({
-  display: "flex",
-  ...textBase,
-  fontSize: 52,
-  color: tierColor,
-  textTransform: "lowercase" as const,
-});
-
-const heroWhite = {
-  display: "flex",
-  ...textBase,
-  fontSize: 52,
-  color: LB_COLORS.title,
-};
 
 function OgChallengeTitle({
   from,
@@ -207,25 +181,30 @@ function OgChallengeTitle({
       >
         {`Beat ${from}'s`}
       </div>
-      <div style={heroLine2}>
+      <div
+        style={{
+          textAlign: "center",
+          marginTop: 6,
+          lineHeight: 1.1,
+          ...textBase,
+          fontSize: 52,
+        }}
+      >
         {leaderboardRank != null ? (
           <>
-            <span style={heroTier(tierColor)}>{`${tier} `}</span>
-            <span style={heroWhite}>top </span>
-            <span
-              style={{
-                ...heroWhite,
-                color: rankColor,
-              }}
-            >
-              {`#${leaderboardRank} `}
+            <span style={{ color: tierColor, textTransform: "lowercase" }}>
+              {tier}
             </span>
-            <span style={heroWhite}>run</span>
+            <span style={{ color: LB_COLORS.title }}> top </span>
+            <span style={{ color: rankColor }}>{`#${leaderboardRank}`}</span>
+            <span style={{ color: LB_COLORS.title }}> run</span>
           </>
         ) : (
           <>
-            <span style={heroTier(tierColor)}>{`${tier} `}</span>
-            <span style={heroWhite}>run</span>
+            <span style={{ color: tierColor, textTransform: "lowercase" }}>
+              {tier}
+            </span>
+            <span style={{ color: LB_COLORS.title }}> run</span>
           </>
         )}
       </div>
