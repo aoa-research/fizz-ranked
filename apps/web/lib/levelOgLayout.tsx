@@ -1,4 +1,4 @@
-/** Shared 1200×630 OG layouts — logo left (<50% width), stats right. */
+/** Shared 1200×630 OG layouts — logo left (~52% width), stats right. */
 import { BRAND } from "@/lib/brand";
 import { LB_COLORS, OG_FONT_FAMILY } from "@/lib/levelOgPalette";
 
@@ -69,10 +69,10 @@ const shellStyle = {
 
 /** Match stats column vertical inset (see `OgChallengeCard` right pane). */
 const OG_SIDE_PADDING_Y = 36;
-const LOGO_COL_WIDTH = "47%";
+const LOGO_COL_WIDTH = "52%";
 /** Intrinsic size — clamped by column width + stack height above footer. */
-const LOGO_IMG_PX = 700;
-const LOGO_MAX_HEIGHT = 520;
+const LOGO_IMG_PX = 860;
+const LOGO_MAX_HEIGHT = 568;
 
 function OgLogoColumn({ invitee }: { invitee?: string | null }) {
   const challengeTo =
@@ -88,7 +88,7 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "flex-end",
-        padding: `${OG_SIDE_PADDING_Y}px 6px ${OG_SIDE_PADDING_Y}px 28px`,
+        padding: `${OG_SIDE_PADDING_Y}px 4px 28px 20px`,
         borderRight: "1px solid rgba(61,240,255,0.12)",
       }}
     >
@@ -110,7 +110,7 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
           alignItems: "center",
           flexShrink: 0,
           width: "100%",
-          marginTop: 8,
+          marginTop: 0,
         }}
       >
         {challengeTo ? (
@@ -120,7 +120,7 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
               justifyContent: "center",
               textAlign: "center",
               maxWidth: "100%",
-              lineHeight: 1.1,
+              lineHeight: 1,
               ...textBase,
               fontSize: 20,
               color: LB_COLORS.invitee,
@@ -133,7 +133,7 @@ function OgLogoColumn({ invitee }: { invitee?: string | null }) {
           style={{
             display: "flex",
             ...textBase,
-            marginTop: challengeTo ? 4 : 0,
+            marginTop: challengeTo ? 2 : 0,
             fontSize: 24,
             letterSpacing: "0.06em",
             color: LB_COLORS.rank,
@@ -225,16 +225,19 @@ function OgChallengeTitle({
           fontSize: 52,
         }}
       >
-        <span style={tierHeroStyle}>{tier}</span>
         {leaderboardRank != null ? (
           <>
-            <span style={{ display: "flex", color: rankColor, ...heroGap }}>
+            <span style={{ display: "flex", color: rankColor }}>
               {`#${leaderboardRank}`}
             </span>
+            <span style={{ ...tierHeroStyle, ...heroGap }}>{tier}</span>
             <span style={{ ...heroPlain, ...heroGap }}>run</span>
           </>
         ) : (
-          <span style={{ ...heroPlain, ...heroGap }}>run</span>
+          <>
+            <span style={tierHeroStyle}>{tier}</span>
+            <span style={{ ...heroPlain, ...heroGap }}>run</span>
+          </>
         )}
       </div>
     </div>

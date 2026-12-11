@@ -26,9 +26,9 @@ export type NotationPlayPhase =
 
 export const PLAY_MAX_BURN_STRIKES = 10;
 
-/** Desk play: fail run at 10 misses. Web level: score misses only — no fail-out. */
+/** Fail run when burn strikes hit the cap (health empty). Desk + web level. */
 export function playRunAutoFailOnBurnCap(): boolean {
-  return !isLevelHostMode() && !isLevelHostPath();
+  return true;
 }
 
 export function playMaxBurnStrikes(): number {
