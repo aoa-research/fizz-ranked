@@ -25,6 +25,7 @@ async function main() {
     accuracyPct: 88.5,
     runPassed: true,
     runDurationMs: 72_000,
+    missCount: 0,
   });
   const mine = after.filter(
     (r) => r.username === "smoke-test" && r.points === 42,

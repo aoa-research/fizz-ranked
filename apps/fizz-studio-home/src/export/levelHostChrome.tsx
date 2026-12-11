@@ -23,6 +23,7 @@ export type LevelLeaderboardRow = {
   accuracyPct?: number | null;
   runPassed?: boolean;
   runDurationMs?: number | null;
+  missCount?: number;
   at: string;
 };
 
@@ -53,7 +54,11 @@ export async function submitLevelLeaderboardScore(
   username: string,
   points: number,
   accuracyPct: number | null,
-  opts: { runPassed: boolean; runDurationMs: number | null },
+  opts: {
+    runPassed: boolean;
+    runDurationMs: number | null;
+    missCount: number;
+  },
 ): Promise<LevelLeaderboardRow[]> {
   const res = await fetch(
     `${window.location.origin}/api/level/${encodeURIComponent(levelCode)}/leaderboard`,
@@ -66,6 +71,7 @@ export async function submitLevelLeaderboardScore(
         accuracyPct,
         runPassed: opts.runPassed,
         runDurationMs: opts.runDurationMs,
+        missCount: opts.missCount,
       }),
     },
   );
@@ -203,14 +209,37 @@ function runOutcomePassed(row: LevelLeaderboardRow): boolean {
   return row.points > 0;
 }
 
-function LevelLbOutcome({ row }: { row: LevelLeaderboardRow }) {
+function LevelLbDot() {
+  return <span className="level-lb__dot"> · </span>;
+}
+
+function LevelLbRunMeta({ row }: { row: LevelLeaderboardRow }) {
   const passed = runOutcomePassed(row);
+  const misses = Math.max(0, row.missCount ?? 0);
   return (
-    <span
-      className={`level-lb__outcome ${passed ? "level-lb__outcome--pass" : "level-lb__outcome--fail"}`}
-    >
-      {" "}
-      · [{passed ? "passed" : "failed"}]
+    <span className="level-lb__meta">
+      {row.accuracyPct != null ? (
+        <>
+          <LevelLbDot />
+          {formatPlayAccuracyPercent(row.accuracyPct)}
+        </>
+      ) : null}
+      <LevelLbDot />
+      <span
+        className={
+          passed ? "level-lb__outcome--pass" : "level-lb__outcome--fail"
+        }
+      >
+        {passed ? "passed" : "failed"}
+      </span>
+      <LevelLbDot />
+      {misses === 0 ? (
+        <span className="level-lb__misses--perfect">perfect</span>
+      ) : (
+        <span className="level-lb__misses--bad">
+          {misses} {misses === 1 ? "miss" : "misses"}
+        </span>
+      )}
     </span>
   );
 }
@@ -251,15 +280,9 @@ function TopRunsList({
               <span className="level-lb__name">{row.username}</span>
               <span className="level-lb__pts">
                 {row.points}
-                {row.accuracyPct != null ? (
-                  <span className="level-lb__pct">
-                    {" "}
-                    · {formatPlayAccuracyPercent(row.accuracyPct)}
-                    <LevelLbOutcome row={row} />
-                  </span>
-                ) : (
-                  <LevelLbOutcome row={row} />
-                )}
+                <span className="level-lb__pct">
+                  <LevelLbRunMeta row={row} />
+                </span>
               </span>
             </div>
             {tier ? (
@@ -340,6 +363,7 @@ function LevelRunEndBoard({
   username,
   lastSubmit,
   runTier,
+  missCount,
   onRefresh,
   onShareRow,
   onShareSelf,
@@ -353,6 +377,7 @@ function LevelRunEndBoard({
   username: string;
   lastSubmit: { points: number; accuracyPct: number | null; at: string };
   runTier: ReturnType<typeof tierForAccuracy>;
+  missCount: number;
   onRefresh: () => void;
   onShareRow: (row: LeaderboardShareRow) => void;
   onShareSelf: () => void;
@@ -419,31 +444,18 @@ function LevelRunEndBoard({
               <span className="level-lb__name">{username} (you)</span>
               <span className="level-lb__pts">
                 {lastSubmit.points}
-                {lastSubmit.accuracyPct != null ? (
-                  <span className="level-lb__pct">
-                    {" "}
-                    · {formatPlayAccuracyPercent(lastSubmit.accuracyPct)}
-                    <LevelLbOutcome
-                      row={{
-                        username,
-                        points: lastSubmit.points,
-                        accuracyPct: lastSubmit.accuracyPct,
-                        runPassed: !runFailed,
-                        at: lastSubmit.at,
-                      }}
-                    />
-                  </span>
-                ) : (
-                  <LevelLbOutcome
+                <span className="level-lb__pct">
+                  <LevelLbRunMeta
                     row={{
                       username,
                       points: lastSubmit.points,
                       accuracyPct: lastSubmit.accuracyPct,
                       runPassed: !runFailed,
+                      missCount,
                       at: lastSubmit.at,
                     }}
                   />
-                )}
+                </span>
               </span>
             </div>
             <span
@@ -561,6 +573,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
       phase === "failed" || (phase === "finished" && judged && points === 0);
     const runPassed = !runFailed;
     const runDurationMs = Math.max(0, Math.round(playScrubUs / 1000));
+    const missCount = Math.max(0, runHud.misses);
     console.info("[level-leaderboard] submit", {
       levelCode,
       username,
@@ -568,11 +581,13 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
       accuracyPct,
       runPassed,
       runDurationMs,
+      missCount,
       phase,
     });
     void submitLevelLeaderboardScore(levelCode, username, points, accuracyPct, {
       runPassed,
       runDurationMs,
+      missCount,
     })
       .then((next) => {
         setScores(next);
@@ -597,6 +612,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
               accuracyPct,
               runPassed,
               runDurationMs,
+              missCount,
               at,
             },
           ].sort(
@@ -660,6 +676,7 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
             username={username}
             lastSubmit={lastSubmit}
             runTier={runTier}
+            missCount={runHud.misses}
             onRefresh={refresh}
             onShareRow={setShareRow}
             onShareSelf={() =>
@@ -1121,15 +1138,30 @@ const LB_PANEL_CSS = `
           font-size: 0.96em;
           color: rgba(232, 240, 242, 0.78);
         }
-        .level-lb__outcome {
-          font-weight: 800;
-          letter-spacing: 0.02em;
+        .level-lb__meta {
+          font-weight: 700;
+          font-size: 0.96em;
+          color: rgba(232, 240, 242, 0.78);
+        }
+        .level-lb__dot {
+          color: rgba(150, 162, 178, 0.85);
+          font-weight: 700;
         }
         .level-lb__outcome--pass {
           color: #22c55e;
+          font-weight: 800;
         }
         .level-lb__outcome--fail {
           color: #ef4444;
+          font-weight: 800;
+        }
+        .level-lb__misses--perfect {
+          color: #b366ff;
+          font-weight: 800;
+        }
+        .level-lb__misses--bad {
+          color: #ef4444;
+          font-weight: 800;
         }
         .level-lb__tier {
           font-size: 0.94em;

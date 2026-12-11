@@ -40,3 +40,17 @@ export function seedRunDurationMs(
   }
   return Math.round(12_000 + rng() * 38_000);
 }
+
+export function seedMissCount(
+  points: number,
+  accuracyPct: number | null,
+  rng: () => number = Math.random,
+): number {
+  if (points <= 0) return Math.floor(8 + rng() * 24);
+  const tier = accuracyTierLabel(accuracyPct);
+  if (tier === "flawless" || tier === "brilliant") return 0;
+  if (tier === "great") return rng() < 0.35 ? 0 : Math.floor(1 + rng() * 3);
+  if (tier === "good") return Math.floor(1 + rng() * 6);
+  if (tier === "okay") return Math.floor(4 + rng() * 10);
+  return Math.floor(10 + rng() * 20);
+}

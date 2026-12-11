@@ -29,6 +29,13 @@
       "when": 1795300000000,
       "tag": "0003_level_leaderboard_run_outcome",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795400000000,
+      "tag": "0004_level_leaderboard_miss_count",
+      "breakpoints": true
     }
   ]
 }

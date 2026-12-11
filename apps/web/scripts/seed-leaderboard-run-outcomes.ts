@@ -1,7 +1,8 @@
 import { createDb, levelLeaderboardRuns } from "@fizzranked/db";
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import {
   accuracyTierLabel,
+  seedMissCount,
   seedRunDurationMs,
   seedRunPassed,
 } from "../lib/levelLeaderboardOutcome";
@@ -30,9 +31,10 @@ async function main() {
     const tier = accuracyTierLabel(row.accuracyPct);
     const runPassed = seedRunPassed(row.points, row.accuracyPct, rng);
     const runDurationMs = seedRunDurationMs(runPassed, rng);
+    const missCount = seedMissCount(row.points, row.accuracyPct, rng);
     await db
       .update(levelLeaderboardRuns)
-      .set({ runPassed, runDurationMs })
+      .set({ runPassed, runDurationMs, missCount })
       .where(eq(levelLeaderboardRuns.id, row.id));
     console.info("[seed]", {
       id: row.id,
@@ -42,10 +44,27 @@ async function main() {
       tier,
       runPassed,
       runDurationMs,
+      missCount,
     });
     updated++;
   }
   console.log("seeded_rows", updated);
+  const snapshot = await db
+    .select({
+      levelCode: levelLeaderboardRuns.levelCode,
+      username: levelLeaderboardRuns.username,
+      points: levelLeaderboardRuns.points,
+      accuracyPct: levelLeaderboardRuns.accuracyPct,
+      runPassed: levelLeaderboardRuns.runPassed,
+      missCount: levelLeaderboardRuns.missCount,
+    })
+    .from(levelLeaderboardRuns)
+    .orderBy(desc(levelLeaderboardRuns.points))
+    .limit(10);
+  console.info("[level-leaderboard] db_snapshot", {
+    totalRows: rows.length,
+    topByPoints: snapshot,
+  });
 }
 
 main().catch((e) => {

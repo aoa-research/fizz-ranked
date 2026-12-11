@@ -53,6 +53,7 @@ export async function POST(
     accuracyPct?: number | null;
     runPassed?: boolean;
     runDurationMs?: number | null;
+    missCount?: number;
   };
   try {
     body = (await req.json()) as typeof body;
@@ -72,6 +73,11 @@ export async function POST(
     if (Number.isFinite(n) && n >= 0) runDurationMs = Math.round(n);
   }
 
+  const missCount =
+    body.missCount != null && Number.isFinite(Number(body.missCount))
+      ? Math.max(0, Math.floor(Number(body.missCount)))
+      : 0;
+
   try {
     const scores = await appendLevelLeaderboardScore(code, {
       username,
@@ -79,6 +85,7 @@ export async function POST(
       accuracyPct,
       runPassed,
       runDurationMs,
+      missCount,
     });
     return NextResponse.json({ scores });
   } catch {

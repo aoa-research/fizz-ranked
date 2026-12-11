@@ -1,0 +1,1 @@
+ALTER TABLE "level_leaderboard_runs" ADD COLUMN "miss_count" integer DEFAULT 0 NOT NULL;

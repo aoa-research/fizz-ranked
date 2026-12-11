@@ -153,6 +153,7 @@ export const levelLeaderboardRuns = pgTable(
     runPassed: boolean("run_passed").notNull().default(true),
     /** Composition-time ms reached when the run ended (fail may be earlier). */
     runDurationMs: integer("run_duration_ms"),
+    missCount: integer("miss_count").notNull().default(0),
     playedAt: timestamp("played_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("level_leaderboard_runs_level_code_idx").on(t.levelCode)],

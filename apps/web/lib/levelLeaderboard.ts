@@ -9,6 +9,7 @@ export type LevelScoreRow = {
   accuracyPct?: number | null;
   runPassed?: boolean;
   runDurationMs?: number | null;
+  missCount?: number;
   at: string;
 };
 
@@ -18,6 +19,7 @@ export type LevelScoreAppend = {
   accuracyPct: number | null;
   runPassed: boolean;
   runDurationMs: number | null;
+  missCount: number;
 };
 
 type BoardFile = {
@@ -69,6 +71,13 @@ function normalizeDurationMs(raw: unknown): number | null {
   return Math.round(n);
 }
 
+function normalizeMissCount(raw: unknown): number {
+  if (raw == null || raw === "") return 0;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return Math.floor(n);
+}
+
 async function readFileBoard(code: string): Promise<BoardFile> {
   const file = fileBoardPath(code);
   try {
@@ -93,6 +102,7 @@ function rowFromDb(run: {
   accuracyPct: number | null;
   runPassed: boolean;
   runDurationMs: number | null;
+  missCount: number;
   playedAt: Date;
 }): LevelScoreRow {
   return {
@@ -101,6 +111,7 @@ function rowFromDb(run: {
     accuracyPct: run.accuracyPct,
     runPassed: run.runPassed,
     runDurationMs: run.runDurationMs,
+    missCount: run.missCount,
     at: run.playedAt.toISOString(),
   };
 }
@@ -134,6 +145,7 @@ export async function appendLevelLeaderboardScore(
   const safeAccuracy = normalizeAccuracy(entry.accuracyPct);
   const safePassed = entry.runPassed;
   const safeDuration = normalizeDurationMs(entry.runDurationMs);
+  const safeMisses = normalizeMissCount(entry.missCount);
 
   console.info("[level-leaderboard] save", {
     levelCode: safeLevelCode(code),
@@ -142,6 +154,7 @@ export async function appendLevelLeaderboardScore(
     accuracyPct: safeAccuracy,
     runPassed: safePassed,
     runDurationMs: safeDuration,
+    missCount: safeMisses,
   });
 
   if (levelLeaderboardUsesDatabase()) {
@@ -155,6 +168,7 @@ export async function appendLevelLeaderboardScore(
       accuracyPct: safeAccuracy,
       runPassed: safePassed,
       runDurationMs: safeDuration,
+      missCount: safeMisses,
       playedAt: at,
     });
     return readDatabaseBoard(code);
@@ -167,6 +181,7 @@ export async function appendLevelLeaderboardScore(
     accuracyPct: safeAccuracy,
     runPassed: safePassed,
     runDurationMs: safeDuration,
+    missCount: safeMisses,
     at: new Date().toISOString(),
   };
   const merged = sortRuns([...board.scores, next]);
