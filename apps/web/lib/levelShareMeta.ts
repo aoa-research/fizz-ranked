@@ -11,11 +11,15 @@ export type ChallengeQuery = {
 };
 
 const TIER_COLOR: Record<string, string> = {
+  flawless: "#b366ff",
+  brilliant: "#33ddff",
+  great: "#49eefc",
+  good: "#7ee787",
+  okay: "#ffd166",
   bad: "#ff6b4a",
+  awful: "#ef4444",
   ok: "#ffb84d",
   decent: "#ffd166",
-  good: "#7ee787",
-  great: "#49eefc",
   excellent: "#b366ff",
   perfect: "#ff79c6",
 };
@@ -54,8 +58,8 @@ function challengeQueryString(sp: ChallengeQuery): string {
   return q.toString();
 }
 
-export function isChallengeLink(sp: ChallengeQuery): boolean {
-  return Boolean(sp.from?.trim() && sp.ch_pts?.trim());
+export function isChallengeLink(sp: ChallengeQuery | undefined): boolean {
+  return Boolean(sp?.from?.trim() && sp?.ch_pts?.trim());
 }
 
 export function buildChallengeShareMeta(

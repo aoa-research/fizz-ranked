@@ -85,7 +85,8 @@ export default async function LevelChallengeOgImage({
   searchParams,
 }: Props) {
   const { code } = await params;
-  const sp = await searchParams;
+  /** Metadata OG routes often omit searchParams unless present on the request URL. */
+  const sp: ChallengeQuery = (await searchParams) ?? {};
   const entry = resolveWebLevel(code);
   const title = entry?.title ?? "Level";
 
