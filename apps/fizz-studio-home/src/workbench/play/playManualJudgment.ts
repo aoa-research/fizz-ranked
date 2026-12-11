@@ -126,7 +126,6 @@ export function processAutoMissesForScrub(scrubMs: number): ManualJudgmentFxEven
     hitFired,
     missStrikeCounted,
   );
-  const spawned: ManualJudgmentFxEvent[] = [];
   for (const n of pending) {
     missStrikeCounted.add(n.id);
     notationPlayStore.applyRunJudgmentBatch({
@@ -135,14 +134,11 @@ export function processAutoMissesForScrub(scrubMs: number): ManualJudgmentFxEven
       accuracyAdd: 0,
       judgment: null,
     });
-    const ev: ManualJudgmentFxEvent = {
-      kind: "miss",
-      lane: n.lane,
-      trackIndex: n.trackIndex,
-      born: performance.now(),
-    };
-    spawned.push(ev);
-    fxQueue.push(ev);
   }
-  return spawned;
+  return pending.map((n) => ({
+    kind: "miss" as const,
+    lane: n.lane,
+    trackIndex: n.trackIndex,
+    born: performance.now(),
+  }));
 }

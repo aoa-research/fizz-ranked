@@ -437,6 +437,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   }, [playPhase]);
 
   const judgmentEpoch = useNotationPlay((s) => s.judgmentEpoch);
+  const handledFxEpochRef = useRef(0);
 
   useEffect(() => {
     const unsub = notationPlayStore.subscribe(() => {
@@ -452,11 +453,12 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   }, []);
 
   useEffect(() => {
-    if (!judgmentEpoch) return;
+    if (judgmentEpoch <= handledFxEpochRef.current) return;
+    handledFxEpochRef.current = judgmentEpoch;
     const events = drainManualJudgmentFx();
     if (!events.length) return;
     const noteById = new Map<string, BoardHit>();
-    for (const n of notes) noteById.set(n.id, n);
+    for (const n of collectBoardHits(draft)) noteById.set(n.id, n);
     const burstParts: Particle[] = [];
     for (const ev of events) {
       if (ev.kind === "hit") {
@@ -500,7 +502,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
         ),
       );
     }
-  }, [judgmentEpoch, notes, hitPx, draft.bpmSeed]);
+  }, [judgmentEpoch, draft, hitPx]);
 
   useEffect(() => {
     const enteredCountdown =
@@ -520,13 +522,16 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   useEffect(() => {
     const prev = prevScrubRef.current;
     prevScrubRef.current = scrubMs;
-    const discontinuousScrub =
-      scrubMs < prev - 40 ||
-      (!clockAdvancing && Math.abs(scrubMs - prev) > 250);
+    const discontinuousScrub = manualHitMode
+      ? scrubMs < prev - 120
+      : scrubMs < prev - 40 ||
+        (!clockAdvancing && Math.abs(scrubMs - prev) > 250);
     if (discontinuousScrub) {
       firedRef.current.clear();
-      hitFiredRef.current.clear();
-      missStrikeCountedRef.current.clear();
+      if (!manualHitMode) {
+        hitFiredRef.current.clear();
+        missStrikeCountedRef.current.clear();
+      }
       burnMissSoundedRef.current.clear();
       fizzedRef.current.clear();
       burnSpawnRef.current.clear();
@@ -650,8 +655,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     };
 
     if (manualHitMode) {
-      const autoMissed = processAutoMissesForScrub(scrubMs);
-      if (autoMissed.length) notationPlayStore.emitJudgmentFx();
+      processAutoMissesForScrub(scrubMs);
       for (const n of notes) {
         if (!manualMissCounted(n.id)) continue;
         const burnStartMs = n.absMs + burnStartOffsetMs;
