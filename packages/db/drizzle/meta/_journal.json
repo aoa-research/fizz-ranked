@@ -15,6 +15,13 @@
       "when": 1795104323060,
       "tag": "0001_light_hemingway",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795200000000,
+      "tag": "0002_level_leaderboard_runs",
+      "breakpoints": true
     }
   ]
 }

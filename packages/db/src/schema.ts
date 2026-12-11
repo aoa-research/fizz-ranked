@@ -1,9 +1,11 @@
 import {
   boolean,
   char,
+  index,
   integer,
   jsonb,
   pgTable,
+  real,
   text,
   timestamp,
   uniqueIndex,
@@ -137,6 +139,23 @@ export const newsletterSubscribers = pgTable(
 
 export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
 export type NewNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
+
+/** Web level host — public nickname runs per level code (not ranked play identity). */
+export const levelLeaderboardRuns = pgTable(
+  "level_leaderboard_runs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    levelCode: text("level_code").notNull(),
+    username: text("username").notNull(),
+    points: integer("points").notNull(),
+    accuracyPct: real("accuracy_pct"),
+    playedAt: timestamp("played_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("level_leaderboard_runs_level_code_idx").on(t.levelCode)],
+);
+
+export type LevelLeaderboardRun = typeof levelLeaderboardRuns.$inferSelect;
+export type NewLevelLeaderboardRun = typeof levelLeaderboardRuns.$inferInsert;
 
 export const authSchema = {
   user: authUsers,

@@ -519,7 +519,16 @@ export function LevelHostChrome({ levelCode, username, frameReady }: ChromeProps
         setLastSubmit({ points, accuracyPct, at });
         setSubmitNote(`Saved as ${username}`);
       })
-      .catch(() => setSubmitNote("Could not save score"));
+      .catch(() => {
+        setSubmitNote("Could not save score");
+        const at = new Date().toISOString();
+        setLastSubmit({ points, accuracyPct, at });
+        setScores((prev) =>
+          [...prev, { username, points, accuracyPct, at }].sort(
+            (a, b) => b.points - a.points || b.at.localeCompare(a.at),
+          ),
+        );
+      });
   }, [phase, levelCode, username, runHud.points, runHud.hits, runHud.misses, runHud.accuracySum]);
 
   const runEnded = phase === "finished" || phase === "failed";

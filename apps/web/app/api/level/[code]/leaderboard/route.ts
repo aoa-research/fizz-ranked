@@ -1,30 +1,12 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
+import {
+  appendLevelLeaderboardScore,
+  clearLevelLeaderboard,
+  listLevelLeaderboard,
+} from "@/lib/levelLeaderboard";
 
 export const runtime = "nodejs";
-
-type ScoreRow = {
-  username: string;
-  points: number;
-  accuracyPct?: number | null;
-  at: string;
-};
-
-type BoardFile = {
-  schema: "fizz-level-leaderboard-0";
-  scores: ScoreRow[];
-};
-
-function boardPath(code: string): string {
-  const safe = code.replace(/[^a-z0-9-]/gi, "").toLowerCase();
-  return path.join(
-    process.cwd(),
-    "data",
-    "level-leaderboards",
-    `${safe || "level"}.json`,
-  );
-}
+export const dynamic = "force-dynamic";
 
 function normalizeAccuracy(raw: unknown): number | null {
   if (raw == null || raw === "") return null;
@@ -33,37 +15,17 @@ function normalizeAccuracy(raw: unknown): number | null {
   return Math.max(0, Math.min(100, Math.round(n * 100) / 100));
 }
 
-async function readBoard(code: string): Promise<BoardFile> {
-  const file = boardPath(code);
-  try {
-    const raw = await fs.readFile(file, "utf8");
-    const parsed = JSON.parse(raw) as BoardFile;
-    if (parsed?.scores && Array.isArray(parsed.scores)) return parsed;
-  } catch {
-    /* new board */
-  }
-  return { schema: "fizz-level-leaderboard-0", scores: [] };
-}
-
-function sortRuns(scores: ScoreRow[]): ScoreRow[] {
-  return [...scores].sort(
-    (a, b) => b.points - a.points || b.at.localeCompare(a.at),
-  );
-}
-
-async function writeBoard(code: string, board: BoardFile): Promise<void> {
-  const file = boardPath(code);
-  await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, `${JSON.stringify(board, null, 2)}\n`, "utf8");
-}
-
 export async function GET(
   _req: Request,
   ctx: { params: Promise<{ code: string }> },
 ) {
-  const { code } = await ctx.params;
-  const board = await readBoard(code);
-  return NextResponse.json({ scores: sortRuns(board.scores) });
+  try {
+    const { code } = await ctx.params;
+    const scores = await listLevelLeaderboard(code);
+    return NextResponse.json({ scores });
+  } catch {
+    return NextResponse.json({ scores: [] });
+  }
 }
 
 /** Clear stored scores (dev / admin reset). */
@@ -71,10 +33,13 @@ export async function DELETE(
   _req: Request,
   ctx: { params: Promise<{ code: string }> },
 ) {
-  const { code } = await ctx.params;
-  const empty: BoardFile = { schema: "fizz-level-leaderboard-0", scores: [] };
-  await writeBoard(code, empty);
-  return NextResponse.json({ scores: [] });
+  try {
+    const { code } = await ctx.params;
+    await clearLevelLeaderboard(code);
+    return NextResponse.json({ scores: [] });
+  } catch {
+    return NextResponse.json({ error: "clear failed" }, { status: 500 });
+  }
 }
 
 export async function POST(
@@ -92,14 +57,15 @@ export async function POST(
   const points = Math.max(0, Math.round(Number(body.points) || 0));
   const accuracyPct = normalizeAccuracy(body.accuracyPct);
 
-  const board = await readBoard(code);
-  const next: ScoreRow = {
-    username,
-    points,
-    accuracyPct,
-    at: new Date().toISOString(),
-  };
-  const merged = sortRuns([...board.scores, next]);
-  await writeBoard(code, { ...board, scores: merged });
-  return NextResponse.json({ scores: merged });
+  try {
+    const scores = await appendLevelLeaderboardScore(
+      code,
+      username,
+      points,
+      accuracyPct,
+    );
+    return NextResponse.json({ scores });
+  } catch {
+    return NextResponse.json({ error: "save failed" }, { status: 500 });
+  }
 }

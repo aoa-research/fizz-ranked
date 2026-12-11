@@ -29,7 +29,7 @@ Hobby cannot add collaborators. Use a **public** GitHub repo and deploy from the
 2. **Add New… → Project** → import **`aoa-research/fizz-ranked`** (public).
 3. **Root Directory:** `apps/web`
 4. Build/install: leave as `apps/web/vercel.json` (monorepo prepare script).
-5. **Environment variables:** none required for `/level/*` only. Add `DATABASE_URL` / `CF_EMAIL_*` later for newsletter (Vercel dashboard only — never commit).
+5. **Environment variables** (Vercel dashboard only — never commit): set **`DATABASE_URL`** (same Neon pooled URL as newsletter) so level leaderboard **POST** works on serverless. Without it, run end can save-score-fail and the UI used to hang (fixed client-side, but scores still won’t persist). Add `CF_EMAIL_*` for newsletter when ready.
 
 ## 3. Verify
 

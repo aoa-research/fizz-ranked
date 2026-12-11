@@ -46,7 +46,7 @@ Set in the Vercel project (**Production** and **Preview**) for `apps/web`:
 
 | Variable | Purpose |
 |---|---|
-| `DATABASE_URL` | Neon HTTP connection for `newsletter_subscribers` |
+| `DATABASE_URL` | Neon HTTP connection for `newsletter_subscribers` and `level_leaderboard_runs` |
 | `CF_ACCOUNT_ID` | Cloudflare account for Email Sending API |
 | `CF_EMAIL_API_TOKEN` | Cloudflare API token with Email Sending send |
 | `AUTH_EMAIL_FROM` | Product/transactional from (default `FizzRanked <notifications@fizzranked.com>`); keep `login@` for auth only |
