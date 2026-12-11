@@ -35,9 +35,9 @@ import {
   setPlayRunAbort,
   setPlayRunRetry,
 } from "../video/deskVideoFrameBridge";
-import { playLaneIndexForKey } from "../../session/projectMetronomeStore";
 import { useMakerDraft } from "../makerDraftStore";
-import { commitManualPlayKey } from "./playManualTap";
+import { laneIndexForKeyboard } from "../../export/levelLaneKeyBindings";
+import { commitManualPlayLane } from "./playManualTap";
 import { preloadMetroClickSamples } from "../../session/metroClickSounds";
 import {
   fadeOutFailSuspense,
@@ -394,14 +394,12 @@ export function NotationPlayModal() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat) return;
-      const k = e.key.toLowerCase();
-      if (k !== "f" && k !== "j") return;
       if (shouldSuspendGlobalPlayKeys(e)) return;
-      const key = k as "f" | "j";
+      const lane = laneIndexForKeyboard(e.key);
+      if (lane !== 0 && lane !== 1) return;
       e.preventDefault();
       e.stopPropagation();
-      const lane = playLaneIndexForKey(key);
-      commitManualPlayKey(key, tracks[lane]?.id);
+      commitManualPlayLane(lane, tracks[lane]?.id);
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);

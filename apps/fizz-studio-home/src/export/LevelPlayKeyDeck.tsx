@@ -1,5 +1,5 @@
-/** Level host — arcade F / J click deck (tape metro-chip style). */
-import { memo, useCallback, type CSSProperties } from "react";
+/** Level host — arcade lane click deck (tape metro-chip style). */
+import { memo, useCallback, useState, type CSSProperties } from "react";
 import {
   playClickSound,
   preloadMetroClickSamples,
@@ -10,23 +10,27 @@ import {
   resolvedPlayKeyPrefs,
   useResolvedPlayKeyPrefs,
   type MetroClickSoundId,
-  type PlayKeyId,
 } from "../session/projectMetronomeStore";
-import { commitManualPlayKey } from "../workbench/play/playManualTap";
+import { commitManualPlayLane } from "../workbench/play/playManualTap";
 import { useMakerDraft } from "../workbench/makerDraftStore";
+import {
+  displayKeyForLane,
+  playKeyIdForLane,
+  useLaneKeyBindings,
+} from "./levelLaneKeyBindings";
+import { LevelLaneKeyBindModal } from "./LevelLaneKeyBindModal";
+import { snapshotLevelPlayKeysToCookie } from "./levelPlayKeysPersist";
 
-const KEY_STYLE: Record<
-  PlayKeyId,
-  { label: string; lane: string; accent: string; dim: string }
+const LANE_STYLE: Record<
+  0 | 1,
+  { lane: string; accent: string; dim: string }
 > = {
-  f: {
-    label: "F",
+  0: {
     lane: "Lane 1",
     accent: "#49eefc",
     dim: "rgba(73, 238, 252, 0.22)",
   },
-  j: {
-    label: "J",
+  1: {
     lane: "Lane 2",
     accent: "#e8c84a",
     dim: "rgba(232, 200, 74, 0.22)",
@@ -66,15 +70,19 @@ function soundTileLabel(id: string, label: string): string {
 }
 
 const KeyColumn = memo(function KeyColumn({
-  keyId,
+  lane,
   trackId,
 }: {
-  keyId: PlayKeyId;
+  lane: 0 | 1;
   trackId: string | undefined;
 }) {
-  const style = KEY_STYLE[keyId];
+  useLaneKeyBindings();
+  const keyId = playKeyIdForLane(lane);
+  const style = LANE_STYLE[lane];
+  const keyLabel = displayKeyForLane(lane);
   const prefs = useResolvedPlayKeyPrefs(keyId, trackId);
   const volIdx = nearestVolIndex(prefs.soundGain);
+  const [bindOpen, setBindOpen] = useState(false);
   const colStyle = {
     ["--lpk-accent"]: style.accent,
     ["--lpk-dim"]: style.dim,
@@ -82,8 +90,8 @@ const KeyColumn = memo(function KeyColumn({
 
   const onCapPress = useCallback(() => {
     void preloadMetroClickSamples();
-    commitManualPlayKey(keyId, trackId);
-  }, [keyId, trackId]);
+    commitManualPlayLane(lane, trackId);
+  }, [lane, trackId]);
 
   const previewSound = useCallback(
     (clickSound?: MetroClickSoundId, soundGain?: number) => {
@@ -93,6 +101,7 @@ const KeyColumn = memo(function KeyColumn({
       if (soundGain != null) patch.soundGain = soundGain;
       if (Object.keys(patch).length) {
         projectMetronomeStore.setPlayKeyPrefs(keyId, patch);
+        snapshotLevelPlayKeysToCookie();
       }
       const next = resolvedPlayKeyPrefs(keyId, trackId);
       playClickSound(clickSound ?? next.clickSound, {
@@ -104,19 +113,29 @@ const KeyColumn = memo(function KeyColumn({
   );
 
   return (
-    <section className="lpk-col" data-key={keyId} style={colStyle}>
-      <button
-        type="button"
-        className="lpk-cap"
-        data-testid={`level-play-key-${keyId}-cap`}
-        onClick={onCapPress}
-        title={`Tap ${style.label}`}
-      >
-        <kbd>{style.label}</kbd>
-        <span className="lpk-lane">{style.lane}</span>
-      </button>
+    <section className="lpk-col" data-key={keyId} data-lane={lane} style={colStyle}>
+      <div className="lpk-cap">
+        <button
+          type="button"
+          className="lpk-cap-hit"
+          data-testid={`level-play-key-${keyId}-cap`}
+          onClick={onCapPress}
+          title={`Tap ${keyLabel}`}
+        >
+          <kbd>{keyLabel}</kbd>
+        </button>
+        <button
+          type="button"
+          className="lpk-lane"
+          title={`Set key for ${style.lane}`}
+          data-testid={`level-play-lane-${lane}-bind`}
+          onClick={() => setBindOpen(true)}
+        >
+          {style.lane} · key
+        </button>
+      </div>
 
-      <div className="lpk-sounds" role="group" aria-label={`${style.label} sounds`}>
+      <div className="lpk-sounds" role="group" aria-label={`${keyLabel} sounds`}>
         {METRO_CLICK_SOUNDS.map((s) => (
           <button
             key={s.id}
@@ -132,7 +151,7 @@ const KeyColumn = memo(function KeyColumn({
         ))}
       </div>
 
-      <div className="lpk-vol-row" role="group" aria-label={`${style.label} volume`}>
+      <div className="lpk-vol-row" role="group" aria-label={`${keyLabel} volume`}>
         {VOL_STEPS.map((step, i) => (
           <button
             key={step}
@@ -148,6 +167,10 @@ const KeyColumn = memo(function KeyColumn({
           </button>
         ))}
       </div>
+
+      {bindOpen ? (
+        <LevelLaneKeyBindModal lane={lane} onClose={() => setBindOpen(false)} />
+      ) : null}
     </section>
   );
 });
@@ -156,8 +179,8 @@ export const LevelPlayKeyDeck = memo(function LevelPlayKeyDeck() {
   const tracks = useMakerDraft((d) => d.tracks);
   return (
     <div className="lpk-deck" data-testid="level-play-key-deck">
-      <KeyColumn keyId="f" trackId={tracks[0]?.id} />
-      <KeyColumn keyId="j" trackId={tracks[1]?.id} />
+      <KeyColumn lane={0} trackId={tracks[0]?.id} />
+      <KeyColumn lane={1} trackId={tracks[1]?.id} />
       <style>{DECK_CSS}</style>
     </div>
   );
@@ -193,13 +216,20 @@ const DECK_CSS = `
     border: 2px solid var(--lpk-accent);
     border-radius: 0;
     background: rgba(0, 0, 0, 0.55);
-    cursor: pointer;
     box-shadow: 0 0 14px var(--lpk-dim);
   }
-  .lpk-cap:active {
+  .lpk-cap-hit {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+  .lpk-cap-hit:active {
     transform: translateY(1px);
   }
-  .lpk-cap kbd {
+  .lpk-cap-hit kbd {
     display: grid;
     place-items: center;
     min-width: 2rem;
@@ -212,11 +242,22 @@ const DECK_CSS = `
     color: #0a0c10;
   }
   .lpk-lane {
+    flex: 1;
+    text-align: left;
     font-size: 0.8em;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--lpk-accent);
+    background: transparent;
+    border: none;
+    padding: 0.15rem 0.1rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .lpk-lane:hover {
+    opacity: 0.9;
   }
   .lpk-sounds {
     display: grid;

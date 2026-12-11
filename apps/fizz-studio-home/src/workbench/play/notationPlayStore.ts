@@ -4,6 +4,8 @@
 import { useSyncExternalStore } from "react";
 import { isLevelHostMode, isLevelHostPath } from "../../export/levelHostMode";
 import { sessionStore } from "../../session/sessionStore";
+import { makerDraftStore } from "../makerDraftStore";
+import { playRunApproachPrerollUs } from "./playRunCountIn";
 import type { PlayKeyId } from "../../session/projectMetronomeStore";
 import {
   emptyComboByLane,
@@ -105,6 +107,18 @@ function emit() {
   for (const l of listeners) l();
 }
 
+function playScrubMayBeNegative(phase: NotationPlayPhase): boolean {
+  return phase === "countdown" || phase === "lobby";
+}
+
+/** Level host lobby: chart parked one count-in preroll before downbeat (not bar 1). */
+function parkLevelHostLobbyScrub(): void {
+  if (!isLevelHostMode() && !isLevelHostPath()) return;
+  const prerollUs = playRunApproachPrerollUs(makerDraftStore.getState());
+  state = { ...state, playScrubUs: -Math.max(0, prerollUs) };
+  sessionStore.setState({ notationPlayOwnsClock: true, scrubUs: 0 });
+}
+
 function normalizeRunHud(h: PlayRunHud | undefined): PlayRunHud {
   if (
     h &&
@@ -142,6 +156,7 @@ export const notationPlayStore = {
     keyHitQueue = [];
     receptorTapQueue = [];
     clearMeasureRecovery();
+    parkLevelHostLobbyScrub();
     emit();
   },
   closeModal() {
@@ -178,12 +193,14 @@ export const notationPlayStore = {
     keyHitQueue = [];
     receptorTapQueue = [];
     clearMeasureRecovery();
+    parkLevelHostLobbyScrub();
     emit();
   },
-  /** Count-in may use negative composition µs (approach runway); run clamps at 0. */
+  /** Count-in / lobby may use negative composition µs (approach runway); run clamps at 0. */
   setPlayScrubUs(us: number) {
-    const next =
-      state.phase === "countdown" ? us : Math.max(0, Math.floor(us));
+    const next = playScrubMayBeNegative(state.phase)
+      ? us
+      : Math.max(0, Math.floor(us));
     state = { ...state, playScrubUs: next };
     mirrorPlayScrubToDesk(next);
     emit();
@@ -304,8 +321,9 @@ export const notationPlayStore = {
   },
   /** rAF clock — one emit per frame unless scrub jumped (seek / loop). */
   setPlayScrubUsThrottled(us: number, force = false): void {
-    const next =
-      state.phase === "countdown" ? us : Math.max(0, Math.floor(us));
+    const next = playScrubMayBeNegative(state.phase)
+      ? us
+      : Math.max(0, Math.floor(us));
     const delta = Math.abs(next - state.playScrubUs);
     if (!force && delta < 400) {
       const now = performance.now();

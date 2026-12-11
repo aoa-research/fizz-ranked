@@ -5,6 +5,7 @@
 import { isLevelHostMode, isLevelHostPath } from "./levelHostMode";
 import type { PlayKeyOverride } from "../session/projectMetronomeStore";
 import { projectMetronomeStore } from "../session/projectMetronomeStore";
+import { restoreLaneKeyBindingsFromCookie } from "./levelLaneKeyBindings";
 
 const COOKIE_NAME = "fizz_level_play_keys";
 const MAX_AGE_SEC = 400 * 24 * 60 * 60;
@@ -62,6 +63,7 @@ function applyLevelHostDefaultPlayKeys(): void {
 
 export function restoreLevelPlayKeysFromCookie(): void {
   if (!levelHostActive()) return;
+  restoreLaneKeyBindingsFromCookie();
   const snap = readCookie();
   if (!snap) {
     applyLevelHostDefaultPlayKeys();

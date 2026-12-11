@@ -17,6 +17,7 @@ export function isTextEntryElement(el: EventTarget | null | undefined): boolean 
 export function shouldSuspendGlobalPlayKeys(e?: KeyboardEvent): boolean {
   if (typeof document === "undefined") return false;
   if (document.querySelector(".level-share-backdrop")) return true;
+  if (document.querySelector(".level-lane-key-bind-backdrop")) return true;
   const active = document.activeElement;
   if (isTextEntryElement(active)) return true;
   if (e && isTextEntryElement(e.target)) return true;

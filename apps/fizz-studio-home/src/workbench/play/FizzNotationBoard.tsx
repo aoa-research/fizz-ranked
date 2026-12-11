@@ -35,8 +35,11 @@ import {
 } from "./boardPlayTiming";
 import { formatPlayPoints, sumPointsForHitBatch } from "./playPoints";
 import { playPlayGhostClick } from "./playKeyClicks";
-import { commitManualPlayKey } from "./playManualTap";
-import type { PlayKeyId } from "../../session/projectMetronomeStore";
+import { commitManualPlayLane } from "./playManualTap";
+import {
+  displayKeyForLane,
+  useLaneKeyBindings,
+} from "../../export/levelLaneKeyBindings";
 import { playInputLatencyAdjustMs } from "../../session/projectMetronomeStore";
 import {
   notationPlayStore,
@@ -155,11 +158,6 @@ const TRACK_RING: Record<number, string> = {
   3: "#b6f8ff",
 };
 
-/** Manual play keys — lane 0 cyan F, lane 1 gold J. */
-const LANE_PLAY_KEY_LABEL: Record<number, string> = {
-  0: "F",
-  1: "J",
-};
 
 type Particle = {
   id: string;
@@ -255,6 +253,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   const transportPlaying = useSessionStore((s) => s.transportPlaying);
   const playPhase = useNotationPlay((s) => s.phase);
   const playRunHud = useNotationPlay((s) => s.runHud);
+  useLaneKeyBindings();
   const playPhaseForHit = useNotationPlay((s) => s.phase);
   const manualHitMode =
     playOpen &&
@@ -262,7 +261,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
       (playPhaseForHit === "countdown" && playCountInEarlyHitOpen(scrubMs)));
   const receptorTapActive =
     playOpen &&
-    (manualHitMode || playPhase === "countdown");
+    (manualHitMode || playPhase === "countdown" || playPhase === "lobby");
   const playLiteFxRaw = useNotationPlay(
     (s) => s.open && (s.phase === "playing" || s.phase === "countdown"),
   );
@@ -348,7 +347,8 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
   const noteSquareY = (lane: number) => laneY(lane) + NOTE_SQUARE_Y_ALIGN;
 
   const [particles, setParticles] = useState<Particle[]>([]);
-  const [laneFlashes, setLaneFlashes] = useState<Record<number, number>>({});
+  const [fretFlashes, setFretFlashes] = useState<Record<number, number>>({});
+  const [ringFlashes, setRingFlashes] = useState<Record<number, number>>({});
   const [stats, setStats] = useState<PlayStats>({
     hits: 0,
     misses: 0,
@@ -438,11 +438,11 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     const unsub = notationPlayStore.subscribe(() => {
       const taps = notationPlayStore.drainReceptorTaps();
       if (!taps.length) return;
-      setLaneFlashes((m) => {
-        const next = { ...m };
-        for (const tap of taps) next[tap.lane] = tap.born;
-        return next;
-      });
+      const applyTapFlashes = (tap: { lane: number; born: number }) => {
+        setFretFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
+        setRingFlashes((m) => ({ ...m, [tap.lane]: tap.born }));
+      };
+      for (const tap of taps) applyTapFlashes(tap);
     });
     return () => {
       unsub();
@@ -493,7 +493,8 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
 
     const born = performance.now();
     const nextParts: Particle[] = [];
-    const flashes: Record<number, number> = {};
+    const nextFretFlashes: Record<number, number> = {};
+    const nextRingFlashes: Record<number, number> = {};
     let hitCount = 0;
     let missCount = 0;
     const hitLanes: number[] = [];
@@ -511,7 +512,8 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
       const y = noteSquareY(n.lane);
       const color = TRACK_RING[n.trackIndex] ?? BLUE;
       const accent = judgment?.color ?? color;
-      if (FX.laneFlash) flashes[n.trackIndex] = at;
+      if (FX.laneFlash && !manualHitMode) nextFretFlashes[n.trackIndex] = at;
+      if (!manualHitMode) nextRingFlashes[n.trackIndex] = at;
 
       const spawnHitParticles = FX.hitParticles && (!playLiteFx || manualHitMode);
       if (spawnHitParticles) {
@@ -631,7 +633,6 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
         } else {
           playPlayGhostClick();
           const tapAt = performance.now();
-          flashes[keyHit.lane] = tapAt;
           missCount += 1;
           missLanes.push(keyHit.lane);
           lastHitTrack = keyHit.lane;
@@ -747,8 +748,11 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
         });
       }
     }
-    if (Object.keys(flashes).length) {
-      setLaneFlashes((m) => ({ ...m, ...flashes }));
+    if (Object.keys(nextFretFlashes).length) {
+      setFretFlashes((m) => ({ ...m, ...nextFretFlashes }));
+    }
+    if (Object.keys(nextRingFlashes).length) {
+      setRingFlashes((m) => ({ ...m, ...nextRingFlashes }));
     }
     if (nextParts.length) {
       const cap = manualHitMode ? 16 : playLiteFx ? 24 : 40;
@@ -919,7 +923,8 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
     hitPulse != null && now - hitPulse.born < HIT_PULSE_MS;
   const hasJuice =
     particles.length > 0 ||
-    Object.keys(laneFlashes).length > 0 ||
+    Object.keys(fretFlashes).length > 0 ||
+    Object.keys(ringFlashes).length > 0 ||
     feedbackPopLive ||
     hitPulseLive;
 
@@ -950,7 +955,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
         const next = p.filter((x) => t - x.born < sizzleLifeMs(x));
         return next.length === p.length ? p : next;
       });
-      setLaneFlashes((m) => {
+      const pruneFlashes = (m: Record<number, number>) => {
         const next: Record<number, number> = {};
         for (const [k, v] of Object.entries(m)) {
           if (t - v < LANE_FLASH_MS) next[Number(k)] = v;
@@ -963,7 +968,9 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
           if (same) return m;
         }
         return next;
-      });
+      };
+      setFretFlashes(pruneFlashes);
+      setRingFlashes(pruneFlashes);
       if (feedbackPop && t - feedbackPop.born >= COMBO_POP_MS) {
         setFeedbackPop(null);
       }
@@ -986,7 +993,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
 
   const ringHitFx = (lane: number) => {
     const idle = { scale: 1, glow: 0, pop: 0, expand: 0 };
-    const born = laneFlashes[lane];
+    const born = ringFlashes[lane];
     if (born == null) return idle;
     const age = performance.now() - born;
     if (age >= RING_HIT_MS) return idle;
@@ -1359,7 +1366,7 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
             </g>
 
             {FX.laneFlash &&
-              Object.entries(laneFlashes).map(([track, born]) => {
+              Object.entries(fretFlashes).map(([track, born]) => {
                 const trackN = Number(track);
                 const age = now - born;
                 if (age >= LANE_FLASH_MS) return null;
@@ -1513,21 +1520,25 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
               const accent = TRACK_RING[lane] ?? BLUE;
               const { scale, glow, pop, expand } = ringHitFx(lane);
               const glowR = RECEPTOR_RING_R + 3 + expand * 7;
-              const laneKey: PlayKeyId | null = lane === 0 ? "f" : lane === 1 ? "j" : null;
+              const lanePlayable = lane === 0 || lane === 1;
               const laneTrackId = draft.tracks[lane]?.id;
+              const keyLabel =
+                lane === 0 || lane === 1 ? displayKeyForLane(lane) : null;
               return (
                 <g
                   key={`receptor-${lane}`}
                   transform={`translate(${hitPx}, ${y})`}
                   data-receptor-lane={lane}
                   style={
-                    receptorTapActive && laneKey ? { cursor: "pointer" } : undefined
+                    receptorTapActive && lanePlayable
+                      ? { cursor: "pointer" }
+                      : undefined
                   }
                   onPointerDown={
-                    receptorTapActive && laneKey
+                    receptorTapActive && lanePlayable
                       ? (e) => {
                           e.preventDefault();
-                          commitManualPlayKey(laneKey, laneTrackId);
+                          commitManualPlayLane(lane, laneTrackId);
                         }
                       : undefined
                   }
@@ -1569,20 +1580,20 @@ export const FizzNotationBoard = memo(function FizzNotationBoard() {
                       r={RECEPTOR_INNER_R}
                       fill="rgba(0,0,0,0.9)"
                     />
-                    {LANE_PLAY_KEY_LABEL[lane] != null && (
+                    {keyLabel != null && (
                       <text
                         x={0}
                         y={0}
                         textAnchor="middle"
                         dominantBaseline="central"
                         fill={accent}
-                        fontSize={11}
+                        fontSize={keyLabel.length > 2 ? 9 : 11}
                         fontWeight={700}
                         fontFamily="ui-sans-serif, system-ui, sans-serif"
                         opacity={0.92}
                         aria-hidden
                       >
-                        {LANE_PLAY_KEY_LABEL[lane]}
+                        {keyLabel}
                       </text>
                     )}
                   </g>
