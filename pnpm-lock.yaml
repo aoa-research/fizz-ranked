@@ -17,9 +17,6 @@ importers:
       '@fizzranked/auth':
         specifier: workspace:*
         version: link:../../packages/auth
-      '@fizzranked/contracts':
-        specifier: workspace:*
-        version: link:../../packages/contracts
       '@fizzranked/db':
         specifier: workspace:*
         version: link:../../packages/db
